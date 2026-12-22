@@ -1,0 +1,23 @@
+/* Barra superior integrada ao tema. A altura precisa coincidir com `titleBarOverlay.height` do processo principal. */
+:root { --altura-barra-titulo: 36px; }
+#root { padding-top: var(--altura-barra-titulo); box-sizing: border-box; }
+#root .app-shell { height: calc(100vh - var(--altura-barra-titulo)); }
+.barra-titulo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000; /* acima da recepção (9999): a faixa e os controles nativos nunca ficam cobertos */
+  height: var(--altura-barra-titulo);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-left: 0.85rem;
+  background: var(--cor-fundo, #080e0b);
+  border-bottom: 1px solid rgba(234, 240, 237, 0.06);
+  -webkit-app-region: drag;
+  user-select: none;
+}
+/* ícone do app na faixa: imagem de FUNDO (a identidade mantém uma única <img> do logo oficial, a da barra lateral) */
+.barra-titulo__icone { display: block; width: 16px; height: 16px; background: url('../assets/aureon-logo-64.png') center / contain no-repeat; }
+.barra-titulo__nome { font-size: 0.8rem; letter-spacing: 0.02em; color: var(--cor-texto-suave, #aebab3); }

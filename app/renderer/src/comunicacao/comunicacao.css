@@ -1,0 +1,96 @@
+/* Comunicação visual concisa: selo, explicação a um clique e leitura indisponível. Só pintura e tipografia; nenhuma medida de
+   grade. Tamanhos no piso de legibilidade do produto (selo 15,5px; balão 16px; nada abaixo de 13,5px). Paleta: verde da marca, âmbar/
+   dourado de atenção, marfim do texto e o índigo já usado para "não identificado". */
+
+.selo-ui {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.16rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 0.9688rem;
+  line-height: 1.35;
+  color: var(--cor-texto-corpo);
+  vertical-align: middle;
+}
+.selo-ui__glifo { font-family: var(--fonte-mono); font-size: 0.875rem; line-height: 1; flex: none; }
+.selo-ui__texto { min-width: 0; overflow-wrap: anywhere; }
+.selo-ui--base { background: var(--cor-marca-fraca); color: var(--cor-marca-forte); }
+.selo-ui--conferencia { border-style: dashed; border-color: var(--cor-texto-fraco); color: var(--cor-texto-suave); }
+.selo-ui--conceito { background: rgba(242, 233, 220, 0.07); border-color: rgba(242, 233, 220, 0.16); color: var(--cor-texto); }
+.selo-ui--lacuna { border-style: dashed; border-color: var(--cor-texto-suave); color: var(--cor-texto-suave); }
+.selo-ui--atencao { background: var(--cor-atencao-fundo); border-color: rgba(245, 185, 66, 0.35); color: var(--cor-atencao-texto); }
+.selo-ui--voce { border-color: var(--cor-marca); color: var(--cor-marca-forte); }
+.selo-ui--ausente { background: var(--cor-nao-identificado-fraco); color: #b9beff; }
+
+/* Linha de selos: quebra quando falta espaço, nunca alarga o cartão. */
+.selos-ui { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; margin: 0.35rem 0 0; min-width: 0; }
+
+.explicacao-ui__botao {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0 0.15rem;
+  padding: 0;
+  border: 1px solid var(--cor-texto-fraco);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-texto-suave);
+  font: 600 0.875rem/1 'IBM Plex Sans', system-ui, sans-serif;
+  vertical-align: middle;
+  cursor: pointer;
+}
+/* O vidro dos botões-texto (liquid-glass.css, ":root .performance button") não pode deixar o "i" quadrado. */
+:root .explicacao-ui__botao.explicacao-ui__botao { border-radius: 50%; background-image: none; box-shadow: none; border: 1px solid var(--cor-texto-fraco); }
+.explicacao-ui__botao:hover,
+.explicacao-ui__botao[aria-expanded='true'] { border-color: var(--cor-marca-forte); color: var(--cor-marca-forte); }
+.explicacao-ui__botao:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+
+.explicacao-ui__balao {
+  position: fixed;
+  z-index: 2000;
+  width: min(400px, calc(100vw - 24px));
+  padding: 0.8rem 1rem;
+  border: 1px solid #2d3b33;
+  border-radius: 10px;
+  background: #1a251f;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.75);
+  color: var(--cor-texto-corpo);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.explicacao-ui__balao:focus { outline: none; }
+.explicacao-ui__balao:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+.explicacao-ui__balao p { margin: 0 0 0.5rem; max-width: none; }
+.explicacao-ui__balao p:last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .explicacao-ui__balao { animation: explicacao-entra 0.14s ease-out; }
+  @keyframes explicacao-entra { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+}
+
+.leitura-ui { margin: 0.5rem 0; padding: 0.75rem 1rem; border: 1px solid var(--cor-borda); border-radius: 10px; background: rgba(8, 14, 11, 0.45); }
+.leitura-ui--falha { border-color: rgba(248, 113, 113, 0.35); }
+.leitura-ui__titulo { margin: 0; color: var(--cor-texto); font-size: 1.0625rem; font-weight: 500; max-width: none; }
+.leitura-ui__linha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.75rem; margin-top: 0.45rem; }
+.leitura-ui__consequencia { color: var(--cor-texto-suave); font-size: 1rem; }
+.leitura-ui__tentar {
+  min-height: 34px;
+  padding: 0.2rem 0.85rem;
+  border: 1px solid var(--cor-marca);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cor-marca-forte);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.leitura-ui__tentar:hover { background: var(--cor-marca-fraca); }
+.leitura-ui__tentar:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+
+/* Texto só para leitores de tela (mesma regra do Fluxo de renda, aqui para os componentes de comunicação). */
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

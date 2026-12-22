@@ -1,0 +1,97 @@
+/* Fluxo de Renda — Dark Premium Editorial, estética de terminal. Largura máxima ~2200px (ultrawide legível). */
+.fluxo-renda { max-width: 2200px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
+.fluxo-titulo { font-family: var(--fonte-serif); font-weight: 500; font-size: 1.6rem; margin: 0; }
+.fluxo-renda__cartao { background: linear-gradient(180deg, #151d19, var(--cor-superficie)); }
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.fluxo-filtros { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.fluxo-filtros__grupo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fluxo-filtros__rotulo, .fluxo-rotulo { color: var(--cor-texto-fraco); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.07em; margin-right: 4px; }
+.fluxo-filtros .selecao-direta { background: var(--cor-superficie); border: 1px solid var(--cor-borda); color: var(--cor-texto-suave); border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.9688rem; cursor: pointer; }
+.fluxo-filtros .selecao-direta[aria-pressed='true'] { background: var(--cor-marca); color: var(--cor-sobre-marca); border-color: var(--cor-marca); font-weight: 600; }
+
+.fluxo-renda__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+.fluxo-hero { font-family: var(--fonte-serif); font-size: 2.4rem; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
+.fluxo-num { font-family: var(--fonte-serif); font-size: 1.75rem; margin: 0.15rem 0; font-variant-numeric: tabular-nums lining-nums; }
+.fluxo-sub { color: var(--cor-texto-suave); font-size: 0.875rem; margin: 0.2rem 0 0; }
+.fluxo-neg { color: var(--cor-negativo); }
+.fluxo-pos { color: var(--cor-positivo); }
+
+.fluxo-series { display: flex; flex-wrap: wrap; gap: 6px; }
+.fluxo-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--cor-superficie); border: 1px solid var(--cor-borda); color: var(--cor-texto-suave); border-radius: 999px; padding: 0.3rem 0.7rem; font-size: 0.875rem; cursor: pointer; transition: opacity 0.2s, border-color 0.2s; }
+.fluxo-chip:hover { border-color: #34403a; }
+.fluxo-chip[aria-pressed='false'] { opacity: 0.45; text-decoration: line-through; }
+.fluxo-amostra { display: inline-block; width: 30px; height: 8px; vertical-align: middle; }
+
+.fluxo-grafico { position: relative; width: 100%; cursor: crosshair; outline: none; touch-action: pan-y; }
+.fluxo-grafico:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 3px; border-radius: 8px; }
+.fluxo-grafico > svg.fluxo-grafico__fundo, .fluxo-grafico > svg.fluxo-grafico__cima { position: absolute; left: 0; top: 0; pointer-events: none; }
+.fluxo-grafico .recharts-wrapper { position: absolute !important; left: 0; top: 0; max-width: 100%; }
+.fluxo-grafico__zero { position: absolute; border-top: 1px dotted #6b786f; pointer-events: none; }
+.fluxo-grafico svg { overflow: visible; }
+
+.fluxo-tip { position: absolute; z-index: 6; pointer-events: none; width: 270px; background: rgba(21, 29, 25, 0.96); border: 1px solid #2c3832; border-radius: 12px; padding: 0.6rem 0.75rem; font-size: 0.875rem; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); backdrop-filter: blur(6px); }
+.fluxo-tip__cab { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.fluxo-tip__cab span, .fluxo-tip__mut { color: var(--cor-texto-suave); }
+.fluxo-tip__l { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-variant-numeric: tabular-nums; }
+.fluxo-tip__l > span:last-child, .fluxo-tip__l > b:last-child { white-space: nowrap; text-align: right; }
+.fluxo-tip hr { border: 0; border-top: 1px solid var(--cor-borda); margin: 6px 0; }
+.fluxo-tip__parcial { color: var(--cor-atencao-texto); margin: 6px 0 0; }
+
+.fluxo-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 0.9688rem; color: var(--cor-texto-suave); margin-top: 10px; }
+.fluxo-leg__total { color: var(--cor-marca-forte); }
+.fluxo-leg__parcial { color: var(--cor-atencao-texto); }
+
+.fluxo-indicadores { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.fluxo-ind { grid-column: span 3; }
+.fluxo-ind--larga { grid-column: span 6; }
+.fluxo-comp { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #10161a; margin: 8px 0; }
+.fluxo-comp span { display: block; transition: width 0.4s; }
+.fluxo-comp__item { margin-right: 14px; display: inline-block; }
+
+/* A coluna do app limita a largura; o Fluxo de Renda pede ~2200px (v2 aprovada) para o gráfico ocupar monitores largos/ultrawide. */
+.app-content__coluna:has(.fluxo-renda) { max-width: 2200px; container: fluxo-renda / inline-size; }
+.fluxo-baixo { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+.fluxo-fora { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 14px; }
+.fluxo-fora h3 { grid-column: 1 / -1; }
+@container fluxo-renda (min-width: 1500px) { .fluxo-baixo { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .fluxo-fora { display: block; } }
+.fluxo-detalhe td:nth-child(4), .fluxo-detalhe td.fluxo-n, .fluxo-detalhe td:nth-child(1) { white-space: nowrap; }
+.fluxo-detalhe__cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.fluxo-detalhe h3, .fluxo-fora h3 { font-family: var(--fonte-serif); font-weight: 500; font-size: 1.25rem; margin: 0 0 6px; }
+.fluxo-tabela-rolagem { overflow-x: auto; }
+.fluxo-n { text-align: right; font-variant-numeric: tabular-nums; }
+.fluxo-nota { border-left: 3px solid var(--cor-atencao-texto); background: var(--cor-atencao-fundo); padding: 0.5rem 0.75rem; border-radius: 0 8px 8px 0; font-size: 0.9688rem; color: var(--cor-texto-suave); margin: 0.6rem 0; }
+.fluxo-nota--info { border-left-color: var(--cor-info); background: var(--cor-info-fraco); }
+.fluxo-nota--atencao { border-left-color: var(--cor-atencao-texto); }
+.fluxo-tag { display: inline-block; font-size: 0.875rem; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--cor-borda); color: var(--cor-texto-suave); margin-right: 4px; }
+.fluxo-tag--info { color: var(--cor-info); border-color: rgba(96, 165, 250, 0.4); }
+.fluxo-tag--atencao { color: var(--cor-atencao-texto); border-color: rgba(245, 185, 66, 0.4); }
+
+@media (max-width: 980px) {
+  .fluxo-ind { grid-column: span 6; }
+  .fluxo-ind--larga { grid-column: span 12; }
+}
+@media (max-width: 520px) {
+  .fluxo-ind { grid-column: span 12; }
+  .fluxo-hero { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fluxo-comp span, .fluxo-chip { transition: none; }
+}
+
+.fluxo-detalhe th, .fluxo-detalhe td { text-align: left; }
+.fluxo-detalhe th.fluxo-n, .fluxo-detalhe td.fluxo-n { text-align: right; }
+
+/*  (concisão, fase 3): legenda com a própria marca do gráfico, régua dos meses e regras em lista. */
+.fluxo-leg__item { display: inline-flex; align-items: center; gap: 0.45rem; }
+.fluxo-leg__item b { color: var(--cor-texto-corpo); font-weight: 600; }
+.fluxo-leg__lacuna { display: inline-block; width: 22px; height: 12px; border: 1px dashed rgba(242, 233, 220, 0.4); border-radius: 2px; background: repeating-linear-gradient(45deg, rgba(242, 233, 220, 0.18) 0 2px, transparent 2px 6px); }
+.fluxo-regua { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin: 10px 0 4px; padding: 0; list-style: none; max-width: 420px; }
+.fluxo-regua__mes { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 2px; border-radius: 6px; border: 1px solid transparent; font-size: 0.9688rem; white-space: nowrap; }
+.fluxo-regua__mes--completo { background: rgba(0, 153, 102, 0.28); border-color: var(--cor-marca); color: var(--cor-texto-corpo); }
+.fluxo-regua__mes--parcial { background: var(--cor-atencao-fundo); border-color: rgba(245, 185, 66, 0.7); color: var(--cor-atencao-texto); }
+.fluxo-regua__mes--sem-documentacao { border: 1px dashed rgba(242, 233, 220, 0.35); color: var(--cor-texto-fraco); }
+.fluxo-regua__chave { margin: 0 0 6px; font-size: 0.9688rem; color: var(--cor-texto-fraco); }
+.fluxo-nota--lista ul { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.fluxo-nota--lista li { margin: 0.15rem 0; }
+.fluxo-nota__atencao { color: var(--cor-texto-corpo); }

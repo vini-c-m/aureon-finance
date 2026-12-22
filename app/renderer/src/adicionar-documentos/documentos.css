@@ -1,0 +1,183 @@
+/* Refinamento 1.0: Adicionar documentos = ADICIONAR → RESULTADO → ORGANIZADOS. Só apresentação. */
+
+/* Redesenho 12/2026 — faixa de importação + cinco abas. Mesma gramática de Pendências (.pc-*) e Configurações (.config-abas). Só apresentação. */
+
+.docs { display: flex; flex-direction: column; gap: 14px; max-width: none; }
+.docs .docs-secao { display: flex; flex-direction: column; gap: 0.75rem; }
+.docs .docs-secao > h2 { margin: 0; }
+.docs .docs-secao > p, .docs .docs-secao > ul { max-width: none; }
+
+/* ---------- faixa de importação (sempre visível; a tela inteira aceita arquivos soltos) ---------- */
+.app-content .docs .adicionar-documentos__dropzone {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; padding: 12px 18px; text-align: left;
+  border: 1px solid rgba(74, 212, 150, 0.25); border-radius: 12px; background: linear-gradient(135deg, rgba(0, 153, 102, 0.16), rgba(19, 26, 22, 0.94) 62%);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.app-content .docs .adicionar-documentos__dropzone.docs-faixa--atencao { border-color: rgba(245, 185, 66, 0.28); background: linear-gradient(135deg, rgba(245, 185, 66, 0.1), rgba(19, 26, 22, 0.94) 62%); }
+.app-content .docs .adicionar-documentos__dropzone[data-arrastando='true'] { border: 1px dashed var(--cor-marca-forte); background: var(--cor-marca-fraca); }
+.docs .docs-faixa__texto { min-width: 0; flex: 1 1 22rem; }
+.docs .adicionar-documentos__dropzone-titulo { margin: 0; font: 400 1.375rem/1.25 var(--fonte-serif); }
+.docs .docs-faixa__texto > .adicionar-documentos__dropzone-subtitulo, .docs .docs-faixa__texto > .adicionar-documentos__orientacao { margin: 0.1rem 0 0; max-width: 90ch; font-size: 1.0625rem; line-height: 1.45; color: var(--cor-texto-suave); }
+.docs .docs-faixa__acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* ---------- abas: as de Configurações, em cinco colunas ---------- */
+.docs .docs-abas { grid-template-columns: repeat(5, minmax(0, 1fr)); flex: none; }
+@media (max-width: 1180px) { .docs .docs-abas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.docs .docs-painel { display: flex; flex-direction: column; gap: 12px; animation: docs-entra 0.25s ease-out backwards; }
+.docs .docs-painel[hidden] { display: none; }
+.docs .docs-vazio { margin: 0; max-width: none; padding: 22px; text-align: center; border: 1px dashed var(--cor-borda); border-radius: 10px; background: rgba(16, 23, 19, 0.9); color: var(--cor-texto-fraco); font-size: 1.0625rem; }
+.docs .docs-vazio h3 { margin: 0 0 4px; font: 400 1.25rem var(--fonte-serif); color: var(--cor-texto); }
+.docs .docs-vazio p { margin: 0 auto; }
+
+/* ---------- blocos: faturas, recusados, mês e titular (componentes compartilhados; estilo só dentro de Documentos) ---------- */
+.docs .docs-bloco--faturas, .docs .docs-recusados, .docs .docs-mes > * { box-sizing: border-box; min-width: 0; background: rgba(16, 23, 19, 0.95); border: 1px solid #1b241f; border-radius: 12px; padding: 14px 18px 18px; }
+.docs .docs-bloco--faturas:empty::after { content: 'Nenhuma fatura importada. Faturas de cartão aparecem aqui para revisar classificações ou excluir.'; color: var(--cor-texto-fraco); font-size: 1.0625rem; text-align: center; padding: 6px 0; }
+.docs .docs-mes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 12px; align-items: start; }
+.docs .docs-mes > * { margin: 0; }
+.docs .docs-mes:empty::after { content: 'Nada declarado ainda. Documentos que não informam mês ou titular aparecem aqui para consulta e correção.'; grid-column: 1 / -1; padding: 22px; text-align: center; border: 1px dashed var(--cor-borda); border-radius: 10px; background: rgba(16, 23, 19, 0.9); color: var(--cor-texto-fraco); font-size: 1.0625rem; }
+.docs .docs-recusados .pend-decisoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.docs .docs-recusados .pend-decisao { margin: 0; background: var(--cor-superficie-elevada); border: 1px solid var(--cor-borda); border-top: 3px solid var(--cor-atencao-texto); border-radius: 12px; padding: 13px 15px; align-content: start; transition: border-color 0.2s, transform 0.25s cubic-bezier(0.33, 1, 0.68, 1); }
+.docs .docs-recusados .pend-decisao:hover { border-color: rgba(74, 212, 150, 0.4); transform: translateY(-2px); }
+
+/* ---------- Resultado: linhas com marcador de estado (cor + texto; nunca só cor) ---------- */
+.docs .adicionar-documentos__resumo { font-weight: 400; font-size: 1.0625rem; color: var(--cor-texto-suave); }
+.docs .adicionar-documentos__fila > li { border-left: 2px solid var(--cor-neutro-grafico-auxiliar); padding: 0.75rem 0 0.75rem 1rem; gap: 0.3rem; }
+.docs .adicionar-documentos__fila > li:has(.documento-estado--ok) { border-left-color: var(--cor-ok-texto); }
+.docs .adicionar-documentos__fila > li:has(.documento-estado--erro) { border-left-color: var(--cor-atencao-texto); }
+.docs .adicionar-documentos__fila > li:has(.documento-estado--processando) { border-left-color: var(--cor-marca-forte); }
+.docs .documento-nome { font-weight: 600; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.docs .documento-estado--erro { color: var(--cor-texto); }
+.docs .documento-estado__acoes { flex-wrap: wrap; }
+/* Resumo da importação: arquivos (novos / já na base / não importados) e registros (novos × já na base). Linhas simples, sem cartão. */
+.docs .docs-resumo { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.7rem 0 0.7rem 1rem; border-left: 2px solid var(--cor-neutro-grafico-auxiliar); font-size: 1.0625rem; color: var(--cor-texto-suave); max-width: none; }
+.docs .docs-resumo__arquivos { margin: 0; display: flex; flex-wrap: wrap; gap: 0 0.5rem; max-width: none; }
+.docs .docs-resumo__arquivos b { color: var(--cor-texto); font-weight: 600; }
+.docs .docs-resumo__arquivos > span::before { content: '·'; margin-right: 0.5rem; color: var(--cor-texto-fraco); }
+.docs .docs-resumo__registros { margin: 0; display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 0.3rem 1.5rem; }
+.docs .docs-resumo__linha { display: contents; }
+.docs .docs-resumo__linha dt { color: var(--cor-texto); font-weight: 600; }
+.docs .docs-resumo__nota { display: block; font-weight: 400; font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.docs .docs-resumo__linha dd { margin: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.1rem 1.25rem; font-variant-numeric: tabular-nums; color: var(--cor-texto); }
+.docs .docs-resumo__linha[data-testid='resumo-ja-na-base-linha'] :is(dt, dd), .docs .docs-resumo__linha[data-testid='resumo-lidos-linha'] :is(dt, dd) { color: var(--cor-texto-suave); font-weight: 400; }
+.docs .docs-resumo__aviso { margin: 0; font-size: 1.0625rem; max-width: 72ch; }
+@media (max-width: 900px) { .docs .docs-resumo__registros { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } .docs .docs-resumo__linha dd { margin-bottom: 0.4rem; } }
+
+/* ---------- Documentos organizados: lista estável, linhas compactas ---------- */
+.docs .documentos-organizados__cabecalho { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--cor-borda); padding-bottom: 0.4rem; }
+.docs .documentos-organizados__cabecalho h2 { margin: 0; padding: 0; border: 0; }
+.docs .documentos-organizados__contagem { font-size: 1rem; color: var(--cor-texto-suave); border: 0; padding: 0; }
+.docs .documento-organizado-card { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.65rem 0; }
+.docs .documento-organizado-card__topo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.docs .documento-organizado-card__nome { font-weight: 600; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.docs .documento-organizado-card .badge { border: 0; padding: 0; font-size: 1rem; color: var(--cor-ok-texto); flex: none; }
+.docs .documento-organizado-card__meta, .docs .documento-organizado-card__contagens { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-size: 1rem; color: var(--cor-texto-suave); }
+.docs .documento-organizado-card__contagens:empty { display: none; }
+.docs .documento-organizado-card__contagens > span + span::before { content: '·'; margin-right: 0.5rem; }
+
+/* Documento guardado mas fora dos totais / avisos de orientação (por que não entrou, o que aconteceu com os dados, o que fazer). */
+.docs .adicionar-documentos__fila > li:has(.documento-estado--atencao) { border-left-color: var(--cor-atencao-texto); }
+.docs .documento-estado--atencao { color: var(--cor-texto); }
+.docs .documento-estado--atencao .documento-estado__titulo { color: var(--cor-atencao-texto); }
+.docs .documento-organizado-card .badge--atencao { color: var(--cor-atencao-texto); }
+.docs .documento-orientacao { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; font-size: 1rem; line-height: 1.4; color: var(--cor-texto-suave); max-width: 70ch; }
+.docs .documento-orientacao b { color: var(--cor-texto); font-weight: 600; }
+
+/* ----------: progresso real por arquivo, do lote e integridade do desfecho ---------- */
+.docs .progresso-barra { position: relative; height: 4px; border-radius: 2px; background: var(--cor-borda); overflow: hidden; max-width: 28rem; }
+.docs .progresso-barra__preenchimento { display: block; height: 100%; background: var(--cor-marca-forte); transition: width 160ms linear; }
+.docs .progresso-barra--indeterminada .progresso-barra__preenchimento { position: absolute; width: 35%; animation: aureon-progresso-indeterminado 1.4s ease-in-out infinite; transition: none; }
+@keyframes aureon-progresso-indeterminado { 0% { left: -35%; } 100% { left: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .docs .progresso-barra--indeterminada .progresso-barra__preenchimento { animation: none; left: 0; width: 100%; opacity: 0.45; }
+  .docs .progresso-barra__preenchimento { transition: none; }
+}
+.docs .documento-integridade { display: flex; flex-direction: column; gap: 0.15rem; font-size: 1rem; margin-top: 0.3rem; max-width: 70ch; color: var(--cor-texto-suave); }
+.docs .documento-integridade__titulo { font-weight: 600; color: var(--cor-ok-texto); }
+.docs .documento-integridade--parcial .documento-integridade__titulo,
+.docs .documento-integridade--exige-conferencia .documento-integridade__titulo,
+.docs .documento-integridade--rejeitado .documento-integridade__titulo { color: var(--cor-atencao-texto); }
+.docs .documento-integridade--parcial,
+.docs .documento-integridade--exige-conferencia { color: var(--cor-texto); border-left: 2px solid var(--cor-atencao-texto); padding-left: 0.6rem; }
+.docs .adicionar-documentos__fila > li:has(.documento-integridade--parcial),
+.docs .adicionar-documentos__fila > li:has(.documento-integridade--exige-conferencia),
+.docs .adicionar-documentos__fila > li:has(.documento-integridade--rejeitado) { border-left-color: var(--cor-atencao-texto); }
+
+/* Senha pedida no próprio card de importação */
+.documento-senha { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; max-width: 28rem; }
+.documento-senha__rotulo { font-size: 0.9688rem; color: var(--cor-texto-suave, inherit); }
+.documento-senha input[type='password'] { padding: 0.5rem 0.65rem; border-radius: 0.5rem; border: 1px solid var(--cor-borda, rgba(255, 255, 255, 0.18)); background: var(--cor-superficie, transparent); color: inherit; font: inherit; }
+.documento-senha__lembrar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; font-size: 0.9688rem; }
+.documento-senha__lembrar small { opacity: 0.75; }
+
+/* Resumo das recusas persistidas em Documentos. */
+.docs-recusados__resumo { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem 1rem; flex-wrap: wrap; }
+.docs-recusados__resumo p { margin: 0; }
+/* A lista reaproveita a de Pendências, que é uma grade de três colunas; aqui cada recusa tem uma só, na largura da seção (o layout de Pendências não muda). */
+.docs-recusados .pend-decisao { grid-template-columns: minmax(0, 1fr); }
+.docs-recusados .pend-decisao__resumo { max-width: 90ch; }
+.docs-recusados .pend-decisao__topo > span { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+
+/* ---------- resumo do lote: tile com número de destaque e barra de proporção ---------- */
+.docs .docs-lote { background: rgba(16, 23, 19, 0.95); }
+.docs .docs-lote > h2 { margin: 0; font: 400 1.25rem var(--fonte-serif); }
+.docs .docs-lote .adicionar-documentos__resumo { margin: 0; }
+.docs .docs-lote .docs-resumo { padding: 0; border: 0; }
+.docs .docs-resumo__arquivos { align-items: baseline; }
+.docs .docs-resumo__arquivos b { font: 300 1.6rem/1.1 var(--fonte-serif); }
+.docs .docs-resumo__pilha { display: flex; gap: 2px; height: 9px; border-radius: 5px; overflow: hidden; background: var(--cor-superficie-elevada); }
+.docs .docs-resumo__pilha i { flex-basis: 0; background: var(--cor-marca); }
+.docs .docs-resumo__pilha i[data-tipo='base'] { background: var(--cor-info); }
+.docs .docs-resumo__pilha i[data-tipo='recusados'] { background: var(--cor-atencao-texto); }
+
+/* ---------- fila: uma linha por arquivo, com barra lateral e chip de situação (o texto do desfecho continua na linha) ---------- */
+.app-content .docs .adicionar-documentos__fila { gap: 8px; }
+.app-content .docs .adicionar-documentos__fila > li { background: rgba(25, 35, 30, 0.96); border: 1px solid var(--cor-borda); border-left: 3px solid var(--cor-marca); border-radius: 10px; padding: 10px 14px 12px; animation: docs-entra 0.35s cubic-bezier(0.33, 1, 0.68, 1) backwards; }
+.app-content .docs .adicionar-documentos__fila > li[data-situacao='atencao'] { border-left-color: var(--cor-atencao-texto); }
+.app-content .docs .adicionar-documentos__fila > li[data-situacao='andamento'], .app-content .docs .adicionar-documentos__fila > li[data-situacao='fila'] { border-left-color: var(--cor-info); }
+.docs .adicionar-documentos__fila > li:nth-child(2) { animation-delay: 0.04s; }
+.docs .adicionar-documentos__fila > li:nth-child(3) { animation-delay: 0.08s; }
+.docs .adicionar-documentos__fila > li:nth-child(4) { animation-delay: 0.12s; }
+.docs .adicionar-documentos__fila > li:nth-child(5) { animation-delay: 0.16s; }
+.docs .adicionar-documentos__fila > li:nth-child(6) { animation-delay: 0.2s; }
+.docs .adicionar-documentos__fila > li:nth-child(7) { animation-delay: 0.24s; }
+.docs .adicionar-documentos__fila > li:nth-child(n + 8) { animation-delay: 0.28s; }
+.app-content .docs .adicionar-documentos__fila[data-lista-grande='true'] > li { animation: none; }
+.docs .documento-item__topo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.docs .documento-item__topo[data-chip]::before { content: attr(data-chip); }
+.docs .documento-item__topo[data-chip]::before { font-weight: 500; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 9px; border-radius: 10px; white-space: nowrap; color: var(--cor-ok-texto); border: 1px solid rgba(74, 212, 150, 0.4); background: var(--cor-marca-fraca); }
+.docs .documento-item__alternar { margin-left: auto; }
+
+/* detalhes secundários recolhidos: só em linhas sem nada a decidir */
+.docs .adicionar-documentos__fila > li[data-recolhido='sucesso'] :is(.documento-estado__acoes, .documento-integridade, [data-testid='documento-finalidade']) { display: none; }
+.docs .adicionar-documentos__fila > li[data-recolhido='recusa'] .documento-orientacao { display: none; }
+.docs .adicionar-documentos__fila > li .documento-orientacao { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0.5rem 1rem; }
+
+/* ---------- filtros e linhas do acervo ---------- */
+.docs .docs-filtros { background: rgba(19, 26, 22, 0.95); }
+.docs .docs-filtros input[type='search'] { font: inherit; font-size: 0.9688rem; color: var(--cor-texto); background: var(--cor-superficie-elevada); border: 1px solid var(--cor-borda); border-radius: 3px; padding: 6px 8px; min-height: 36px; min-width: 15rem; }
+.app-content .docs .documentos-organizados__lista { display: flex; flex-direction: column; gap: 8px; }
+.app-content .docs .documentos-organizados__lista > li.documento-organizado-card { background: rgba(25, 35, 30, 0.96); border: 1px solid var(--cor-borda); border-left: 3px solid var(--cor-marca); border-radius: 10px; padding: 9px 14px; }
+.app-content .docs .documentos-organizados__lista > li.documento-organizado-card--atencao { border-left-color: var(--cor-atencao-texto); }
+
+@keyframes docs-entra { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .docs .docs-painel, .app-content .docs .adicionar-documentos__fila > li { animation: none; }
+  .docs .adicionar-documentos__dropzone, .docs .docs-recusados .pend-decisao { transition: none; }
+  .docs .docs-recusados .pend-decisao:hover { transform: none; }
+}
+.docs .adicionar-documentos__fila > li[data-situacao='atencao'] > .documento-item__topo::before { color: var(--cor-atencao-texto); border-color: rgba(245, 185, 66, 0.4); background: var(--cor-atencao-fundo); }
+.docs .adicionar-documentos__fila > li:is([data-situacao='andamento'], [data-situacao='fila']) > .documento-item__topo::before { color: var(--cor-info); border-color: rgba(96, 165, 250, 0.4); background: var(--cor-info-fraco); }
+
+/* resumo do lote compacto: "Limpar resultados" no canto, sem linha própria */
+.docs .docs-lote { position: relative; gap: 6px; padding-block: 12px; }
+.docs .docs-lote .docs-lote__limpar { position: absolute; top: 8px; right: 18px; }
+.docs .docs-lote .docs-resumo { gap: 0.35rem; }
+/* a orientação segue o subtítulo na mesma linha */
+.docs .docs-faixa__texto > .adicionar-documentos__dropzone-subtitulo, .docs .docs-faixa__texto > .adicionar-documentos__orientacao { display: inline; margin-right: 0.35rem; }
+/* em Documentos o resumo acima já diz o número: o título repetido da lista compartilhada fica só para leitor de tela */
+.docs .docs-recusados .pend-secao__cab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; border: 0; }
+@media (max-width: 1180px) { .docs .docs-abas .config-aba:last-child { grid-column: span 2; } }
+
+/* senha no próprio cartão: sem os vãos entre os parágrafos */
+.docs .adicionar-documentos__fila .documento-senha p { margin: 0; }

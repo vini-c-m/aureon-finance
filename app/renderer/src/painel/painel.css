@@ -1,0 +1,147 @@
+/* Painel financeiro (Bento Grid, Radar, Cobertura, Tendências, Mapa) — Dark Premium Editorial. Prefixos próprios (.layout-aside, .bento, .bc, .rdr, .cob, .tnd, .mapa, .inf).
+   Nada global é alterado, exceto o teto de largura da coluna, e só quando a tela usa o LayoutComAside (regra com :has). */
+
+/* A coluna do shell tem teto de 1180 px. Só as telas que usam o LayoutComAside soltam o teto; o próprio layout o reaplica na área principal. */
+.app-content__coluna:has(> .layout-aside) { max-width: none; }
+
+.layout-aside { width: 100%; max-width: var(--coluna-max); }
+.layout-aside__principal { min-width: 0; }
+.layout-aside__extras { container: painel / inline-size; margin-top: 14px; }
+.layout-aside--largo { max-width: none; display: grid; grid-template-columns: minmax(1114px, 1180px) minmax(380px, 1300px); column-gap: 24px; align-items: start; justify-content: start; }
+.layout-aside__lateral { container: painel / inline-size; min-width: 0; }
+
+/* ---------- Bento ---------- */
+.bento { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(var(--bento-linha, 200px), auto); grid-auto-flow: dense; }
+/* Fora da grade de 3 colunas a pilha não existe: os cartões são itens da grade como sempre. */
+.bento__pilha { display: contents; }
+@container painel (min-width: 600px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bc--w2, .bento__livre.bc--w2, .bc--w3 { grid-column: span 2; }
+  .bc--h2, .bento__livre.bc--h2 { grid-row: span 2; }
+}
+@container painel (min-width: 900px) {
+  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bc--w3 { grid-column: span 3; }
+  /* Pilha de cartões pequenos ao lado de dois cartões largos; cada um na altura do próprio conteúdo. */
+  .bento__pilha { display: flex; flex-direction: column; gap: 14px; grid-row: span 2; min-width: 0; }
+  .bento__pilha > .bc { flex: none; }
+}
+/* Grade de no máximo duas colunas (cartões largos abaixo da área principal quando a lateral é estreita): o Mapa ocupa a linha inteira. */
+@container painel (min-width: 900px) {
+  .bento-duas .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-duas .bento > .bc--w2 { grid-column: 1 / -1; }
+}
+/* uma coluna: o que precisa de você vem primeiro */
+@container painel (max-width: 599px) { .bc--radar { order: -2; } .bento__livre { order: -1; } }
+.bento__livre { min-width: 0; }
+
+.bc { position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0; min-height: var(--bento-linha, 200px); border-radius: 14px; border: 1px solid var(--cor-borda);
+  background: rgba(19, 26, 22, 0.9); isolation: isolate; transform: translateZ(0); transition: border-color 0.3s, box-shadow 0.3s; }
+.bc:hover { border-color: rgba(74, 212, 150, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 28px rgba(0, 0, 0, 0.35); }
+.bc::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(74, 212, 150, 0.12), transparent 60%); }
+.bc:hover::after { opacity: 1; }
+.bc__fundo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bc__cab { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px 6px; position: relative; z-index: 2; }
+.bc__ico { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--cor-marca-fraca); color: var(--cor-marca-forte); font-size: 1.0625rem; flex: none; transition: transform 0.3s; transform-origin: left center; }
+.bc:hover .bc__ico { transform: scale(0.85); }
+.bc__nome { margin: 0; font: 400 1.1563rem/1.2 var(--fonte-serif); }
+.bc__desc { margin: 2px 0 0; font-size: 0.9688rem; color: var(--cor-texto-fraco); max-width: 46ch; line-height: 1.4; }
+.bc__corpo { position: relative; z-index: 1; flex: 1; min-height: 0; padding: 0 14px 44px; display: grid; gap: 8px; align-content: start; }
+.bc__cta { position: absolute; right: 12px; bottom: 10px; z-index: 3; font: inherit; font-size: 0.9688rem; color: var(--cor-marca-forte); background: rgba(8, 14, 11, 0.88); border: 1px solid rgba(74, 212, 150, 0.3); padding: 3px 11px; border-radius: 999px; cursor: pointer;
+  opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s; }
+.bc:hover .bc__cta, .bc:focus-within .bc__cta { opacity: 1; transform: none; }
+.bc__nota { margin: 0; font-size: 0.9688rem; color: var(--cor-texto-fraco); line-height: 1.45; }
+
+/* ---------- Radar ---------- */
+.rdr-fundo { position: absolute; right: -70px; top: -50px; width: 300px; height: 300px; border-radius: 50%; opacity: 0.5; background: repeating-radial-gradient(circle, transparent 0 28px, rgba(74, 212, 150, 0.14) 28px 29px); }
+.rdr-fundo::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(74, 212, 150, 0.26), transparent 38%); animation: rdr-varre 9s linear infinite; mask-image: radial-gradient(circle, #000 0 62%, transparent 70%); }
+@keyframes rdr-varre { to { transform: rotate(360deg); } }
+.rdr { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 420px; overflow-y: auto; }
+.rdr__grupo { font: 500 0.9688rem var(--fonte-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-texto-fraco); padding: 4px 2px 0; }
+.rdr__item { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; padding: 8px 10px; border: 1px solid var(--cor-borda-sutil); border-radius: 10px; background: rgba(25, 35, 30, 0.72); color: var(--cor-texto-suave); cursor: pointer; transition: border-color 0.2s; }
+.rdr__item:hover, .rdr__item:focus-visible { border-color: rgba(74, 212, 150, 0.35); }
+.rdr__ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--cor-info); }
+.rdr__item--precisa .rdr__ponto { background: var(--cor-atencao-texto); box-shadow: 0 0 0 4px var(--cor-atencao-fundo); }
+.rdr__item--info .rdr__ponto { background: var(--cor-nao-identificado); }
+.rdr__rot { font-size: 1rem; line-height: 1.35; color: var(--cor-texto); }
+.rdr__rot small { display: block; color: var(--cor-texto-fraco); font-size: 0.9688rem; }
+.rdr__n { font: 400 1.375rem var(--fonte-serif); color: var(--cor-texto); font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---------- Cobertura ---------- */
+.cob { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.cob li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 1rem; color: var(--cor-texto-suave); }
+.cob__pts { display: inline-flex; gap: 4px; }
+.cob__pts i { width: 12px; height: 12px; border-radius: 3px; background: var(--cor-grafico-1); display: block; }
+.cob__pts i.a { background: transparent; border: 1px dashed var(--cor-neutro-grafico-auxiliar); }
+.cob__pts i.x { background: var(--cor-neutro-grafico-auxiliar); opacity: 0.4; }
+.cob__estado { font: 0.9688rem var(--fonte-mono); color: var(--cor-texto-suave); }
+.cob__estado--ok { color: var(--cor-marca-forte); } .cob__estado--atencao { color: var(--cor-atencao-texto); } .cob__estado--sem { color: var(--cor-texto-fraco); }
+.cob__avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 0.9688rem; color: var(--cor-atencao-texto); }
+.cob__avisos li { display: block; }
+
+/* ---------- Tendências ---------- */
+.tnd { display: grid; gap: 2px; }
+.tnd__l { display: flex; justify-content: space-between; gap: 8px; font-size: 1rem; color: var(--cor-texto-suave); }
+.tnd__l b { font: 400 1.1563rem var(--fonte-serif); color: var(--cor-texto); font-variant-numeric: lining-nums tabular-nums; }
+.tnd svg { width: 100%; height: 44px; display: block; overflow: visible; }
+.tnd path { fill: none; stroke: var(--cor-marca-forte); stroke-width: 2; stroke-dasharray: 500; stroke-dashoffset: 500; animation: tnd-traco 1.3s ease-out forwards; }
+@keyframes tnd-traco { to { stroke-dashoffset: 0; } }
+
+/* ---------- Informado × conferência ---------- */
+.inf { display: grid; gap: 8px; font-size: 1rem; color: var(--cor-texto-suave); }
+.inf > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--cor-borda-sutil); }
+.inf b { font: 400 1.1563rem var(--fonte-serif); color: var(--cor-texto); font-variant-numeric: lining-nums tabular-nums; }
+.inf__informado { color: var(--cor-marca-forte); }
+
+/* ---------- Mapa de concentração ---------- */
+/* O corpo do Mapa dá ao treemap uma linha elástica (o BentoCard não leva classe própria: o seletor reconhece o conteúdo). */
+.bc__corpo:has(> .mapa__area) { grid-template-rows: auto minmax(320px, 1fr) auto auto; }
+.mapa__barra { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; font-size: 0.9688rem; color: var(--cor-texto-fraco); }
+.mapa__niveis { display: inline-flex; border: 1px solid var(--cor-borda); border-radius: 3px; overflow: hidden; }
+.mapa__niveis button { font: inherit; font-size: 0.9688rem; color: var(--cor-texto-suave); background: transparent; border: 0; padding: 4px 10px; cursor: pointer; }
+.mapa__niveis button + button { border-left: 1px solid var(--cor-borda); }
+.mapa__niveis button[aria-pressed='true'] { background: var(--cor-marca); color: var(--cor-sobre-marca); }
+/* A área é medida pelo LAYOUT (largura do cartão, altura da linha) e o treemap a acompanha: o SVG fica posicionado por cima e nunca empurra a
+   largura do cartão (antes, os 480 px iniciais do SVG prendiam a área e o mapa vazava/cortava em colunas estreitas). Teto de altura para não esticar à toa. */
+.mapa__area { position: relative; width: 100%; min-width: 0; min-height: 320px; height: 100%; max-height: 780px; overflow: hidden; }
+.mapa__area > .recharts-wrapper { position: absolute !important; inset: 0; }
+.mapa__area svg text { font-family: var(--fonte-sans, 'IBM Plex Sans', system-ui, sans-serif); }
+.mapa__tip { position: absolute; z-index: 6; pointer-events: none; background: #0b120e; border: 1px solid var(--cor-borda); border-radius: 8px; padding: 8px 11px; font-size: 0.9688rem; color: var(--cor-texto-suave); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); max-width: 240px; }
+.mapa__tip b { display: block; font: 400 1.0938rem var(--fonte-serif); color: var(--cor-texto); }
+.mapa__tip small { display: block; color: var(--cor-texto-fraco); font-size: 0.9688rem; }
+.mapa__fora { margin: 0; font-size: 0.9688rem; color: var(--cor-texto-fraco); border-left: 2px solid var(--cor-nao-identificado); padding-left: 8px; line-height: 1.45; }
+.mapa__fora p { margin: 0; }
+.mapa__fora-detalhes { margin-top: 6px; }
+.mapa__fora-detalhes summary { cursor: pointer; color: var(--cor-marca); font-size: 0.9688rem; width: fit-content; }
+.mapa__fora-lista { list-style: none; margin: 6px 0; padding: 0; max-height: 180px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--cor-borda); border-radius: 8px; }
+.mapa__fora-lista li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; border-bottom: 1px solid var(--cor-borda); }
+.mapa__fora-lista li:last-child { border-bottom: 0; }
+.mapa__fora-nome { min-width: 0; overflow-wrap: anywhere; color: var(--cor-texto-suave); }
+.mapa__fora-valor { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mapa__fora-nota { margin-top: 4px; }
+.mapa__recon { margin: 0; font-size: 0.9688rem; color: var(--cor-texto-fraco); line-height: 1.45; }
+.mapa__teclado { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mapa__teclado:focus-within { position: static; width: auto; height: auto; clip: auto; overflow: visible; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rdr-fundo::after { animation: none; }
+  .tnd path { animation: none; stroke-dashoffset: 0; }
+  .bc, .bc__ico, .bc__cta { transition: none; }
+}
+
+/* ---------- (concisão, fase 1) ---------- */
+/* Mapa: a reconciliação vira uma conta em blocos; o bloco fora do mapa é tracejado e o total tem a moldura da marca. */
+.mapa__recon--blocos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; color: var(--cor-texto-suave); }
+.mapa__bloco { display: inline-flex; align-items: baseline; gap: 0.35rem; padding: 0.2rem 0.6rem; border: 1px solid var(--cor-borda); border-radius: 8px; background: rgba(8, 14, 11, 0.55); white-space: nowrap; }
+.mapa__bloco .valor-inteiro { color: var(--cor-texto); font-family: var(--fonte-mono); }
+.mapa__bloco--fora { border-style: dashed; border-color: var(--cor-texto-fraco); }
+.mapa__bloco--total { border-color: var(--cor-marca); }
+.mapa__op { color: var(--cor-texto-fraco); font-family: var(--fonte-mono); }
+.mapa__fora-resumo .explicacao-ui__botao { margin-left: 0.3rem; }
+/* Informado × conferência: sólido = base do total; tracejado = conferência. */
+.inf--papeis > div { padding: 0.45rem 0.7rem; border-radius: 9px; border-bottom-width: 1px; }
+.inf--papeis > .inf__base { border: 1px solid var(--cor-marca); background: var(--cor-marca-fraca); }
+.inf--papeis > .inf__conferencia { border: 1px dashed var(--cor-texto-fraco); }
+.inf--papeis > p { border: 0; padding: 0; }
+.tnd__nota { display: block; margin-top: 0.3rem; }

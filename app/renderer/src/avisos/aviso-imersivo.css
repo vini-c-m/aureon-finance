@@ -1,0 +1,109 @@
+/* Aviso imersivo: composição da referência aprovada — grafite translúcido, verde do Aureon e detalhes em vermelho (atenção/pendência). Sem backdrop-filter
+   e sem animação contínua: só opacidade e transformação, uma vez, e o card fica parado. Os botões estão em liquid-glass.css. */
+.imersivo {
+  --aviso-verde: var(--cor-marca-forte, #4ad496);
+  --aviso-verde-claro: #86efbd;
+  --aviso-alerta: #ff5d62;
+  position: fixed; inset: var(--altura-barra-titulo, 36px) 0 0; z-index: 9500; /* acima de gaveta e painéis; abaixo da confirmação de encerramento (10001) */
+  display: grid; place-items: center; padding: 16px 20px; background: rgba(2, 7, 6, 0.76);
+  perspective: 1000px;
+  animation: imersivo-veu 240ms ease-out both;
+}
+.imersivo__card {
+  position: relative; display: flex; flex-direction: column; width: clamp(456px, 45vw, 690px); max-width: 100%; max-height: 100%; min-height: 0;
+  padding: 4px clamp(16px, 2.3vw, 30px) clamp(14px, 2vh, 22px);
+  border-radius: 26px; color: var(--cor-texto); text-align: center; outline: none;
+  /* vidro: quase opaco (o app escurecido mal transparece), com reflexos internos; legibilidade sem desfoque */
+  background:
+    radial-gradient(62% 48% at 50% 4%, rgba(74, 212, 150, 0.15), transparent 72%),
+    radial-gradient(120% 90% at 0 0, rgba(255, 255, 255, 0.07), transparent 44%),
+    radial-gradient(60% 50% at 100% 100%, rgba(255, 93, 98, 0.07), transparent 70%),
+    linear-gradient(180deg, rgba(20, 29, 28, 0.93) 0%, rgba(11, 18, 19, 0.945) 55%, rgba(9, 15, 17, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(190, 255, 220, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.35), inset 0 0 44px rgba(74, 212, 150, 0.08),
+    0 0 24px -6px rgba(74, 212, 150, 0.34), 0 0 56px -20px rgba(74, 212, 150, 0.33), 18px 18px 38px -28px rgba(255, 93, 98, 0.42), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  animation: imersivo-card 1200ms linear;
+}
+/* borda luminosa: verde, com os cantos superior esquerdo e inferior direito em vermelho. A máscara deixa só o anel de 1,5 px. */
+.imersivo__card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: linear-gradient(135deg, var(--aviso-alerta) 0%, rgba(255, 93, 98, 0.55) 3%, var(--aviso-verde) 10%, rgba(74, 212, 150, 0.55) 50%, var(--aviso-verde) 90%, rgba(255, 93, 98, 0.6) 96%, var(--aviso-alerta) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.imersivo__fechar {
+  position: absolute; top: 10px; right: 10px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--cor-neutro-grafico-secundario); cursor: pointer;
+}
+.imersivo__fechar svg { width: 20px; height: 20px; }
+.imersivo__fechar:hover { color: #fff; border-color: rgba(74, 212, 150, 0.4); background: rgba(255, 255, 255, 0.05); }
+.imersivo__fechar:focus-visible { outline: 2px solid var(--aviso-verde-claro); outline-offset: 2px; }
+.imersivo__miolo { flex: 1; min-height: 0; overflow-y: auto; padding-top: clamp(14px, 2.1vh, 23px); /* o respiro fica dentro da área rolável: o brilho do ícone não é cortado */ display: flex; flex-direction: column; align-items: center; justify-content: safe center; }
+.imersivo__icone {
+  position: relative; flex: none; width: clamp(50px, 8.4vh, 76px); height: clamp(50px, 8.4vh, 76px); display: grid; place-items: center; border-radius: 50%; color: var(--aviso-verde-claro);
+  border: 2px solid var(--aviso-verde);
+  background: radial-gradient(circle at 50% 30%, rgba(134, 239, 189, 0.24), transparent 64%), linear-gradient(180deg, rgba(74, 212, 150, 0.2), rgba(0, 153, 102, 0.07));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 18px rgba(74, 212, 150, 0.28), 0 0 21px -5px rgba(74, 212, 150, 0.49);
+}
+.imersivo__icone > svg { width: 46%; height: 46%; }
+/* arcos vermelhos por fora do anel (alto à esquerda e baixo à direita) e os dois pontos laterais */
+.imersivo__icone::before {
+  content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid transparent; border-left-color: var(--aviso-alerta); border-right-color: rgba(255, 93, 98, 0.8);
+  transform: rotate(32deg); filter: drop-shadow(0 0 5px rgba(255, 93, 98, 0.65)); pointer-events: none;
+}
+.imersivo__icone-ponto, .imersivo__icone::after { content: ''; position: absolute; top: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: var(--aviso-alerta); box-shadow: 0 0 8px 2px rgba(255, 93, 98, 0.75); pointer-events: none; }
+.imersivo__icone::after { left: -21px; }
+.imersivo__icone-ponto { right: -21px; }
+.imersivo__card p { margin: 0; }
+.imersivo__card .imersivo__sobretitulo { display: flex; align-items: center; gap: 12px; margin-top: clamp(9px, 1.7vh, 17px); font-size: clamp(0.85rem, 1.7vh, 0.98rem); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--aviso-verde); }
+.imersivo__sobretitulo::before, .imersivo__sobretitulo::after { content: ''; width: 18px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--aviso-alerta)); box-shadow: 0 0 8px rgba(255, 93, 98, 0.55); }
+.imersivo__sobretitulo::after { transform: scaleX(-1); }
+.imersivo__card .imersivo__titulo { margin: 4px 0 0; font: 400 clamp(1.7rem, 3.8vh, 2.6rem)/1.15 var(--fonte-serif); letter-spacing: -0.005em; color: var(--cor-texto-principal); }
+.imersivo__texto { display: flex; flex-direction: column; align-items: center; }
+.imersivo__card .imersivo__destaque { margin-top: clamp(5px, 1vh, 10px); font: 500 clamp(2.1rem, 4.8vh, 3rem)/1.1 var(--fonte-serif); font-variant-numeric: lining-nums; color: var(--aviso-verde); text-shadow: 0 0 24px rgba(74, 212, 150, 0.3); }
+.imersivo__card .imersivo__complemento { margin-top: 2px; font: 400 clamp(1.05rem, 2.1vh, 1.35rem)/1.3 var(--fonte-serif); color: var(--cor-texto-corpo); max-width: 34ch; }
+.imersivo__card .imersivo__apoio { margin-top: clamp(5px, 1vh, 10px); font-size: clamp(0.9688rem, 1.8vh, 1.06rem); line-height: 1.4; color: var(--cor-texto-corpo); max-width: 52ch; }
+.imersivo__extra { width: 100%; max-width: 640px; margin-top: clamp(8px, 1.3vh, 13px); display: flex; flex-direction: column; gap: 6px; }
+.imersivo__lista { list-style: none; margin: 0; padding: 3px 10px; max-height: clamp(68px, 14vh, 144px); overflow-y: auto; text-align: left; border: 1px solid rgba(74, 212, 150, 0.26); border-radius: 12px; background: rgba(6, 13, 12, 0.66); }
+.imersivo__lista li { padding: 4px 0; font-size: 1.0625rem; line-height: 1.35; color: var(--cor-texto); overflow-wrap: anywhere; }
+.imersivo__lista li + li { border-top: 1px solid rgba(74, 212, 150, 0.14); }
+.imersivo__lista:focus-visible { outline: 2px solid var(--aviso-verde-claro); outline-offset: 2px; }
+.imersivo__card .imersivo__nota { font-size: 0.9688rem; line-height: 1.45; color: var(--cor-texto-fraco); }
+.imersivo__acoes { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(9px, 1.2vw, 15px); width: 100%; max-width: 560px; margin: clamp(10px, 1.8vh, 18px) auto 0; }
+
+/* Entrada do card inteiro. O véu usa uma animação independente. */
+@keyframes imersivo-veu { from { opacity: 0; } }
+@keyframes imersivo-card {
+  0% {
+    transform: translateY(30px) rotateY(-540deg) scale(0.48);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(.3,.25,.35,1);
+  }
+  55% {
+    transform: translateY(5px) rotateY(-180deg) scale(0.83);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(.2,.5,.3,1);
+  }
+  88% {
+    transform: translateY(-3px) rotateY(7deg) scale(1.025);
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: translateY(0) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.imersivo--saindo { animation: imersivo-veu-sai 240ms ease-in both; pointer-events: auto; }
+.imersivo--saindo .imersivo__card { animation: imersivo-card-sai 240ms ease-in both; pointer-events: none; }
+@keyframes imersivo-veu-sai { to { opacity: 0; } }
+@keyframes imersivo-card-sai { to { opacity: 0; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) {
+  .imersivo { animation: none; }
+  .imersivo__card { animation: imersivo-veu 180ms ease-out; }
+  .imersivo--saindo { animation: none; opacity: 0; }
+  .imersivo--saindo .imersivo__card { animation: none; }
+}
+@media (max-width: 520px) { .imersivo__acoes { grid-auto-flow: row; } }
+@media (max-height: 640px) { .imersivo__icone { width: 46px; height: 46px; } .imersivo__miolo { padding-top: 13px; } }

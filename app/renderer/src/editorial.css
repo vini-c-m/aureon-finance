@@ -1,0 +1,70 @@
+/* Editorial reading surfaces. Scoped to the four analytical experiences; no financial semantics. */
+.app-shell,.app-nav { background: var(--cor-fundo); }
+.app-title { text-transform: none; font-size: 1.2rem; letter-spacing: 0; white-space: normal; }
+.app-title__acento { display: block; font: 0.842rem 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: .12em; }
+.app-header { box-shadow: none; backdrop-filter: none; }
+.app-content__corpo { padding: 2rem 3rem; }
+.app-content__corpo { animation-duration: 180ms; }
+.app-header__cta { box-shadow: none; background: var(--cor-marca); border-radius: 2px; }
+.app-header__cta:hover { box-shadow: none; transform: none; }
+:is(.home,.financeiro,.movimentacoes,.patrimonio) { gap: 1.5rem; }
+:is(.home,.financeiro,.movimentacoes,.patrimonio) :is(.card,.estado-vazio,.patrimonio__hero,.home__hero,.home__status-card) {
+  border-radius: 0; background: transparent; box-shadow: none; border: 0; border-top: 1px solid var(--cor-borda);
+  padding: 1.25rem 0; transform: none;
+}
+:is(.home,.financeiro,.movimentacoes,.patrimonio) :is(h2,.card__rotulo,.home__insights-titulo,.movimentacoes__insights-titulo) {
+  font-family: var(--fonte-serif); font-weight: 400; font-size: 1.375rem;
+}
+:is(.home,.financeiro,.movimentacoes,.patrimonio) :is(.home__nota,.movimentacoes__nota-compacta,.patrimonio__nota-compacta) {
+  color: var(--cor-texto-corpo); line-height: 1.6;
+}
+:is(.home,.financeiro,.movimentacoes,.patrimonio) :is(.card__numero,.patrimonio__valor-recorte) {
+  font-family: var(--fonte-serif); font-weight: 400; font-size: clamp(2rem,3vw,3rem); line-height: 1.15;
+}
+:is(.home,.financeiro,.movimentacoes,.patrimonio) :is(.home__hero-marca-agua,.home__hero-icone,.patrimonio__hero-marca-agua,.patrimonio__hero-icone,.movimentacoes__kpi-icone,.home__insight-icone,.movimentacoes__insight-icone,.home__insights-icone-titulo,.movimentacoes__insights-icone-titulo,.home__status-dot) { display: none; }
+
+.home__manchete { font-family: var(--fonte-serif); font-size: clamp(1.8rem,2.6vw,2.5rem); font-weight: 400; }
+
+.home__fluxo-editorial :is(span,small) { font-size: 1rem; color: var(--cor-texto-suave); }
+
+:is(.home__insight,.movimentacoes__insight,.patrimonio__insight) { background: none; border-radius: 0; padding: 1rem 0; border: 0; border-top: 1px solid var(--cor-borda-sutil); }
+
+/* Com o ponto oculto a grade de app.css (10px 1fr auto auto) jogava o NOME na coluna de 10px → "A"/"D". */
+
+.movimentacoes__recorte { display: flex; flex-direction: column; gap: 1.5rem; }
+.movimentacoes__recorte[hidden] { display: none; }
+
+.patrimonio .resumo-carteira__fonte { background: transparent; border-radius: 0; box-shadow: none; padding: 1rem 0; }
+.patrimonio svg g[role='button']:focus-visible > rect { stroke: var(--cor-marca-forte); stroke-width: 3px; }
+.patrimonio svg g[aria-pressed='true'] > rect { stroke: var(--cor-marca-forte); stroke-width: 3px; }
+.analise__universo { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1rem; border-block: 1px solid var(--cor-borda); padding: .8rem 0; font-size: 1.0625rem; line-height: 1.6; }
+.analise__meses { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.selecao-direta { background: transparent; color: var(--cor-texto); border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: .6rem .4rem; font: inherit; font-size: 1.0625rem; cursor: pointer; text-align: left; }
+.selecao-direta:hover { background: var(--cor-superficie); }
+.selecao-direta[aria-pressed="true"] { border-bottom-color: var(--cor-marca-forte); background: rgba(0,153,102,.045); font-weight: 600; }
+.selecao-direta:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 3px; }
+
+.serie-mensal { padding: 1rem 0; border-block: 1px solid var(--cor-borda); }
+
+.serie-mensal td[data-estado='Disponível'] { color: var(--cor-texto-suave); font-size: 1rem; }
+.home__cobertura { border-left: 2px solid var(--cor-atencao-texto); padding: .55rem .8rem; }
+.home__cobertura summary { cursor: pointer; font-size: 1.0625rem; }
+.home__cobertura[open] summary { margin-bottom: .6rem; }
+.home__cobertura .home__nota { margin-block: .5rem; }
+
+.movimentacoes > .home__nota{ margin-block: .3rem; }
+.movimentacoes { gap: .75rem; }
+.movimentacoes .analise__universo { padding-block: .5rem; }
+.movimentacoes .analise__meses { margin-block: .25rem; }
+
+.serie-mensal [data-estado='Parcial'],.serie-mensal [data-estado='Indeterminado'] { color: var(--cor-atencao-texto); }
+.tabela-editorial__scroll { overflow-x: auto; }
+.tabela-editorial { width: 100%; border-collapse: collapse; text-align: right; font-size: 1rem; }
+.tabela-editorial caption { text-align: left; font-weight: 600; padding-bottom: 1rem; }
+.tabela-editorial :is(th,td) { border-bottom: 1px solid var(--cor-borda); padding: .65rem .5rem; }
+.tabela-editorial th:first-child { text-align: left; }
+.tabela-editorial td { font-family: var(--fonte-mono); }
+.tabela-editorial thead th { color: var(--cor-texto-suave); font-weight: 400; }
+@media(max-width:1280px) { .app-content__corpo { padding: 1.5rem 2rem; }  }
+@media(max-width:980px) {  .app-content__corpo { padding: 1.25rem; } }
+@media(prefers-reduced-motion:reduce) { .app-content__corpo { animation: none; } }

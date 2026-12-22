@@ -1,0 +1,90 @@
+/* Refinamento 1.0: Configurações simples e operacionais (Credenciais → Identidades → Manutenção avançada). Só apresentação. */
+
+.configuracoes { display: flex; flex-direction: column; gap: 1rem; }
+
+/* ---------- faixa de seções: abas com o estado de cada uma, mesma gramática das abas dos módulos ---------- */
+.config-abas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--cor-borda); border-radius: 8px; background: rgba(19, 26, 22, 0.88); overflow: hidden; }
+.config-abas .config-aba { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 1px 10px; align-items: center; margin: 0; padding: 12px 12px 11px; border: 0; border-right: 1px solid var(--cor-borda-sutil); border-bottom: 2px solid transparent; background: none; color: var(--cor-texto); font: inherit; text-align: left; cursor: pointer; }
+.config-abas .config-aba:last-child { border-right: 0; }
+.config-aba svg { width: 18px; height: 18px; color: var(--cor-neutro-grafico-secundario); }
+.config-aba__nome { font-size: 1.0625rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.config-aba__situacao { grid-column: 2; font-size: 0.9688rem; color: var(--cor-texto-fraco); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.config-aba__situacao--atencao { color: var(--cor-atencao-texto); }
+.config-abas .config-aba[aria-selected='true'] { border-bottom-color: var(--cor-marca-forte); }
+.config-aba[aria-selected='true'] :is(svg, .config-aba__nome) { color: var(--cor-marca-forte); }
+.config-abas .config-aba:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: -3px; }
+@media (max-width: 1180px) { .config-abas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- cada componente é um módulo (superfície, hairline e raio de Despesas) ---------- */
+.config-grupo { display: flex; flex-direction: column; gap: 14px; }
+.config-grupo[hidden] { display: none; }
+.configuracoes :is(.config-grupo > .config-secao, .config-grupo > .config-bloco, .config-grupo > .config-avancada) { box-sizing: border-box; min-width: 0; background: rgba(16, 23, 19, 0.9); border: 1px solid #1b241f; border-radius: 8px; padding: 20px 26px 24px; }
+.configuracoes .config-secao { display: flex; flex-direction: column; gap: 0.6rem; }
+.configuracoes .config-secao > * { max-width: none; }
+.configuracoes :is(.config-secao > h2, .config-grupo > .config-bloco > h3, .cat__cab > h2) { margin: 0; font: 400 1.375rem/1.2 var(--fonte-serif); color: var(--cor-texto); }
+.configuracoes .config-grupo > .config-bloco { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.configuracoes .config-grupo > .config-bloco > p { margin: 0; max-width: 80ch; font-size: 1.0625rem; line-height: 1.55; color: var(--cor-texto-suave); }
+.configuracoes .configuracoes__nota { margin: 0; max-width: 84ch; font-size: 1.0625rem; line-height: 1.55; color: var(--cor-texto-suave); }
+.config-duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 0.4rem; }
+.config-duas__parte { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.config-duas__parte + .config-duas__parte { padding-left: 28px; border-left: 1px solid var(--cor-borda-sutil); }
+.configuracoes .config-duas__parte .configuracoes__item { flex-direction: column; align-items: flex-start; border-bottom: 0; padding: 0; }
+.configuracoes .config-duas__parte .configuracoes__item input[type='password'] { flex: none; width: min(100%, 22rem); max-width: none; box-sizing: border-box; }
+@media (max-width: 980px) { .config-duas { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } .config-duas__parte + .config-duas__parte { padding-left: 0; border-left: 0; } }
+
+/* linhas: instituição | estado | ação */
+.configuracoes .configuracoes__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.configuracoes .configuracoes__item { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--cor-borda-sutil); }
+.configuracoes .configuracoes__item-nome { flex: 1 1 14rem; font-weight: 600; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.configuracoes .config-estado { flex: 0 0 12rem; font-size: 1rem; color: var(--cor-texto-suave); }
+.configuracoes .config-estado::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; }
+.configuracoes .config-estado--cadastrada { color: var(--cor-ok-texto); }
+.configuracoes .config-estado--erro { color: var(--cor-atencao-texto); }
+.configuracoes .configuracoes__item input[type='password'], .configuracoes .configuracoes__item input[type='text'] { flex: 1 1 12rem; max-width: 20rem; }
+.configuracoes .configuracoes__adicionar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.5rem; }
+.configuracoes .configuracoes__adicionar input { flex: 1 1 16rem; max-width: 26rem; }
+
+/* Manutenção avançada: disclosure fechado, visualmente rebaixado */
+.config-avancada > summary { cursor: pointer; width: max-content; font-size: 1.0625rem; font-weight: 600; color: var(--cor-texto-suave); }
+.config-avancada > summary:hover { color: var(--cor-texto); }
+.config-avancada > summary:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 3px; }
+.config-avancada[open] > summary { margin-bottom: 0.6rem; }
+.config-avancada .config-bloco { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem 0; border-top: 1px solid var(--cor-borda-sutil); }
+.config-avancada .config-bloco > h3 { margin: 0; }
+.config-avancada .config-bloco > p { margin: 0; max-width: 72ch; font-size: 1.0625rem; color: var(--cor-texto-suave); }
+
+/* Campo de arquivo: input real oculto visualmente; botão + nome sem truncar */
+.campo-arquivo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+.campo-arquivo__botao { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.campo-arquivo__botao--off { cursor: not-allowed; color: var(--cor-texto-fraco); border-style: dashed; }
+.campo-arquivo__input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; opacity: 0; }
+.campo-arquivo__botao:focus-within { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+.campo-arquivo__nome { font-size: 1rem; color: var(--cor-texto-suave); overflow-wrap: anywhere; min-width: 0; }
+
+/* credenciais: instituição | estado | senha | ações em colunas alinhadas entre as linhas */
+.configuracoes [data-testid='credenciais-documento-lista'] .configuracoes__item { display: grid; grid-template-columns: minmax(9rem, 1fr) 13.5rem minmax(10rem, 16rem) 6.5rem 6.5rem; gap: 0.5rem 1rem; align-items: center; }
+.configuracoes [data-testid='credenciais-documento-lista'] .configuracoes__item input { max-width: none; }
+@media (max-width: 1100px) { .configuracoes [data-testid='credenciais-documento-lista'] .configuracoes__item { display: flex; } }
+
+.configuracoes [data-testid='credenciais-documento-lista'] .configuracoes__item button { width: 100%; justify-content: center; }
+.config-avancada .config-bloco > button { align-self: flex-start; }
+
+.regras-aprendidas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.regras-aprendidas__item { display: grid; grid-template-columns: 1fr auto auto; gap: 0.75rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--cor-borda); }
+.regras-aprendidas__texto { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.regras-aprendidas__texto strong { overflow-wrap: anywhere; }
+.regras-aprendidas__meta { color: var(--cor-texto-suave, inherit); font-size: 0.85em; }
+.regras-aprendidas__acoes { display: flex; gap: 0.4rem; }
+@media (max-width: 640px) { .regras-aprendidas__item { grid-template-columns: 1fr; } }
+
+/* PIN de acesso */
+.configuracoes .pin-config__estado, .configuracoes .pin-config__form { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
+/* A base de 12rem de `.config-estado` é a LARGURA da coluna de estado nas linhas de credenciais (lado a lado). Dentro do estado do PIN, que é
+   uma coluna, a mesma base virava ALTURA (192 px de vazio entre "PIN ativo" e os botões). Aqui o estado ocupa só a sua linha de texto. */
+.configuracoes .pin-config__estado > .config-estado { flex: 0 0 auto; margin: 0; }
+.configuracoes .pin-config__acoes { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.configuracoes .pin-config__campo { display: flex; flex-direction: column; gap: 0.25rem; font-size: 1rem; }
+.configuracoes .pin-config__campo input { width: 12rem; letter-spacing: 0.35em; }
+.configuracoes .pin-config__codigo { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; max-width: 40rem; }
+.configuracoes .pin-config__codigo-valor { display: block; padding: 0.6rem 1rem; font-family: ui-monospace, Consolas, monospace; font-size: 1.375rem; letter-spacing: 0.12em; border: 1px solid var(--cor-marca-forte, #4ad496); border-radius: 10px; user-select: all; }
+.configuracoes .pin-config__confirma { display: flex; gap: 0.5rem; align-items: center; font-size: 1rem; cursor: pointer; }

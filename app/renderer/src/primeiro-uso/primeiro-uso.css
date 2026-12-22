@@ -1,0 +1,8 @@
+/* Assistente de primeiro uso — cartão discreto no topo do Início. */
+.assistente { margin: 0 0 1rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--cor-borda, rgba(234, 240, 237, 0.18)); background: var(--cor-superficie, #0f1914); color: var(--cor-texto, #eaf0ed); position: relative; z-index: 2; }
+.assistente__cab { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.assistente__cab h2 { margin: 0; font-size: 1.1563rem; }
+.assistente__progresso { font-size: 0.875rem; color: var(--cor-texto-suave, #cfdad4); }
+.assistente h3 { margin: 0.6rem 0 0.25rem; font-size: 1.0625rem; }
+.assistente p { margin: 0 0 0.5rem; font-size: 1.0625rem; line-height: 1.4; }
+.assistente__acoes { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 0.4rem; }

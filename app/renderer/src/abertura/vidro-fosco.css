@@ -1,0 +1,49 @@
+/* Vidro fosco da abertura. Código original deste projeto. */
+.vidro-fosco {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* película escura com um toque de branco: o texto claro mantém contraste mesmo sobre a parte mais iluminada da fumaça */
+  background: linear-gradient(rgba(255, 255, 255, calc(0.015 + var(--vf-pelicula, 0.3) * 0.1)), rgba(255, 255, 255, calc(0.015 + var(--vf-pelicula, 0.3) * 0.1))), rgba(3, 18, 12, 0.5);
+  -webkit-backdrop-filter: blur(var(--vf-desfoque, 14px)) saturate(var(--vf-saturacao, 1.25)) brightness(var(--vf-brilho, 1.1));
+  backdrop-filter: blur(var(--vf-desfoque, 14px)) saturate(var(--vf-saturacao, 1.25)) brightness(var(--vf-brilho, 1.1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 0 14px 2px rgba(255, 255, 255, 0.07),
+    0 4px 16px rgba(0, 0, 0, 0.18),
+    0 16px 56px rgba(0, 0, 0, 0.28);
+}
+
+.vidro-fosco__conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem;
+  border-radius: inherit;
+}
+
+/* Brilho diagonal: luz forte no canto superior esquerdo, apagando até o meio, e um leve retorno no canto oposto. */
+.vidro-fosco__brilho,
+.vidro-fosco__aro { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.vidro-fosco__brilho { background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 42%, transparent 64%, rgba(255, 255, 255, 0.05) 100%); }
+
+/* Aro de 3px: borda luminosa que clareia nas pontas da diagonal (anel recortado por máscara). */
+.vidro-fosco__aro {
+  padding: 3px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.02) 60%, rgba(255, 255, 255, 0.18));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Sem backdrop-filter: película mais densa, para o texto seguir legível. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vidro-fosco { background: rgba(14, 26, 20, 0.88); }
+}

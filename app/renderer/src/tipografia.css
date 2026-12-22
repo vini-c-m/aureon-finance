@@ -1,0 +1,12 @@
+/* Tipografia e legibilidade. Complementa o remapeamento monotônico dos tamanhos de fonte feito nas folhas de cada tela
+   (hierarquia preservada: o menor texto passou de ~11-12px para ~13,5-14px; secundário 14-15px; corpo 15-16px; títulos e valores
+   de destaque inalterados). Aqui ficam só as regras que o remapeamento não alcança: campos de formulário (o Chromium usa 13,33px por
+   padrão) e a entrelinha dos blocos de texto. Entrelinha em :where() (especificidade 0): qualquer regra de classe continua vencendo. */
+.app-content :is(input:not([type='checkbox'], [type='radio'], [type='file'], [type='range']), select, textarea) { font-family: inherit; font-size: 1.0625rem; }
+:where(.app-content__corpo) :where(p, li, td, th, dd, summary, label) { line-height: 1.5; }
+
+/* Revisão de legibilidade (04/12): escala generosa. Texto corrido do conteúdo 17px; tabelas 16px; títulos de cartão 19–21px.
+   :where() mantém especificidade baixa: regras de componente (já convertidas para a mesma escala) continuam vencendo. */
+.app-content__corpo { font-size: 1.0625rem; --t2-tam: 1.3125rem; --t3-tam: 1.1875rem; }
+:where(.app-content, .gaveta, [role='dialog']) table :is(th, td) { font-size: 1rem; }
+:where(.app-content, .gaveta, [role='dialog']) :where(small) { font-size: max(0.875rem, 0.9em); }

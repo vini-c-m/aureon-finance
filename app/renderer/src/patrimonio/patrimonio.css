@@ -1,0 +1,409 @@
+/* Patrimônio: recorte → patrimônio informado (+ composição) → posições → fontes separadas → leituras relacionadas.
+   Só apresentação; nenhuma regra financeira. Módulos = contextos (superfície discreta), não "um card por fonte". */
+.patrimonio.pat { gap: 14px; }
+
+/* recorte */
+.pat-recorte { display: flex; flex-direction: column; gap: 6px; }
+.pat-recorte__linha { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pat-recorte .patrimonio__abas { margin: 0; }
+.pat-recorte .pat-recorte__universo { margin: 0; padding: 0; border: 0; justify-content: flex-end; font-size: 1rem; }
+
+/* 1–3. patrimônio informado + composição */
+.patrimonio .pat-principal { display: grid; grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.45fr); gap: 0; padding: 0; }
+.pat-principal__lado { padding: 26px 30px 24px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.pat-principal__lado:only-child { grid-column: 1 / -1; }
+.pat-principal__comp { padding: 22px 30px 20px; border-left: 1px solid #1b241f; min-width: 0; }
+.pat-principal__valor { font: 300 clamp(2.2rem, 3.4vw, 2.9rem)/1.05 var(--fonte-serif); letter-spacing: -0.02em; margin: 10px 0 12px; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.pat-principal__moeda { font-size: 0.4em; color: var(--cor-texto-suave); vertical-align: 0.9em; letter-spacing: 0; }
+.pat-principal__cent { letter-spacing: 0; }
+.pat-principal__origem { margin: 0; font-size: 1.0625rem; }
+.pat-principal__origem b { font-weight: 600; }
+.pat-principal__ressalva { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; color: var(--cor-texto-suave); }
+.pat-principal__ressalva strong { color: var(--cor-texto); font-weight: 500; }
+.pat-principal__como { margin-top: 12px; font-size: 1rem; color: var(--cor-texto-suave); }
+.pat-principal__como summary { cursor: pointer; display: inline-block; border-bottom: 1px dotted var(--cor-neutro-grafico-auxiliar); list-style: none; }
+.pat-principal__como summary::-webkit-details-marker { display: none; }
+.pat-principal__como p { margin: 8px 0 0; line-height: 1.55; max-width: 62ch; }
+.pat-principal__indisp { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; padding: 4px 0 4px 16px; border-left: 2px solid var(--cor-neutro-grafico-auxiliar); }
+.pat-principal__indisp b { font-weight: 600; font-size: 1.0938rem; }
+.pat-principal__indisp span { font-size: 1rem; line-height: 1.5; color: var(--cor-texto-suave); max-width: 64ch; }
+.pat-principal .modulo__cab { margin-bottom: 8px; }
+.pat-principal .donut__leg { max-height: 480px; }
+.pat-principal .donut__grafico { align-self: start; margin-top: 4px; }
+
+/* 4. posições */
+.patrimonio .pat-posicoes { padding: 22px 28px 20px; }
+.pat-pos__resumo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 0 0 12px; border-bottom: 1px solid var(--cor-borda-sutil); }
+.pat-pos__rotulo { font-size: 1rem; color: var(--cor-texto-suave); }
+.pat-pos__valor { font-size: 1.0938rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pat-pos__pendente { font-size: 1rem; font-weight: 600; color: var(--cor-atencao-texto); }
+.pat-pos__aux { flex-basis: 100%; font-size: 0.9688rem; line-height: 1.5; color: var(--cor-texto-suave); }
+.pat-posicoes .modulo__nota { max-width: none; }
+.pat-pos__filtros { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 12px; }
+.pat-pos__grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.pat-pos__grupo-rotulo { font-size: 0.9688rem; color: var(--cor-texto-fraco); min-width: 5.5rem; }
+.app-content .pat-pos__grupo .selecao-direta { background: none; border: 0; border-bottom: 2px solid var(--cor-borda); border-radius: 0; padding: 0.25rem 0.1rem; font-size: 1rem; color: var(--cor-texto-suave); }
+.app-content .pat-pos__grupo .selecao-direta:hover { color: var(--cor-texto); border-bottom-color: var(--cor-neutro-grafico-auxiliar); }
+.app-content .pat-pos__grupo .selecao-direta[aria-pressed='true'] { color: var(--cor-texto); border-bottom-color: var(--cor-marca-forte); }
+.pat-posicoes .patrimonio__busca { border-radius: 2px; background: var(--cor-superficie); margin: 4px 0 8px; }
+.pat-posicoes .patrimonio__linha { padding: 0.65rem 0.15rem; }
+
+/* 5. fontes separadas */
+.patrimonio .pat-fontes { padding: 22px 28px 20px; }
+.pat-fontes__lista { list-style: none; margin: 6px 0 0; padding: 0; }
+.pat-fontes__fonte { padding: 12px 0; border-bottom: 1px solid var(--cor-borda-sutil); }
+.pat-fontes__fonte:last-child { border-bottom: 0; }
+.pat-fontes__linha { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; align-items: baseline; }
+.pat-fontes__nome { display: flex; flex-direction: column; gap: 2px; }
+.pat-fontes__nome b { font-size: 1.0938rem; font-weight: 600; }
+.pat-fontes__papel { font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.pat-fontes__total { font: 400 1.375rem/1.2 var(--fonte-serif); font-variant-numeric: lining-nums tabular-nums; }
+.pat-fontes__total--sem { font: 400 1.0625rem 'IBM Plex Sans', system-ui, sans-serif; color: var(--cor-texto-suave); }
+.pat-fontes__qtd { font-size: 1rem; color: var(--cor-texto-suave); }
+.pat-fontes__nota { margin: 6px 0 0; font-size: 0.9688rem; line-height: 1.5; color: var(--cor-texto-suave); max-width: 90ch; }
+.pat-fontes__det { margin-top: 8px; font-size: 1rem; }
+.pat-fontes__det summary { cursor: pointer; display: inline-block; color: var(--cor-texto-suave); border-bottom: 1px dotted var(--cor-neutro-grafico-auxiliar); list-style: none; }
+.pat-fontes__det summary::-webkit-details-marker { display: none; }
+.pat-fontes__det .resumo-carteira__composicao { margin-top: 10px; max-width: 560px; }
+.pat-fontes__det .botao-link { margin-top: 8px; }
+.pat-fontes__det .resumo-carteira__ativos { margin-top: 8px; max-width: 560px; }
+/* F3.1: nomes completos permanecem legíveis no detalhe, sem depender de hover. */
+.pat-fontes__det .resumo-carteira__composicao-nome { white-space: normal; overflow: visible; overflow-wrap: break-word; }
+
+/* 6. leituras financeiras relacionadas (rebaixadas) */
+.pat-leituras { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--cor-borda); }
+.pat-leituras__cab h2 { margin: 0; font: 400 1.25rem/1.2 var(--fonte-serif); }
+.pat-leituras__cab .modulo__nota { margin-top: 6px; }
+.patrimonio .pat-leituras > .card { background: rgba(255, 255, 255, 0.024); border: 1px solid #1b241f; border-radius: 8px; padding: 22px 28px 22px; }
+.pat-leituras .card h2 { font: 400 1.25rem/1.2 var(--fonte-serif); margin: 0; }
+.patrimonio .pat-leituras .card__numero { font: 400 1.5rem/1.2 var(--fonte-serif); }
+.pat-leituras .estado-vazio { margin-top: 10px; }
+
+/* ---------- Bens declarados manualmente (fonte separada; linguagem aprovada: módulo + hairlines) ---------- */
+.bens-manuais { display: flex; flex-direction: column; gap: 0.6rem; }
+.bens-manuais .modulo__nota { margin: 0; max-width: 90ch; }
+.bem-manual__form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem 1.1rem; padding: 0.9rem 0 0.2rem; border-top: 1px solid var(--cor-borda-sutil); }
+.bem-manual__campo { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.bem-manual__campo > span { font-size: 1rem; color: var(--cor-texto-suave); }
+.bem-manual__campo input { width: 100%; }
+.bem-manual__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; }
+.bem-manual__form > .bem-manual__acoes { grid-column: 1 / -1; }
+.bem-manual__subtotal { margin: 0; font-size: 1.0625rem; color: var(--cor-texto-suave); }
+.bem-manual__subtotal b { color: var(--cor-texto); font-weight: 600; }
+.bem-manual__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.bem-manual__lista > li { padding: 0.7rem 0; border-top: 1px solid var(--cor-borda-sutil); display: flex; flex-direction: column; gap: 0.45rem; }
+.bem-manual__linha { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; }
+.bem-manual__texto { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.bem-manual__nome { font-weight: 600; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.bem-manual__meta { font-size: 1rem; color: var(--cor-texto-suave); }
+.bem-manual__valor { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.bem-manual__historico { margin: 0; padding: 0 0 0 1.1rem; font-size: 1rem; color: var(--cor-texto-suave); }
+.bem-manual__removidos { font-size: 1rem; color: var(--cor-texto-suave); }
+.bem-manual__removidos > summary { cursor: pointer; width: max-content; }
+.bem-manual__removidos > summary:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+@media (max-width: 1100px) { .bem-manual__form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.valor-privado--oculto { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.valor-privado--oculto > span:first-child { font-size: 1rem; color: var(--cor-texto-suave); }
+
+/* O espaço do conteúdo, já descontado o menu, governa a composição. */
+.pat-principal__comp { container: pat-composicao / inline-size; }
+.patrimonio__abas { flex-wrap: wrap; }
+.patrimonio .patrimonio__linha-principal { min-width: 0; flex-basis: 220px; }
+.patrimonio :is(.patrimonio__linha-nome, .patrimonio__linha-meta) { white-space: normal; overflow-wrap: break-word; overflow: visible; }
+.app-content .patrimonio .patrimonio__linha-acoes { flex-wrap: wrap; white-space: normal; }
+@media (max-width: 1100px) {
+  .patrimonio .pat-principal { grid-template-columns: minmax(0, 1fr); }
+  .pat-principal__comp { border-left: 0; border-top: 1px solid #1b241f; }
+  .pat-fontes__linha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pat-fontes__qtd { grid-column: 1 / -1; }
+}
+.carteiras-usuario { display: flex; flex-direction: column; gap: 0.6rem; }
+.carteiras-usuario .modulo__nota { margin: 0; max-width: 90ch; }
+.carteiras-usuario__nova { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem 0.9rem; }
+.declaracao-ativo { display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-start; }
+.declaracao-ativo__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem 0.9rem; }
+.ver-detalhes { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.4rem; align-items: flex-start; }
+.ver-detalhes__tabela { width: 100%; border-collapse: collapse; font-size: 1.0625rem; }
+.ver-detalhes__tabela th, .ver-detalhes__tabela td { text-align: left; padding: 0.3rem 0.5rem; border-top: 1px solid var(--cor-borda-sutil); }
+.ver-detalhes__tabela th:nth-child(n+2), .ver-detalhes__tabela td:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+.evolucao { display: flex; flex-direction: column; gap: 0.6rem; scroll-margin-top: 12px; }
+.evolucao .modulo__nota { margin: 0; max-width: 90ch; }
+.evolucao__filtros { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
+.evolucao__grafico { display: flex; flex-direction: column; gap: 0.3rem; }
+.evolucao__svg { width: 100%; height: auto; max-height: 260px; color: var(--cor-texto-suave); }
+.evolucao__svg circle { cursor: pointer; outline-offset: 2px; }
+
+/* ---------- Legibilidade: ajustes LOCAIS nos cards Resultado Realizado, Meus Proventos e Rendimentos por tipo e por ano.
+   O contraste maior vem de redefinir --cor-texto-suave só dentro destes cards; nenhum token global é alterado. ---------- */
+.resultado-realizado, .meus-proventos, .rendimentos-ano { --cor-texto-suave: var(--cor-texto-corpo); }
+:is(.resultado-realizado, .meus-proventos, .rendimentos-ano) .patrimonio__nota-compacta { font-size: 1.0938rem; line-height: 1.55; max-width: 70ch; margin: 8px 0 0; }
+:is(.resultado-realizado, .meus-proventos, .rendimentos-ano) .patrimonio__nota-compacta b { color: var(--cor-texto-corpo); font-weight: 700; }
+:is(.resultado-realizado, .meus-proventos) .estado-vazio__titulo { font-size: 1.1563rem; }
+:is(.resultado-realizado, .meus-proventos, .rendimentos-ano) .estado-vazio__texto { font-size: 1.0938rem; line-height: 1.55; max-width: 70ch; }
+:is(.resultado-realizado, .meus-proventos) .resultado-realizado__resumo-rotulo { font-size: 1.0938rem; }
+:is(.resultado-realizado, .meus-proventos) :is(.resultado-realizado__percentual, .resultado-realizado__detalhe, .patrimonio__linha-meta) { font-size: 1.0938rem; }
+:is(.resultado-realizado, .meus-proventos) .meus-proventos__aviso { font-size: 1.0938rem; line-height: 1.55; }
+:is(.resultado-realizado, .meus-proventos, .rendimentos-ano) .ver-detalhes__tabela { font-size: 1.0938rem; }
+:is(.resultado-realizado, .meus-proventos, .rendimentos-ano) .ver-detalhes__tabela :is(th, td) { padding: 0.5rem 0.5rem; }
+:is(.resultado-realizado, .meus-proventos, .rendimentos-ano) .ver-detalhes__tabela caption { font-size: 1.0938rem; padding: 10px 0 6px; }
+:is(.resultado-realizado, .meus-proventos, .rendimentos-ano) :is(.botao-link, .resultado-realizado__expandir) { font-size: 1.0938rem; min-height: 44px; }
+
+/* Tabela mensal de proventos: um valor nunca quebra no meio; o rótulo da soma fica alinhado como a coluna "Mês". */
+.rendimentos-ano__meses td { white-space: nowrap; }
+.rendimentos-ano__meses td:last-child { white-space: normal; }
+.rendimentos-ano__meses tfoot th { text-align: left; }
+.rendimentos-ano__meses tfoot :is(th, td) { font-weight: 600; }
+/* Rendimentos: tabela dos tipos de renda (nome + motivo curto + selo de situação) */
+.rendimentos-ano__tipo { display: block; font-size: 1.1563rem; font-weight: 600; }
+.rendimentos-ano__motivo { display: block; margin-top: 6px; font-size: 1.0938rem; line-height: 1.5; color: var(--cor-texto-suave); max-width: 60ch; }
+.rendimentos-ano [data-testid='rendimentos-ano-tipos'] td { padding: 16px 8px; vertical-align: middle; }
+.rendimentos-ano [data-testid='rendimentos-ano-tipos'] td:nth-child(2) { width: 11rem; }
+.rendimentos-ano [data-testid='rendimentos-ano-tipos'] td:nth-child(2) .selo-situacao { text-align: center; white-space: normal; }
+.rendimentos-ano [data-testid='rendimentos-ano-tipos'] :is(th, td):nth-child(3) { width: 4.5rem; }
+.rendimentos-ano__det { font-size: 1.0938rem; margin-top: 4px; }
+.rendimentos-ano__det > summary { font-size: 1.0938rem; color: var(--cor-texto-corpo); min-height: 44px; line-height: 44px; border-bottom: 0; text-decoration: underline dotted; text-underline-offset: 3px; }
+.rendimentos-ano__det > summary:focus-visible { outline: 2px solid var(--cor-atencao-texto); outline-offset: 2px; border-radius: 2px; }
+.rendimentos-ano__det[open] > summary { color: var(--cor-texto); }
+.rendimentos-ano__det-corpo { padding: 2px 0 8px 14px; border-left: 2px solid #2a3330; }
+
+/* Correções da verificação em 125%/150% */
+.meus-proventos :is(select, option, label, li) { font-size: 1.0938rem; }
+.meus-proventos :is(.patrimonio__linha-nome, .patrimonio__linha-valor) { font-size: 1.0938rem; }
+.app-content .rendimentos-ano .pat-pos__grupo .selecao-direta { font-size: 1.0938rem; padding: 0.5rem 0.25rem; min-height: 44px; }
+.meus-proventos .distribuicao-categorias__cabecalho { font-size: 1.0938rem; }
+
+/* Seções de apoio recolhidas; o topo mostra só o patrimônio identificado e as decisões. */
+.pat-secao { border: 1px solid var(--cor-borda); border-radius: 12px; background: var(--cor-superficie); }
+.pat-secao + .pat-secao { margin-top: 10px; }
+.pat-secao__titulo { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 14px 18px; font-weight: 600; color: var(--cor-texto); list-style: none; }
+.pat-secao__titulo::-webkit-details-marker { display: none; }
+.pat-secao__titulo::before { content: "▸"; color: var(--cor-texto-suave); }
+.pat-secao[open] > .pat-secao__titulo::before { content: "▾"; }
+.pat-secao__resumo { font-weight: 400; font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.pat-secao__corpo { display: flex; flex-direction: column; gap: 16px; padding: 0 18px 18px; }
+.pat-secao, .pat-secao__corpo, .pat-secao__corpo :where(section, div, article) { min-width: 0; }
+.pat-secao__corpo > * { max-width: 100%; }
+
+/* ----: grupo Patrimônio (Visão geral, Carteira, Proventos) ---- */
+.pat-semantica { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.pat-semantica .sem-tag { font: 0.9688rem var(--fonte-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.05rem 0.5rem; border: 1px solid var(--cor-borda); border-radius: 10px; color: var(--cor-texto-suave); }
+.pat-semantica .sem-tag--rec { color: var(--cor-marca-forte); border-color: var(--cor-marca-forte); }
+.pat-semantica .sem-tag--real { color: var(--cor-atencao-texto); border-color: var(--cor-atencao-texto); }
+.seletor-mes__rotulo { display: block; font: 0.9688rem var(--fonte-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-texto-fraco); line-height: 1.1; }
+.pat--grupo .pat-recorte--geral { margin-bottom: 0; }
+.pat-recorte--barra { padding: 0.6rem 0.8rem; background: rgba(19, 26, 22, 0.94); border: 1px solid var(--cor-borda); border-radius: 3px; }
+.pat-recorte__controles { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 0.8rem; }
+.pat-recorte__controles .patrimonio__busca { flex: 1 1 14rem; min-width: 12rem; margin: 0; }
+.pat-filtro { display: grid; gap: 0.15rem; font-size: 0.9688rem; color: var(--cor-texto-fraco); }
+/* Largura mínima fixa; cresce só quando o nome escolhido é maior (nunca cortado). */
+.pat-filtro select { field-sizing: content; min-width: 13rem; max-width: 100%; font: inherit; font-size: 0.9688rem; color: var(--cor-texto); background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: 3px; padding: 0.3rem 0.5rem; }
+.pat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.5rem; }
+.proventos-resultado { display: grid; gap: 14px; }
+
+/* Visão geral: hero compacto + Composição ao lado da Evolução */
+.patrimonio .pat-hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.7fr); gap: 1.2rem; padding: 1.1rem 1.3rem; align-items: start; }
+.pat-hero .pat-principal__lado { padding: 0; }
+.pat-hero__titulares { margin: 0 0 0.6rem; }
+.pat-hero__lado { border-left: 1px solid var(--cor-borda-sutil); padding-left: 1.1rem; display: grid; gap: 0.3rem; align-content: start; }
+.pat-kpi { display: grid; gap: 0.15rem; font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.pat-kpi__rot { font: 0.9688rem var(--fonte-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-texto-fraco); }
+.pat-kpi__linha b { color: var(--cor-texto); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.pat-kpi__nota { font-size: 0.9688rem; color: var(--cor-texto-fraco); }
+.pat-duas > .modulo { min-width: 0; }
+.pat-duas .pat-composicao { padding: 1rem 1.1rem; }
+@media (max-width: 900px) { .patrimonio .pat-hero { grid-template-columns: 1fr; } .pat-hero__lado { border-left: 0; padding-left: 0; } }
+.pat-hero .pat-principal__ressalva { display: inline; margin: 0 0.6rem 0 0; font-size: 0.9688rem; }
+.pat-hero .pat-principal__origem { margin: 0.1rem 0 0.2rem; }
+.pat-hero .pat-principal__como { margin-top: 0.4rem; }
+.pat-duas .serie-tip { white-space: normal; max-width: 230px; }
+
+/* Estabilização: hero ~235 px e Composição/Evolução na primeira tela em 1240×850 */
+.patrimonio .pat-hero { padding: 0.75rem 1.1rem 0.8rem; gap: 1rem; }
+.pat-hero .pat-principal__valor { font-size: clamp(2rem, 2.6vw, 2.5rem); margin: 0.15rem 0 0.3rem; }
+.pat-hero .gf__rot { margin: 0; }
+.pat-hero__titulares { margin: 0 0 0.25rem; }
+.pat-hero__titulares .aba { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.pat-hero .pat-principal__origem { margin: 0 0 0.15rem; }
+.pat-hero__lado { gap: 0.5rem; }
+.pat-hero .pat-kpi { gap: 0.05rem; }
+.pat-hero .pat-kpi__nota { line-height: 1.3; }
+.pat-hero .pat-principal__como { margin-top: 0.25rem; }
+.evolucao__como { margin: 0 0 0.4rem; }
+.pat-duas .modulo { padding-top: 0.8rem; }
+.patrimonio .pat-hero { grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.8fr); }
+.pat-kpi__linha--fontes b { font-size: 1.1563rem; }
+.pat-kpi__nota { font-size: 0.9688rem; }
+.pat--grupo .desp-contexto { margin-bottom: 0.35rem; }
+.pat--grupo .faixa-pendencias { margin-bottom: 0.6rem; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.pat--grupo .pat-duas { gap: 12px; }
+
+/* ---------- Proventos e resultado: dois cards distintos, KPIs no topo, detalhe secundário (só apresentação) ---------- */
+.proventos-resultado .desp-duas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1100px) { .proventos-resultado .desp-duas { grid-template-columns: 1fr; } }
+.proventos-resultado :is(.meus-proventos, .resultado-realizado) { padding: 24px 26px 22px; border-top-width: 3px; display: flex; flex-direction: column; gap: 14px; }
+.proventos-resultado .meus-proventos { border-top-color: var(--cor-marca-forte); }
+.proventos-resultado .resultado-realizado { border-top-color: var(--cor-atencao-texto); }
+.proventos-resultado :is(.meus-proventos, .resultado-realizado) > .resumo-carteira__cabecalho { margin: 0; }
+.proventos-resultado :is(.meus-proventos, .resultado-realizado) h2 { font-size: 1.375rem; margin: 0; }
+.proventos-resultado :is(.meus-proventos, .resultado-realizado) > * { margin-top: 0; margin-bottom: 0; }
+
+/* explicação curta; o texto completo fica em "Como ler" */
+.proventos-resultado .pr-escopo { display: flex; flex-direction: column; gap: 6px; }
+.proventos-resultado .pr-escopo__curto { font-size: 1rem; color: var(--cor-texto-suave); }
+.proventos-resultado .pr-como summary { cursor: pointer; font-size: 1rem; color: var(--cor-texto-suave); text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+.proventos-resultado .pr-como p { margin: 6px 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--cor-texto-suave); max-width: none; }
+.proventos-resultado .resultado-realizado__nota-conceito { margin: 0; font-size: 1.0625rem; line-height: 1.5; max-width: none; }
+.proventos-resultado .pr-chip { display: inline-block; font-size: 0.9688rem; padding: 1px 10px; border: 1px solid var(--cor-borda-sutil); border-radius: 999px; color: var(--cor-texto-suave); white-space: normal; }
+
+/* KPIs: o principal ocupa a linha inteira; os de apoio ficam menores, em colunas iguais */
+.proventos-resultado .resultado-realizado__resumo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--cor-borda-sutil); }
+.proventos-resultado .resultado-realizado__resumo-item { gap: 4px; min-width: 0; }
+.proventos-resultado .resultado-realizado__resumo-item--destaque { grid-column: 1 / -1; gap: 6px; }
+.proventos-resultado .resultado-realizado__resumo-rotulo { font-size: 0.9688rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cor-texto-suave); }
+.proventos-resultado .pr-rotulo-sub { text-transform: none; letter-spacing: 0; }
+.proventos-resultado .resultado-realizado__resumo-item--destaque .card__numero { font: 400 clamp(2rem, 2.8vw, 2.6rem)/1.1 var(--fonte-serif); white-space: nowrap; }
+.proventos-resultado .resultado-realizado__resumo-item:not(.resultado-realizado__resumo-item--destaque) .card__numero { font: 400 clamp(1.15rem, 1.6vw, 1.45rem)/1.2 var(--fonte-serif); white-space: nowrap; }
+.proventos-resultado .resultado-realizado__resumo-item .patrimonio__nota-compacta { font-size: 0.9688rem; margin: 0; }
+.proventos-resultado .resultado-realizado__resumo .distribuicao-categorias { margin: 6px 0 0; padding: 0; font-size: 0.9688rem; gap: 2px; }
+.proventos-resultado .resultado-realizado__resumo .distribuicao-categorias li { padding: 0; }
+
+/* "Ver detalhes": ação secundária, à direita, fora do conteúdo principal */
+.proventos-resultado .ver-detalhes { align-items: flex-end; margin: 0; }
+.proventos-resultado .ver-detalhes > button { font-size: 0.9688rem; min-height: 32px; padding: 0 14px; border: 1px solid var(--cor-borda); border-radius: 999px; text-decoration: none; color: var(--cor-texto-suave); background: transparent; }
+.proventos-resultado .ver-detalhes > button:hover { color: var(--cor-texto); border-color: var(--cor-neutro-grafico-secundario); }
+.proventos-resultado .ver-detalhes > div { width: 100%; }
+
+/* informação secundária: listas e distribuição, menores e mais limpas */
+.proventos-resultado .pr-secundario { display: flex; flex-direction: column; gap: 10px; }
+.proventos-resultado .pr-secundario .patrimonio__secao-cabecalho { margin: 10px 0 0; }
+.proventos-resultado .pr-secundario h3 { font: 600 0.9688rem var(--fonte-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-texto-suave); margin: 0; }
+.proventos-resultado .pr-secundario .patrimonio__lista-compacta { margin: 0; }
+.proventos-resultado .pr-secundario .patrimonio__linha { padding: 0.45rem 0; border-top: 1px solid var(--cor-borda-sutil); gap: 0.6rem; }
+.proventos-resultado .pr-secundario .patrimonio__linha-nome { font-size: 1.0625rem; font-weight: 600; }
+.proventos-resultado .pr-secundario :is(.patrimonio__linha-meta, .resultado-realizado__percentual, .resultado-realizado__detalhe) { font-size: 0.9688rem; }
+.proventos-resultado .pr-secundario .patrimonio__linha-valor { font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.proventos-resultado .pr-secundario :is(.botao-link, .resultado-realizado__expandir) { font-size: 0.9688rem; min-height: 32px; color: var(--cor-texto-suave); }
+.proventos-resultado .pr-secundario [data-testid="meus-proventos-ativos-lista"] { max-height: 21rem; overflow-y: auto; padding-right: 6px; }
+.proventos-resultado .pr-secundario .resultado-realizado__distribuicao { margin: 0; }
+.proventos-resultado .pr-secundario .resultado-realizado__distribuicao .patrimonio__nota-compacta { font-size: 0.9688rem; margin: 0 0 4px; }
+.proventos-resultado .pr-secundario .distribuicao-categorias li { padding: 0.3rem 0; font-size: 1.0625rem; }
+.proventos-resultado .pr-secundario .patrimonio__ver-todas { align-self: flex-start; }
+.proventos-resultado .distribuicao-categorias { gap: 0.15rem; }
+.proventos-resultado .distribuicao-categorias__cabecalho { margin: 0; gap: 10px; align-items: baseline; }
+.proventos-resultado .distribuicao-categorias__cabecalho span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.proventos-resultado .resultado-realizado__resumo .distribuicao-categorias__cabecalho { font-size: 0.9688rem; font-weight: 400; color: var(--cor-texto-suave); }
+.proventos-resultado .resultado-realizado__resumo .distribuicao-categorias__cabecalho .patrimonio__nota-compacta { font-size: 0.9688rem; margin: 0; }
+.proventos-resultado .pr-secundario .distribuicao-categorias li { padding: 0.35rem 0; border-top: 1px solid var(--cor-borda-sutil); }
+.proventos-resultado .pr-secundario .distribuicao-categorias__cabecalho { font-size: 1.0625rem; }
+
+/* "Por ativo": seis linhas compactas; grade sem quebra e encaixe ao concluir a rolagem. */
+.proventos-resultado .pr-secundario [data-testid="meus-proventos-ativos-lista"] { --pr-linha: 3.4rem; max-height: calc(var(--pr-linha) * 6); overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; gap: 0; }
+.proventos-resultado .pr-secundario [data-testid="meus-proventos-ativos-lista"] > li { box-sizing: border-box; height: var(--pr-linha); flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; scroll-snap-align: start; align-items: center; }
+.proventos-resultado .pr-secundario [data-testid="meus-proventos-ativos-lista"] :is(.patrimonio__linha-nome, .patrimonio__linha-meta) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.proventos-resultado .pr-secundario [data-testid="meus-proventos-ativos-lista"] .patrimonio__linha-principal { min-width: 0; line-height: 1.25; }
+.proventos-resultado .pr-secundario [data-testid="meus-proventos-ativos-lista"] .botao-link { white-space: nowrap; }
+
+/* O Resumo anual divide a linha com a Composição (coluna estreita em janelas ~1200px): a tabela de 5 colunas precisa caber sem cortar nem rolar por dentro.
+   Fonte no piso de legibilidade (0,85rem), respiro menor entre colunas e quebra de palavra só como último recurso. */
+.pat-duas .ver-detalhes__tabela { font-size: 0.9688rem; }
+.pat-duas .ver-detalhes__tabela :is(th, td) { padding: 0.4rem 0.4rem; overflow-wrap: break-word; }
+.pat-duas .ver-detalhes > div { max-width: 100%; overflow-x: auto; }
+
+/* Resumo anual (revisão de legibilidade, 04/12): em coluna estreita cada ano vira uma ficha rotulada; datas, anos e valores nunca se partem. */
+.pat-duas > .evolucao-anual { grid-column: 1 / -1; }
+[data-testid="resumo-anual"] { container-type: inline-size; }
+.evolucao-anual h3 { margin-top: 0; }
+.resumo-anual-tabela caption { text-align: left; font-weight: 700; color: var(--cor-texto); padding: 0.8rem 0 0.3rem; }
+.resumo-anual-tabela td:first-child { white-space: nowrap; }
+@container (max-width: 780px) {
+  .resumo-anual-tabela.ver-detalhes__tabela,
+  .resumo-anual-tabela.ver-detalhes__tabela :is(caption, tbody, tr) { display: block; width: 100%; }
+  .resumo-anual-tabela.ver-detalhes__tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .resumo-anual-tabela.ver-detalhes__tabela tr { border: 1px solid var(--cor-borda-sutil); border-radius: 8px; padding: 0.5rem 0.4rem; margin-bottom: 0.5rem; }
+  .resumo-anual-tabela.ver-detalhes__tabela td { display: grid; grid-template-columns: minmax(8.5rem, 38%) minmax(0, 1fr); gap: 0.8rem; align-items: baseline; width: 100%; box-sizing: border-box; border: 0; text-align: left; white-space: normal; padding: 0.22rem 0.5rem; }
+  .resumo-anual-tabela.ver-detalhes__tabela td::before { content: attr(data-rotulo); color: var(--cor-texto-suave); }
+  .resumo-anual-tabela.ver-detalhes__tabela td:first-child { font-size: 1.1875rem; font-weight: 700; white-space: nowrap; }
+}
+
+/* ---------- (concisão, fase 1): selos e ⓘ na Visão geral e na Carteira. Só apresentação; tamanhos no piso de legibilidade. ---------- */
+.pat-hero .gf__rot { display: inline-flex; align-items: center; gap: 0.3rem; }
+.pat-hero__selos { margin: 0.1rem 0 0.35rem; }
+.pat-hero .pat-principal__ressalva--atencao { color: var(--cor-texto-corpo); }
+.pat-principal__marca { color: var(--cor-atencao-texto); font-family: var(--fonte-mono); }
+.pat-hero .pat-kpi .selos-ui { margin-top: 0.2rem; }
+.pat-kpi__linha--fontes { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.pat-kpi__fonte { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.pat-kpi__ponto { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.pat-pos__pendente-linha { display: inline-flex; align-items: center; gap: 0.25rem; }
+.patrimonio__linha-meta .pat-ausente { color: #b9beff; }
+.pat-kpi__comparacao { color: var(--cor-texto-fraco); white-space: nowrap; }
+.resumo-anual-tabela + .resumo-anual-tabela { margin-top: 0.5rem; }
+[data-testid='resumo-anual-nota'] .selo-ui { margin-right: 0.2rem; }
+.evolucao .modulo__cab h2 { display: inline-flex; align-items: center; gap: 0.35rem; }
+.evolucao .modulo__leg .selo-ui { margin-left: 0.25rem; }
+.leitura-ui + .leitura-ui { margin-top: 0.25rem; }
+
+/* ===== (concisão, fase 2): Fontes e cobertura ===== */
+.pat-fontes__nome .selo-ui { align-self: flex-start; }
+.pat-fontes__nota--tempo, .pat-fontes__nota--atencao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.45rem; }
+.pat-fontes__nota--atencao { color: var(--cor-texto-corpo); }
+.pat-fontes__marca { font-family: var(--fonte-mono); color: var(--cor-texto-suave); }
+.pat-fontes__marca--atencao { color: var(--cor-atencao-texto); }
+.pat-fontes__problema { margin: 8px 0 0; padding: 8px 12px; border-left: 2px solid rgba(245, 185, 66, 0.55); background: rgba(245, 185, 66, 0.05); border-radius: 0 8px 8px 0; font-size: 1rem; line-height: 1.5; }
+.pat-fontes__problema p { margin: 0; max-width: 90ch; }
+.pat-fontes__problema b { color: var(--cor-texto); font-weight: 600; }
+.pat-fontes__acao { margin-top: 4px !important; color: var(--cor-texto-corpo); }
+/* Barra da parte da categoria dentro da fonte: só pintura do percentual do contrato. */
+.pat-fontes__barra { flex: 0 0 96px; height: 6px; align-self: center; border-radius: 3px; background: rgba(242, 233, 220, 0.08); overflow: hidden; }
+.pat-fontes__barra > span { display: block; height: 100%; border-radius: 3px; background: var(--cor-marca); }
+.pat-fontes__barra--vazia { background: transparent; border: 1px dashed rgba(242, 233, 220, 0.18); height: 4px; }
+/* Cobertura BTG: barra do percentual lido e marca de situação por linha. */
+.pat-cobertura-btg__doc > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; cursor: pointer; }
+.pat-cobertura-btg__barra { flex: 0 0 140px; height: 8px; border-radius: 4px; background: rgba(242, 233, 220, 0.08); overflow: hidden; }
+.pat-cobertura-btg__barra > span { display: block; height: 100%; border-radius: 4px; background: var(--cor-atencao-texto); }
+.pat-cobertura-btg__barra--completa > span { background: var(--cor-marca); }
+.pat-cobertura-btg__marca { display: inline-block; width: 1.1em; margin-right: 0.3rem; font-family: var(--fonte-mono); }
+.pat-cobertura-btg__marca--lido-completo { color: var(--cor-marca-forte); }
+.pat-cobertura-btg__marca--lido-parcial { color: var(--cor-atencao-texto); }
+.pat-cobertura-btg__marca--nao-lido { color: var(--cor-texto-suave); }
+/* Classe comprovada: barra empilhada das cinco situações (contagens do contrato). */
+.pat-prova-classe__barra { display: flex; gap: 2px; height: 12px; margin: 10px 0 6px; max-width: 640px; border-radius: 6px; overflow: hidden; }
+.pat-prova-classe__parte { min-width: 3px; }
+.pat-prova-classe__ponto { display: inline-block; width: 10px; height: 10px; margin-right: 0.5rem; border-radius: 50%; vertical-align: baseline; }
+.pat-prova-classe__ponto--duas { background: var(--cor-marca); }
+.pat-prova-classe__ponto--uma { background: #7fd8b0; }
+.pat-prova-classe__ponto--sem { background: transparent; box-shadow: inset 0 0 0 1px var(--cor-texto-suave); }
+.pat-prova-classe__parte.pat-prova-classe__ponto--sem { background: repeating-linear-gradient(135deg, rgba(242, 233, 220, 0.16) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px rgba(242, 233, 220, 0.25); }
+.pat-prova-classe__ponto--conflito { background: var(--cor-atencao-texto); }
+.pat-prova-classe__ponto--divergente { background: var(--cor-negativo); }
+/* Meus Proventos: alerta com título e ação; medidor de contas com o mês inteiro. */
+.meus-proventos__aviso.pr-alerta p { margin: 0; max-width: 90ch; }
+.meus-proventos__aviso.pr-alerta b { font-weight: 600; color: var(--cor-texto); }
+.pr-alerta__acao { margin-top: 4px !important; }
+.meus-proventos__aviso.pr-cobertura { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.pr-medidor { display: inline-flex; gap: 3px; flex: none; }
+.pr-medidor__seg { width: 18px; height: 10px; border-radius: 3px; border: 1px dashed rgba(242, 233, 220, 0.35); }
+.pr-medidor__seg--cheio { border: 1px solid var(--cor-marca); background: var(--cor-marca); }
+/* Zero confirmado: moldura sólida, o oposto visual do tracejado de "sem documento". */
+.pr-zero-confirmado { display: inline-block; margin-left: 0.35rem; padding: 0.1rem 0.55rem; border: 1px solid var(--cor-marca); border-radius: 7px; color: var(--cor-marca-forte); font-size: 0.9688rem; font-weight: 500; vertical-align: middle; }
+.pr-a-receber__ok { color: var(--cor-marca-forte); font-weight: 500; }
+/* Rendimentos por ano: régua dos 12 meses com a cobertura que o contrato traz. */
+.rendimentos-ano__regua { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 1.25rem; margin: 10px 0 4px; }
+.rendimentos-ano__regua-meses { display: grid; grid-template-columns: repeat(12, minmax(30px, 40px)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.rendimentos-ano__regua-mes { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.rendimentos-ano__regua-cel, .rendimentos-ano__regua-chave { display: block; width: 100%; height: 14px; border-radius: 3px; }
+.rendimentos-ano__regua-chave { display: inline-block; width: 16px; height: 10px; vertical-align: middle; margin-right: 0.25rem; }
+.rendimentos-ano__regua-rot { font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.rendimentos-ano__regua-mes--completa .rendimentos-ano__regua-cel, .rendimentos-ano__regua-chave.rendimentos-ano__regua-mes--completa { background: var(--cor-marca); }
+.rendimentos-ano__regua-mes--parcial .rendimentos-ano__regua-cel, .rendimentos-ano__regua-chave.rendimentos-ano__regua-mes--parcial { background: repeating-linear-gradient(135deg, rgba(245, 185, 66, 0.75) 0 3px, rgba(245, 185, 66, 0.2) 3px 6px); }
+.rendimentos-ano__regua-mes--nenhuma .rendimentos-ano__regua-cel, .rendimentos-ano__regua-chave.rendimentos-ano__regua-mes--nenhuma { border: 1px dashed rgba(242, 233, 220, 0.35); }
+.rendimentos-ano__regua-leg { display: flex; flex-direction: column; gap: 2px; font-size: 1rem; color: var(--cor-texto-corpo); }
+.rendimentos-ano__regua-chaves { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.pat-pos__motivo { color: var(--cor-texto-suave); font-size: 0.9688rem; }
+.pat-origens { margin: 10px 0 4px; display: grid; gap: 6px; }
+.pat-origens__linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.pat-origens__linha dt { min-width: 12.5rem; color: var(--cor-texto-fraco); font-size: 0.9688rem; }
+.pat-origens__linha dd { margin: 0; color: var(--cor-texto-corpo); font-size: 1.0625rem; font-weight: 600; }
+.pat-origens__linha--data dd { font-weight: 400; color: var(--cor-texto-suave); }
+.pat-negativas { margin: 4px 0 10px; padding: 8px 12px; border-left: 3px solid var(--cor-atencao-texto); background: var(--cor-atencao-fundo); color: var(--cor-texto-corpo); font-size: 1rem; line-height: 1.5; }

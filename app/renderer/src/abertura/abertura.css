@@ -1,0 +1,108 @@
+/* Tela de boas-vindas. Só tokens do tema; nenhuma tipografia global é alterada. */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  color-scheme: dark;
+  background: var(--cor-fundo, #080e0b);
+  color: var(--cor-texto, #eaf0ed);
+  opacity: 1;
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.abertura--saindo { opacity: 0; pointer-events: none; }
+
+/* fundo: gradiente leve (fallback sem WebGL) + Dark Veil por cima */
+.abertura__fundo {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(0, 153, 102, 0.22), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgba(74, 212, 150, 0.08), transparent 70%),
+    var(--cor-fundo, #080e0b);
+}
+.abertura__fundo--fumaca {
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 60% at 12% 71%, rgba(6, 78, 59, 0.25), transparent 76%),
+    radial-gradient(ellipse 57% 59% at 92% 27%, rgba(8, 127, 91, 0.14), transparent 74%),
+    linear-gradient(145deg, #03140c, #040b08 54%, #030907);
+}
+.abertura__fumaca { position: absolute; inset: 0; opacity: 0; transition: opacity 460ms ease-out; }
+.abertura[data-fundo='fumaca'] .abertura__fumaca { opacity: 1; }
+.abertura__fumaca canvas { display: block; width: 100%; height: 100%; }
+.abertura__fundo--fumaca::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, transparent 43%, rgba(1, 6, 4, 0.47));
+}
+
+.abertura__painel-fade, .abertura__estado-fade { position: relative; z-index: 1; }
+.abertura__vidro { border: 1px solid rgba(234, 240, 237, 0.16); }
+.abertura__conteudo { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; padding: 1.4rem 2rem; text-align: center; }
+.abertura__logo { display: block; width: 96px; height: 96px; filter: drop-shadow(0 6px 22px rgba(0, 153, 102, 0.45)); }
+.abertura__titulo { margin: 0; font-family: var(--fonte-serif, 'Newsreader', Georgia, serif); font-weight: 500; font-size: 1.85rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--cor-texto, #eaf0ed); text-shadow: 0 1px 14px rgba(8, 14, 11, 0.65); }
+.abertura__titulo-texto { margin: 0; justify-content: center; }
+.abertura__secundario { margin: 0; font-size: 1.1563rem; line-height: 1.4; color: var(--cor-texto-corpo); text-shadow: 0 1px 10px rgba(8, 14, 11, 0.7); }
+.abertura__estado { margin: 0; font-size: 1rem; letter-spacing: 0.04em; color: var(--cor-texto-secundario); }
+
+/* O CARD é o ponto de entrada (role=button): cursor de clique e foco visível com anel no contorno arredondado do vidro. */
+.abertura__card--cartao { cursor: pointer; }
+.abertura__card--cartao[aria-busy='true'] { cursor: progress; }
+.abertura__card:focus-visible { outline: none; }
+.abertura--teclado .abertura__card:focus-visible { outline: 2px solid var(--cor-marca-forte, #4ad496); outline-offset: 5px; border-radius: 34px; }
+.abertura__erro button:focus-visible, .abertura__pin-entrar:focus-visible, .abertura__pin-campo:focus-visible { outline: 2px solid var(--cor-marca-forte, #4ad496); outline-offset: 3px; }
+.abertura__dica { margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.9688rem; color: var(--cor-marca-forte, #4ad496); }
+
+/* Transição do card: o conteúdo esmaece (240 ms) e o PIN entra subindo (360 ms). */
+.abertura__conteudo { transition: opacity 240ms ease, transform 240ms ease, filter 240ms ease; }
+.abertura__conteudo--saindo { opacity: 0; transform: translateY(-8px) scale(0.98); filter: blur(4px); }
+.abertura__conteudo--pin { width: 100%; box-sizing: border-box; gap: 0.55rem; animation: abertura-pin-entra 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes abertura-pin-entra { from { opacity: 0; transform: translateY(10px) scale(0.985); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.abertura__logo--pequeno { width: 64px; height: 64px; }
+/* "Esqueci meu PIN": ação discreta dentro do card; "Voltar" idem. Sublinhado + foco visível, contraste ≥ 4,5:1 sobre o vidro escuro. */
+.abertura__esqueci { margin: 0; padding: 0.15rem 0.4rem; background: none; border: 0; color: var(--cor-texto-corpo); font: inherit; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; border-radius: 6px; }
+.abertura__esqueci:hover:not(:disabled) { color: var(--cor-marca-forte, #4ad496); }
+.abertura__esqueci:disabled { cursor: default; opacity: 0.7; }
+.abertura__esqueci:focus-visible { outline: 2px solid var(--cor-marca-forte, #4ad496); outline-offset: 2px; }
+.abertura__conteudo--recuperar { gap: 0.3rem; padding-top: 1rem; padding-bottom: 1rem; }
+.abertura__campo-rotulo { margin-top: 0.15rem; font-size: 0.875rem; letter-spacing: 0.04em; color: var(--cor-texto-corpo); }
+.abertura__codigo-campo { width: min(19rem, 86%); box-sizing: border-box; min-height: 2.3rem; padding: 0.3rem 0.7rem; text-align: center; font-family: ui-monospace, Consolas, monospace; font-size: 1.0938rem; letter-spacing: 0.08em; color: var(--cor-texto, #eaf0ed); background: rgba(8, 14, 11, 0.55); border: 1px solid rgba(234, 240, 237, 0.28); border-radius: 12px; }
+.abertura__codigo-campo:focus-visible { outline: 2px solid var(--cor-marca-forte, #4ad496); outline-offset: 3px; }
+.abertura__pin-campo--menor { min-height: 2.2rem; font-size: 1.375rem; width: min(12rem, 60%); }
+.abertura__acoes-linha { display: flex; gap: 0.9rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+.abertura__conteudo--codigo { gap: 0.7rem; }
+.abertura__codigo-exibido { display: block; padding: 0.55rem 0.9rem; font-family: ui-monospace, Consolas, monospace; font-size: 1.375rem; letter-spacing: 0.12em; color: var(--cor-texto-principal); background: rgba(8, 14, 11, 0.7); border: 1px solid rgba(74, 212, 150, 0.55); border-radius: 12px; user-select: all; }
+.abertura__codigo-nota { margin: 0; max-width: 24rem; font-size: 0.9688rem; line-height: 1.45; color: var(--cor-texto-corpo); text-shadow: 0 1px 8px rgba(8, 14, 11, 0.7); }
+.abertura__codigo-confirma { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9688rem; color: var(--cor-texto-principal); cursor: pointer; }
+.abertura__codigo-confirma input { width: 1.05rem; height: 1.05rem; accent-color: var(--cor-marca-forte, #4ad496); }
+.abertura__codigo-confirma input:focus-visible { outline: 2px solid var(--cor-marca-forte, #4ad496); outline-offset: 2px; }
+.abertura__titulo--pin { font-family: var(--fonte-sans, inherit); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0.22em; }
+.abertura__titulo--pin label { cursor: text; }
+.abertura__pin-campo { width: min(15rem, 70%); box-sizing: border-box; min-height: 2.6rem; padding: 0.4rem 0.9rem; text-align: center; font-size: 1.6rem; letter-spacing: 0.45em; text-indent: 0.5em; color: var(--cor-texto, #eaf0ed); background: rgba(8, 14, 11, 0.55); border: 1px solid rgba(234, 240, 237, 0.28); border-radius: 14px; font-family: inherit; }
+.abertura__pin-campo:disabled { opacity: 0.7; }
+.abertura__pin-campo[aria-invalid='true'] { border-color: #e7a77a; }
+.abertura__pin-erro { margin: 0; min-height: 1.2rem; font-size: 0.9688rem; color: #e7d9b8; text-shadow: 0 1px 8px rgba(8, 14, 11, 0.7); }
+.abertura .abertura__pin-entrar { min-width: 8.5rem; min-height: 2.4rem; padding: 0.4rem 1.4rem; font-size: 1rem; font-weight: 600; letter-spacing: 0.1em; border-radius: 999px; cursor: pointer; }
+.abertura .abertura__pin-entrar.botao-secundario, .abertura .abertura__pin-entrar.botao-secundario:hover { background: rgba(8, 14, 11, 0.9); color: var(--cor-texto, #eaf0ed); }
+/* desabilitado ainda legível (texto ≥ 4,5:1 sobre o fundo escuro): só perde o brilho e o cursor de clique */
+.abertura .abertura__pin-entrar:disabled { cursor: default; opacity: 0.85; }
+.abertura .abertura__pin-entrar:disabled:not(:hover) { color: var(--cor-texto-corpo); }
+
+.abertura__erro { max-width: min(520px, 88vw); text-align: center; }
+.abertura__erro p { margin: 0 0 0.7rem; font-size: 1.0625rem; line-height: 1.4; color: #e7d9b8; }
+.abertura__erro-acoes { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+.abertura .abertura__erro .botao-secundario, .abertura .abertura__erro .botao-secundario:hover { background: rgba(8, 14, 11, 0.9); color: var(--cor-texto, #eaf0ed); }
+
+@media (prefers-reduced-motion: reduce) {
+  .abertura__conteudo, .abertura__conteudo--saindo { transition: none; }
+  .abertura__conteudo--pin { animation: none; }
+}
+

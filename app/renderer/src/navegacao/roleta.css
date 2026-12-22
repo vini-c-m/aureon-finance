@@ -1,0 +1,12 @@
+/* Menu em roleta: ajustes de forma do arco. Código original deste projeto. */
+
+/* O arco ocupa a lateral inteira do trilho e não tem contêiner de vidro: os ícones flutuam direto sobre o fundo. */
+.app-nav.app-nav--roleta .dock { left: 0; }
+
+/* Dica nasce à direita do ícone, depois da curva do arco. */
+.app-nav.app-nav--roleta .dock-label {
+  left: calc(100% + 16px);
+  font-size: 0.85rem; /* >= 13,5px: piso de legibilidade do produto */
+  padding: 7px 11px;
+  border-radius: 6px;
+}

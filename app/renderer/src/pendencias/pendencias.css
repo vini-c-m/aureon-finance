@@ -1,0 +1,132 @@
+/* Refinamento 1.0: Pendências como fila de decisões. Só apresentação.
+   Cada decisão = PROBLEMA | EVIDÊNCIA | AÇÃO; sem cards por informação, só hairlines e módulos contextuais. */
+
+.pend { display: flex; flex-direction: column; gap: 1.75rem; }
+
+/* ---------- Topo: quantas decisões, quais tipos, o que não foi verificado, "A classificar" separado ---------- */
+.pend-topo { display: flex; flex-direction: column; gap: 0.4rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--cor-borda-sutil); }
+.pend-topo__titulo { margin: 0; }
+.pend-topo__tipos, .pend-topo__aviso, .pend-topo__classificar { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--cor-texto-suave); max-width: 72ch; }
+.pend-topo__aviso { color: var(--cor-atencao-texto); padding-left: 0.75rem; border-left: 2px solid var(--cor-atencao-texto); }
+.pend-ajuda { font-size: 1rem; color: var(--cor-texto-suave); max-width: 72ch; }
+.pend-ajuda > summary { cursor: pointer; width: max-content; color: var(--cor-texto-suave); }
+.pend-ajuda > summary:hover { color: var(--cor-texto); }
+.pend-ajuda > summary:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+.pend-ajuda p { margin: 0.5rem 0 0; line-height: 1.55; }
+
+/* ---------- Seção (uma por fonte) ---------- */
+.pend-secao { display: flex; flex-direction: column; gap: 0.6rem; }
+.pend-secao__cab { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--cor-borda); padding-bottom: 0.4rem; }
+.pend-secao__cab h2 { margin: 0; }
+.pend-secao__origem { flex: none; font-size: 1rem; color: var(--cor-texto-fraco); }
+.pend-secao__nota { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--cor-texto-suave); max-width: 72ch; }
+.pend-nota { margin: 0 0 0.35rem; font-size: 1.0625rem; color: var(--cor-texto-suave); }
+
+/* ---------- Decisão: problema | evidência | ação ---------- */
+.pend-decisoes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pend-decisao {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.5rem 1.75rem;
+  padding: 1.1rem 0; border-bottom: 1px solid var(--cor-borda-sutil);
+}
+.pend-decisao:last-child { border-bottom: 0; }
+.pend-decisao--info { grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr); }
+.pend-decisao__topo h3 { margin: 0 0 0.3rem; }
+.pend-decisao__resumo { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--cor-texto-suave); }
+.pend-decisao__topo .alerta { margin-top: 0.6rem; }
+.pend-decisao__evidencia, .pend-decisao__acao { min-width: 0; }
+.pend-decisao__acao { display: flex; flex-direction: column; gap: 0.7rem; }
+.pend-decisao[data-estado='decidido'] .pend-decisao__topo h3::after { content: ' · decisão registrada'; font-weight: 400; color: var(--cor-ok-texto); }
+
+.pend-evidencias, .pend-linhas, .pend-registradas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pend-evidencia, .pend-registrada-linha { padding: 0.4rem 0; border-top: 1px solid var(--cor-borda-sutil); font-size: 1.0625rem; line-height: 1.5; }
+.pend-evidencia:first-child, .pend-registrada-linha:first-child { border-top: 0; padding-top: 0; }
+.pend-diferencas { margin-top: 0.7rem; }
+.pend-registrada { font-size: 1.0625rem; color: var(--cor-ok-texto); }
+.pend-registradas { margin: 0.4rem 0 0.8rem; }
+
+/* itens simples: evidência e ação na mesma linha */
+.pend-linha { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.5rem 1.75rem; padding: 0.6rem 0; border-top: 1px solid var(--cor-borda-sutil); align-items: center; }
+.pend-linha:first-child { border-top: 0; }
+.pend-linha__evidencia { font-size: 1.0625rem; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+.pend-linha__acao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+
+/* ---------- Escolha (radio) como linha selecionável ---------- */
+.pend .pend-escolha { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.pend .pend-escolha legend { font-family: inherit; padding: 0; margin-bottom: 0.35rem; font-size: 1rem; font-weight: 600; color: var(--cor-texto-suave); }
+.pend .pend-opcao { display: flex; align-items: flex-start; gap: 0.1rem; padding: 0.45rem 0.6rem; border: 1px solid var(--cor-borda-sutil); border-radius: 2px; font-size: 1.0625rem; line-height: 1.45; cursor: pointer; }
+.pend .pend-opcao:hover { border-color: var(--cor-neutro-grafico-auxiliar); }
+.pend .pend-opcao--sel { border-color: var(--cor-marca-forte); background: var(--cor-marca-fraca); }
+.pend .pend-opcao:focus-within { outline: 2px solid var(--cor-marca-forte); outline-offset: 1px; }
+.pend .pend-opcao--off { color: var(--cor-texto-fraco); cursor: not-allowed; }
+.pend .pend-opcao--off input { cursor: not-allowed; }
+.pend .pend-opcao input { margin-top: 0.2rem; }
+.pend-dica { margin: 0; font-size: 1.0625rem; color: var(--cor-texto-fraco); }
+
+/* ---------- Campos ---------- */
+.pend-mes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem 0.9rem; }
+.pend-campo { display: flex; flex-direction: column; gap: 0.2rem; font-size: 1rem; color: var(--cor-texto-suave); }
+.pend-campo input { width: 6rem; }
+
+/* As grades acima seguem a JANELA (reserva para onde não há contêiner). Onde há contêiner `pend` — a lista de pendências e o corpo das gavetas — vale o
+   espaço ÚTIL: numa gaveta de ~800 px a decisão não fica em três colunas de 200 px só porque a janela é larga. */
+.pend { container: pend / inline-size; }
+
+@media (max-width: 1100px) {
+  .pend-decisao, .pend-decisao--info { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pend-decisao__topo { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .pend-decisao, .pend-decisao--info, .pend-linha { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* vazio: alinhado à esquerda, no ritmo do shell (o legado centralizava o texto) */
+.pend .estado-vazio, .pendencias.pend .estado-vazio--ok { text-align: left; padding: 0.7rem 0 0.7rem 1rem; }
+.pend .estado-vazio > p { text-align: left; }
+.pend .pendencias__vazio { align-items: flex-start; gap: 0; }
+
+/* Segundo nível ("Para conferir quando quiser"): discreto, nunca bloqueia; some inteiro quando nenhuma revisão opcional aparece. */
+.pend-nivel { display: flex; flex-direction: column; gap: 1rem; }
+.pend-nivel__titulo { margin: 0; font-size: 1.1563rem; color: var(--cor-texto-suave); }
+.pend-nivel--conferir:not(:has(> :not(.pend-nivel__titulo))) { display: none; }
+
+/* ---------- Espaço útil estreito (gavetas de Despesas e Patrimônio, painel da Central): uma decisão por bloco, na ordem de leitura ----------
+   1) Pendência + contexto (título, resumo, dicas)  2) Evidência (o que o Aureon identificou)  3) Ação (opções; a consequência fica junto da ação).
+   Só apresentação: nenhum texto, opção ou botão é removido; a ordem do DOM é a de sempre. */
+@container pend (max-width: 800px) {
+  .pend-decisao, .pend-decisao--info, .pend-linha { grid-template-columns: minmax(0, 1fr); }
+  .pend-decisao__topo { grid-column: auto; }
+  .pend-decisoes { gap: 0.75rem; }
+  .pend-decisao {
+    gap: 0.75rem; padding: 1rem 1.1rem; border: 1px solid var(--cor-borda-sutil); border-radius: 10px; background: rgba(255, 255, 255, 0.018);
+  }
+  .pend-decisao:last-child { border-bottom: 1px solid var(--cor-borda-sutil); }
+  .pend-decisao__topo h3 { overflow-wrap: break-word; }
+  .pend-decisao__topo > * + * { margin-top: 0.3rem; }
+  .pend-decisao__evidencia { padding: 0.55rem 0.8rem; border-left: 2px solid var(--cor-borda); background: rgba(255, 255, 255, 0.02); border-radius: 0 6px 6px 0; }
+  /* bloco de ação: separado do texto, botões no tamanho do próprio rótulo, alinhados à esquerda e juntos */
+  .pend-decisao > .pend-linha__acao, .pend-decisao__topo > .pend-linha__acao, .pend-decisao__acao { padding-top: 0.75rem; border-top: 1px dashed var(--cor-borda-sutil); }
+  .pend-decisao__topo > .pend-linha__acao { margin-top: 0.75rem; }
+  .pend-decisao__acao { align-items: flex-start; }
+  .pend-decisao__acao > :is(label, fieldset, .pend-escolha, p, ul, div) { align-self: stretch; }
+  .pend-linha__acao { justify-content: flex-start; }
+  .pend-secao__cab { flex-wrap: wrap; row-gap: 0.15rem; }
+  .pend-secao__cab h2 { min-width: 0; overflow-wrap: break-word; }
+  .pend .pend-opcao { width: 100%; }
+  /* conteúdo hospedado numa decisão (ex.: revisão Santander aberta) nunca alarga o cartão além da gaveta */
+  .pend-decisao > *, .pend-decisao__topo > * { min-width: 0; }
+  .rev-san-conferencia th { white-space: normal; }
+}
+
+/* Gavetas: o corpo também é contêiner `pend` (há seções hospedadas sem a lista em volta). */
+.gaveta__corpo { container: pend / inline-size; }
+
+/* "Mês não informado" na gaveta segue o mesmo padrão das outras decisões (sem o cartão do Patrimônio em volta). */
+.gaveta .resumo-carteira__competencia-pendente { background: transparent; border: 0; padding: 0; box-shadow: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.gaveta .resumo-carteira__competencia-pendente::before, .gaveta .resumo-carteira__competencia-pendente::after { display: none; }
+.gaveta .resumo-carteira__competencia-pendente .modulo__cab { border-bottom: 1px solid var(--cor-borda); padding-bottom: 0.4rem; margin: 0; }
+.gaveta .resumo-carteira__competencia-pendente .modulo__cab h2 { margin: 0; }
+.gaveta .resumo-carteira__competencia-pendente > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.gaveta .resumo-carteira__competencia-pendente-item { padding: 1rem 1.1rem; border: 1px solid var(--cor-borda-sutil); border-radius: 10px; background: rgba(255, 255, 255, 0.018); }
+.gaveta .resumo-carteira__declarar-competencia-form { padding-top: 0.75rem; border-top: 1px dashed var(--cor-borda-sutil); }
+/* avisos dentro da gaveta no padrão escuro (o aviso da revisão de fatura usava fundo claro) */
+.gaveta .ocr-revisao__alerta { margin: 0; background: var(--cor-atencao-fundo); color: var(--cor-atencao-texto); border-left: 2px solid var(--cor-atencao-texto); border-radius: 0 6px 6px 0; }

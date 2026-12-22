@@ -1,0 +1,16 @@
+title = "Aureon Finance (portfolio edition) - secret scanning"
+
+[extend]
+useDefault = true
+
+# The only findings in this repository are synthetic placeholder credentials used by
+# automated tests (they are written to throw-away temp directories and never reach a
+# real credential store). They are allowed for the generic rule, and only under tests/.
+[[allowlists]]
+description = "Synthetic test credentials (tests only)"
+targetRules = ["generic-api-key"]
+paths = ['''(^|[\\/])tests[\\/](unit|integration)[\\/]''']
+
+[[allowlists]]
+description = "Dependencies and build output"
+paths = ['''(^|[\\/])node_modules[\\/]''', '''(^|[\\/])dist-electron[\\/]''', '''\.tsbuildinfo$''']

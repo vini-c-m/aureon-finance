@@ -1,0 +1,57 @@
+/* Despesas: recorte → quanto foi gasto → composição por categoria (+ instituição) → movimentações.
+   Só apresentação. A lista de movimentações continua densa (uma linha por movimentação, nunca um card por item). */
+.movimentacoes.desp { gap: 14px; }
+.movimentacoes__recorte { display: flex; flex-direction: column; gap: 14px; }
+.movimentacoes__recorte[hidden] { display: none; }
+
+/* recorte */
+.desp-recorte { display: flex; flex-direction: column; gap: 6px; }
+.desp-recorte__linha { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+.desp-recorte .analise__universo { margin: 0; padding: 0; border: 0; justify-content: flex-end; }
+.desp-recorte .home__nota { margin: 2px 0 0; font-size: 0.9688rem; }
+
+/* 1. resumo: Saídas lidera */
+.movimentacoes .desp-resumo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); padding: 20px 28px 22px; gap: 0; }
+.desp-resumo__col { display: flex; flex-direction: column; gap: 4px; padding: 0 28px; border-left: 1px solid #1b241f; min-width: 0; }
+.desp-resumo__col:first-child { padding-left: 0; border-left: 0; }
+.desp-resumo__rotulo { font-size: 1rem; color: var(--cor-texto-suave); }
+.desp-resumo__valor { font: 400 clamp(2rem, 3vw, 2.6rem)/1.12 var(--fonte-serif); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.desp-resumo__valor--sec { font-size: 1.6rem; }
+.desp-resumo__valor--entrada { color: var(--cor-entrada); }
+.desp-resumo__aux { font-size: 1rem; color: var(--cor-texto-suave); }
+.desp-resumo__aux .botao-link { font-size: 1rem; padding: 0; }
+
+/* 2. composição + instituição */
+.desp-grade { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.movimentacoes .desp-cat { padding: 22px 28px 20px; }
+.desp .donut__leg { max-height: 520px; }
+.desp .donut__grafico, .financeiro .donut__grafico { align-self: start; margin-top: 4px; }
+.desp-lado { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.desp-inst { list-style: none; margin: 0; padding: 0; }
+.desp-inst li { border-bottom: 1px solid var(--cor-borda-sutil); }
+.desp-inst li:last-child { border-bottom: 0; }
+.desp-inst__item { width: 100%; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 10px 4px; background: none; border: 0; border-radius: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.desp-inst__item:hover, .desp-inst__item[aria-pressed='true'] { background: rgba(255, 255, 255, 0.035); }
+.desp-inst__item[aria-pressed='true'] .desp-inst__nome { font-weight: 600; }
+.desp-inst__item:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: -2px; }
+.desp-inst__nome { font-size: 1.0625rem; }
+.desp-inst__val { font-size: 1rem; color: var(--cor-texto-suave); font-variant-numeric: tabular-nums; }
+
+/* 3. lista */
+.desp-lista { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.app-content .desp-lista__cab { margin: 0; padding-top: 14px; border-top: 1px solid var(--cor-borda); }
+.desp-lista .movimentacoes__abas { margin: 0; }
+.desp-lista .movimentacoes__filtros { margin: 0; }
+.desp-lista__cab h2 { margin: 0; }
+
+/* ----------: faturas importadas (revisar/corrigir/excluir) ---------- */
+.desp-faturas { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+.desp-faturas > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.desp-faturas fieldset label, .desp-faturas .config-bloco > label { display: block; margin: 0.25rem 0; }
+.desp-faturas .config-bloco { display: flex; flex-direction: column; gap: 0.6rem; }
+
+/* PIX/TED sem finalidade identificada: marca discreta (não é erro nem pendência obrigatória). */
+.movimentacoes__sem-finalidade {
+  color: var(--cor-texto-suave);
+  font-style: italic;
+}

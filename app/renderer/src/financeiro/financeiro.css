@@ -1,0 +1,119 @@
+/* Financeiro: mês analisado → fluxo mensal → despesas por categoria → identificadas → cadastro manual.
+   Só apresentação; nenhum cálculo financeiro. Módulos = contextos (superfície discreta), não "um card por número". */
+.financeiro { gap: 14px; }
+
+/* 1. mês analisado */
+.financeiro .fin-mes { padding: 18px 28px 22px; }
+.fin-mes__topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.fin-mes__lado { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.fin-mes__lado .financeiro__ver-movimentacoes { align-self: auto; }
+.fin-mes__estado { font-size: 1rem; font-weight: 600; }
+.fin-mes__estado--parcial { color: var(--cor-atencao-texto); }
+.fin-mes__estado--sem { color: var(--cor-texto-suave); }
+.fin-mes__motivos { margin-top: 10px; }
+.fin-mes__valores { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, 1fr); margin-top: 20px; }
+.fin-mes__valor { padding: 0 28px; border-left: 1px solid #1b241f; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fin-mes__valor:first-child { padding-left: 0; border-left: 0; }
+.fin-mes__rotulo { font-size: 1rem; color: var(--cor-texto-suave); }
+.fin-mes__numero { font: 400 clamp(1.9rem, 2.7vw, 2.4rem)/1.15 var(--fonte-serif); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.fin-mes__numero--entrada { color: var(--cor-entrada); }
+.fin-mes__numero--sec { font-size: 1.5rem; }
+.fin-mes__aux { font-size: 1rem; color: var(--cor-texto-suave); }
+.fin-mes__comparativo { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--cor-borda-sutil); }
+.fin-mes__comparativo .modulo__nota { margin: 0; max-width: none; }
+.fin-mes__comparativo b { color: var(--cor-texto); font-weight: 500; }
+.fin-mes__delta { color: var(--cor-texto); font-variant-numeric: tabular-nums; }
+.fin-mes .estado-vazio { margin-top: 16px; }
+.financeiro .home__nota { margin: 0; }
+.fin-mes [data-testid='financeiro-salario'], .fin-mes [data-testid='financeiro-salario-ausente'], .fin-mes [data-testid='financeiro-ambiguos'] { margin: 12px 0 0; font-size: 1rem; color: var(--cor-texto-suave); }
+
+/* 2. fluxo mensal */
+.financeiro .serie-mensal { padding: 22px 28px 20px; border: 1px solid #1b241f; }
+.serie-mensal__tabela { margin-top: 6px; font-size: 1rem; color: var(--cor-texto-suave); }
+.serie-mensal__tabela summary { cursor: pointer; display: inline-block; border-bottom: 1px dotted var(--cor-neutro-grafico-auxiliar); list-style: none; }
+.serie-mensal__tabela summary::-webkit-details-marker { display: none; }
+.serie-mensal__tabela .tabela-editorial__scroll { margin-top: 10px; }
+.serie-mensal .botao-link { margin-top: 8px; display: inline-block; }
+
+/* 3. categorias (donut compartilhado) */
+.financeiro [data-testid='financeiro-despesas-categoria'] { padding: 22px 28px 20px; }
+.financeiro .donut__leg { max-height: 520px; }
+
+/* 4. receitas e despesas identificadas: duas somas parciais, lado a lado */
+.fin-ident { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.fin-ident > :only-child { grid-column: 1 / -1; }
+.financeiro .fin-ident > .card { background: rgba(255, 255, 255, 0.024); border: 1px solid #1b241f; border-radius: 8px; padding: 22px 28px 24px; }
+.fin-ident .card > h2 { margin: 0 0 6px; font: 400 1.25rem/1.2 var(--fonte-serif); }
+.financeiro .fin-ident .card__numero { font: 400 1.55rem/1.2 var(--fonte-serif); margin: 4px 0 8px; }
+.app-content .fin-ident h3 { margin: 22px 0 4px; font-size: 1.0938rem; font-weight: 600; color: var(--cor-texto-suave); }
+.fin-ident .distribuicao-categorias { gap: 0; }
+.fin-ident .distribuicao-categorias > li { padding: 11px 0; border-bottom: 1px solid var(--cor-borda-sutil); }
+.fin-ident .distribuicao-categorias > li:last-child { border-bottom: 0; }
+.fin-ident .distribuicao-categorias__cabecalho { margin: 0; gap: 14px; font-size: 1.1563rem; align-items: center; }
+.fin-ident .distribuicao-categorias__cabecalho span:last-child { white-space: nowrap; }
+.fin-ident .movimentacoes__nota-compacta { font-size: 1.0938rem; line-height: 1.55; max-width: 70ch; margin: 8px 0 0; }
+
+/* lista simples (outras movimentações) */
+.fin-lista { list-style: none; margin: 8px 0 0; padding: 0; }
+.fin-lista li { display: flex; justify-content: space-between; gap: 18px; padding: 9px 0; border-bottom: 1px solid var(--cor-borda-sutil); font-size: 1.0625rem; }
+.fin-outras .fin-lista li { font-size: 1.1563rem; padding: 12px 0; }
+.fin-lista li:last-child { border-bottom: 0; }
+.fin-lista li span:last-child { color: var(--cor-texto-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* 5. cadastro manual: seção operacional compacta */
+.financeiro .fin-manual { padding: 18px 28px 20px; }
+.fin-manual .modulo__cab { margin-bottom: 4px; align-items: center; }
+.fin-manual .movimentacoes__nota-compacta { font-size: 1.0938rem; line-height: 1.55; max-width: 70ch; margin: 8px 0 10px; }
+.fin-manual .receita-manual__form { margin-top: 10px; }
+.fin-manual .distribuicao-categorias { margin-top: 8px; }
+.comparacao-rd__lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.comparacao-rd__ressalvas { margin: 0; padding-left: 1.1rem; font-size: 1.0938rem; line-height: 1.55; color: var(--cor-texto-suave); }
+
+/* ---------- Legibilidade: ajustes LOCAIS nos cards identificados, outras movimentações e cadastro manual.
+   O contraste maior vem de redefinir --cor-texto-suave só dentro destes contêineres; nenhum token global é alterado. ---------- */
+.fin-ident, .fin-outras, .fin-manual { --cor-texto-suave: var(--cor-texto-corpo); }
+.app-content .fin-outras .modulo__nota { font-size: 1.0938rem; line-height: 1.55; max-width: 70ch; }
+.fin-manual .movimentacoes__nota-compacta b { color: var(--cor-texto-corpo); font-weight: 700; }
+.fin-ident > .comparacao-rd { grid-column: 1 / -1; }
+
+/* selo de situação: texto + forma (nunca só cor). Também usado pelos cards de Patrimônio. */
+.selo-situacao { display: inline-block; font-size: 1.0938rem; font-weight: 600; line-height: 1.3; padding: 2px 11px; border-radius: 999px; border: 1px solid #3a4540; color: var(--cor-texto); }
+.selo-situacao--atencao { border-color: rgba(245, 185, 66, 0.45); background: var(--cor-atencao-fundo); color: var(--cor-atencao-texto); }
+
+/* expansíveis (reuso do padrão pat-fontes__det) com tamanho confortável e foco visível */
+.fin-ident__det, .fin-manual__det, .comparacao-rd__det { font-size: 1.0938rem; margin-top: 4px; }
+.fin-ident__det > summary, .fin-manual__det > summary, .comparacao-rd__det > summary { font-size: 1.0938rem; color: var(--cor-texto-corpo); min-height: 44px; line-height: 44px; border-bottom: 0; text-decoration: underline dotted; text-underline-offset: 3px; }
+.fin-ident__det > summary:focus-visible, .fin-manual__det > summary:focus-visible, .comparacao-rd__det > summary:focus-visible { outline: 2px solid var(--cor-atencao-texto); outline-offset: 2px; border-radius: 2px; }
+.fin-ident__det[open] > summary, .fin-manual__det[open] > summary, .comparacao-rd__det[open] > summary { color: var(--cor-texto); }
+.comparacao-rd__det ul { padding-left: 1.1rem; line-height: 1.55; }
+.comparacao-rd__det-corpo { padding: 2px 0 8px 14px; border-left: 2px solid #2a3330; }
+.comparacao-rd__subtitulo { margin: 12px 0 4px; font-size: 1.0938rem; font-weight: 700; color: var(--cor-texto); }
+.comparacao-rd__selo { margin: 8px 0 0; }
+.comparacao-rd__faixa { margin: 16px 0 4px; border-left: 4px solid var(--cor-atencao-texto); background: rgba(245, 185, 66, 0.08); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 1.1563rem; line-height: 1.5; color: var(--cor-texto); }
+.comparacao-rd__faixa b { font-weight: 700; }
+.fin-ident .comparacao-rd h3 { margin: 8px 0 0; }
+
+/* Correções da verificação em 125%/150%: .pat-fontes__det (patrimonio.css, carregado depois) fixa 0.8rem; aqui o escopo do card vence */
+.fin-ident .fin-ident__det, .fin-ident .comparacao-rd__det, .fin-manual .fin-manual__det { font-size: 1.0938rem; }
+.fin-manual .botao-secundario { font-size: 1.0938rem; min-height: 44px; }
+
+/* "Onde mais gastei": barras horizontais ordenadas, uma só escala; cores do tema existente. */
+.fin-barras { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fin-barras li { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(70px, 1fr) minmax(15rem, auto); align-items: center; gap: 14px; font-size: 1.0625rem; }
+.fin-barras__nome { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: break-word; line-height: 1.35; color: var(--cor-texto); }
+.fin-barras__trilho { height: 10px; border-radius: 5px; background: var(--cor-borda-sutil); overflow: hidden; }
+.fin-barras__barra { display: block; height: 100%; border-radius: 5px; background: var(--cor-marca); }
+.fin-barras__barra--outros { background: var(--cor-neutro-grafico-auxiliar); }
+.fin-barras__valor { text-align: right; white-space: nowrap; color: var(--cor-texto); }
+.fin-barras__valor small { color: var(--cor-texto-suave); }
+@media (max-width: 640px) { .fin-barras li { grid-template-columns: 1fr auto; } .fin-barras__trilho { grid-column: 1 / -1; order: 3; } }
+
+/* Qualidade do mês: UM chip no lugar dos avisos empilhados; a gaveta mostra os mesmos avisos de antes. */
+.qualidade-mes { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 10px; }
+.qualidade-mes__chip { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--cor-borda); background: var(--cor-superficie); color: var(--cor-texto-suave); font: inherit; font-size: 0.9688rem; }
+button.qualidade-mes__chip { cursor: pointer; color: var(--cor-atencao-texto); border-color: var(--cor-atencao-texto); background: var(--cor-atencao-fundo); }
+.qualidade-mes__ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--cor-ok-texto); }
+button.qualidade-mes__chip .qualidade-mes__ponto { background: var(--cor-atencao-texto); }
+.qualidade-mes__gaveta { display: flex; flex-direction: column; gap: 12px; }
+.qualidade-mes__gaveta[hidden] { display: none; }
+.serie-mensal__parcial { color: var(--cor-atencao-texto); font-weight: 600; }

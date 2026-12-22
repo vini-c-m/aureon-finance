@@ -1,0 +1,4 @@
+/* Indicadores (CountUp.tsx): o texto é sempre o valor final exato; só a opacidade surge. Nenhum número intermediário é desenhado. */
+.valor-contagem { position: relative; display: inline-block; font-variant-numeric: tabular-nums; animation: valor-surge 0.25s ease-out; }
+@keyframes valor-surge { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .valor-contagem { animation: none; } }

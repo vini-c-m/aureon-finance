@@ -1,0 +1,21 @@
+/* Marquee — Magic UI (MIT). Equivalente CSS das classes Tailwind do original, com os mesmos valores:
+   contêiner "group flex gap-(--gap) overflow-hidden [--duration:40s] [--gap:1rem]" + flex-row | flex-col
+   trilho     "flex shrink-0 justify-around gap-(--gap)" + animate-marquee flex-row | animate-marquee-vertical flex-col
+              + group-hover:[animation-play-state:paused] (pauseOnHover) + [animation-direction:reverse] (reverse) */
+.marquee { --duration: 40s; --gap: 1rem; display: flex; gap: var(--gap); overflow: hidden; padding: 0.5rem; }
+.marquee--horizontal { flex-direction: row; }
+.marquee--vertical { flex-direction: column; }
+.marquee__trilho { display: flex; flex-shrink: 0; justify-content: space-around; gap: var(--gap); }
+.marquee--horizontal > .marquee__trilho { flex-direction: row; animation: marquee var(--duration) infinite linear; }
+.marquee--vertical > .marquee__trilho { flex-direction: column; animation: marquee-vertical var(--duration) linear infinite; }
+.marquee--pausa-hover:hover > .marquee__trilho { animation-play-state: paused; }
+.marquee--reverso > .marquee__trilho { animation-direction: reverse; }
+/* Aureon: pausa com o foco dentro (teclado) e pausa explícita */
+.marquee--pausa-hover:focus-within > .marquee__trilho, .marquee--pausado > .marquee__trilho { animation-play-state: paused; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-100% - var(--gap))); } }
+@keyframes marquee-vertical { from { transform: translateY(0); } to { transform: translateY(calc(-100% - var(--gap))); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__trilho { animation: none !important; }
+}

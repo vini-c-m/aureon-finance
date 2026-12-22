@@ -1,0 +1,293 @@
+/* Liquid Glass nos botões. Carregado POR ÚLTIMO. SOMENTE aparência: nenhum tamanho, padding, posição, texto
+   ou comportamento muda aqui.
+
+   Adaptação do componente de referência "LiquidButton" (shadcn/Tailwind) à stack do Aureon (CSS puro + tokens --cor-*):
+   - o vidro vem de camadas de gradiente + pilha de box-shadow inset (borda luminosa, reflexo superior, sombra de profundidade)
+     e `backdrop-filter`; NÃO há wrapper nem pseudo-elemento, logo nada captura clique e a semântica do <button> não muda;
+   - o `GlassFilter` SVG (feTurbulence/feDisplacementMap) da referência NÃO é replicado por botão: um filtro SVG repetido em
+     dezenas de botões é caro e geraria ids duplicados; a distorção é opcional e fica fora desta camada;
+   - transições só em propriedades baratas (background-color, box-shadow, filter), desligadas em prefers-reduced-motion.
+   Seletores com `:root` (+1 classe) para vencer as regras `.app-content …` anteriores sem usar !important. */
+
+:root {
+  --lg-blur: 10px;
+  --lg-borda: rgba(255, 255, 255, 0.13);
+  --lg-borda-forte: rgba(255, 255, 255, 0.22);
+  --lg-reflexo: rgba(255, 255, 255, 0.07);
+  --lg-reflexo-forte: rgba(255, 255, 255, 0.16);
+  --lg-profundidade: rgba(0, 0, 0, 0.45);
+  --lg-raio: 8px;
+}
+
+/* ---------- Secundário: vidro discreto ---------- */
+:root .botao-secundario,
+:root .app-content .botao-secundario {
+  background:
+    radial-gradient(120% 90% at 50% -20%, var(--lg-reflexo-forte), transparent 55%),
+    linear-gradient(180deg, var(--lg-reflexo), rgba(255, 255, 255, 0.015)),
+    color-mix(in srgb, var(--cor-superficie-elevada) 55%, transparent);
+  border-color: var(--lg-borda); /* só a cor: largura/estilo originais ficam (geometria intocada) */
+  border-radius: var(--lg-raio);
+  color: var(--cor-texto);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(150%);
+  backdrop-filter: blur(var(--lg-blur)) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--lg-borda-forte),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    inset 0 0 12px rgba(255, 255, 255, 0.025),
+    0 1px 2px var(--lg-profundidade),
+    0 8px 16px -10px var(--lg-profundidade);
+  transition: background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease, color 160ms ease, filter 160ms ease;
+}
+:root .botao-secundario:hover,
+:root .app-content .botao-secundario:hover {
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)),
+    color-mix(in srgb, var(--cor-superficie-elevada) 62%, transparent);
+  border-color: color-mix(in srgb, var(--cor-marca-forte) 55%, var(--lg-borda));
+  color: var(--cor-marca-forte);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--cor-marca-forte) 18%, transparent),
+    0 1px 2px var(--lg-profundidade),
+    0 10px 20px -10px var(--lg-profundidade);
+}
+:root .botao-secundario:active,
+:root .app-content .botao-secundario:active {
+  filter: brightness(0.92);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4), inset 0 0 0 1px var(--lg-borda);
+}
+
+/* ---------- Primário: vidro com a cor principal ---------- */
+:root :is(.botao-primario, .app-header__cta),
+:root .app-content .botao-primario {
+  background:
+    radial-gradient(120% 90% at 50% -25%, rgba(255, 255, 255, 0.45), transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-marca-forte) 72%, transparent), var(--cor-marca) /* base opaca: contraste do texto >= ao do botão original (5,4:1) */);
+  /* o primário original não tem borda: a borda luminosa é um anel inset, sem ocupar espaço */
+  border-radius: var(--lg-raio);
+  color: var(--cor-sobre-marca);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(160%);
+  backdrop-filter: blur(var(--lg-blur)) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cor-marca-forte) 60%, rgba(255, 255, 255, 0.3)),
+    inset 0 1px 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 14px rgba(255, 255, 255, 0.08),
+    0 1px 2px var(--lg-profundidade),
+    0 8px 18px -8px color-mix(in srgb, var(--cor-marca) 70%, transparent);
+  transition: background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease, filter 160ms ease;
+}
+:root :is(.botao-primario, .app-header__cta):hover,
+:root .app-content .botao-primario:hover {
+  filter: brightness(1.1) saturate(1.05);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cor-marca-forte) 75%, rgba(255, 255, 255, 0.4)),
+    inset 0 1px 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 0 0 1px color-mix(in srgb, var(--cor-marca-forte) 35%, transparent),
+    0 1px 2px var(--lg-profundidade),
+    0 12px 22px -8px color-mix(in srgb, var(--cor-marca) 80%, transparent);
+}
+:root :is(.botao-primario, .app-header__cta):active,
+:root .app-content .botao-primario:active {
+  filter: brightness(0.94);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- Destrutivo (opt-in: className "botao-secundario botao-perigo") ---------- */
+:root .botao-perigo,
+:root .app-content .botao-perigo {
+  color: var(--cor-erro-texto);
+  border-color: color-mix(in srgb, var(--cor-negativo) 50%, var(--lg-borda));
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255, 255, 255, 0.12), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-negativo) 22%, transparent), color-mix(in srgb, var(--cor-negativo) 9%, transparent));
+}
+:root .botao-perigo:hover,
+:root .app-content .botao-perigo:hover {
+  color: #fff;
+  border-color: var(--cor-negativo);
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255, 255, 255, 0.2), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-negativo) 45%, transparent), color-mix(in srgb, var(--cor-negativo) 22%, transparent));
+}
+
+/* ---------- Desabilitado: claramente inativo, sem brilho nem sombra ---------- */
+:root :is(.botao-primario, .app-header__cta):disabled,
+:root .botao-secundario:disabled,
+:root :is(.botao-primario, .app-header__cta)[aria-disabled='true'],
+:root .botao-secundario[aria-disabled='true'],
+:root .app-content .botao-primario:disabled,
+:root .app-content .botao-secundario:disabled,
+:root .app-content .botao-primario[aria-disabled='true'],
+:root .app-content .botao-secundario[aria-disabled='true'] {
+  background: color-mix(in srgb, var(--cor-superficie-elevada) 40%, transparent);
+  border-color: var(--cor-borda-sutil);
+  color: var(--cor-texto-fraco);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  filter: grayscale(0.6);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Foco por teclado: anel nítido sobre o vidro ---------- */
+:root :is(.botao-primario, .app-header__cta):focus-visible,
+:root .botao-secundario:focus-visible,
+:root .app-content .botao-primario:focus-visible,
+:root .app-content .botao-secundario:focus-visible {
+  outline: 2px solid var(--cor-marca-forte);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-marca-forte) 22%, transparent), inset 0 1px 0 var(--lg-borda-forte);
+}
+
+/* ---------- Ações em linha de lista (formato texto/sublinhado): mantêm a forma, ganham só um toque de vidro ao pairar ---------- */
+:root .app-content :is(.patrimonio__linha-acoes, .movimentacoes__linha-acoes) .botao-secundario {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 3px rgba(255, 255, 255, 0.018);
+  border-radius: 3px; /* têm sublinhado (border-bottom) */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root .app-content :is(.patrimonio__linha-acoes, .movimentacoes__linha-acoes) .botao-secundario:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 1px 0 var(--lg-borda);
+}
+
+/* ---------- Botão de privacidade (cabeçalho) ---------- */
+/* border-color só: largura/estilo do cabeçalho permanecem */
+:root .app-header .botao-privacidade {
+  border-color: var(--lg-borda);
+  border-radius: var(--lg-raio);
+  background:
+    radial-gradient(120% 90% at 50% -20%, var(--lg-reflexo-forte), transparent 55%),
+    linear-gradient(180deg, var(--lg-reflexo), rgba(255, 255, 255, 0.015));
+  box-shadow: inset 0 1px 0 var(--lg-borda-forte), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px var(--lg-profundidade);
+}
+:root .app-header .botao-privacidade[aria-pressed='true'] {
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255, 255, 255, 0.2), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-marca-forte) 28%, transparent), color-mix(in srgb, var(--cor-marca) 14%, transparent));
+}
+
+/* ---------- Botão-ícone (seletor de mês): efeito proporcional ao tamanho ---------- */
+:root .financeiro__seletor-mes button {
+  background:
+    radial-gradient(120% 90% at 50% -20%, var(--lg-reflexo-forte), transparent 55%),
+    linear-gradient(180deg, var(--lg-reflexo), rgba(255, 255, 255, 0.015)),
+    color-mix(in srgb, var(--cor-superficie-elevada) 55%, transparent);
+  border-color: var(--lg-borda);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  backdrop-filter: blur(6px) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--lg-borda-forte), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px var(--lg-profundidade);
+  transition: box-shadow 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+:root .financeiro__seletor-mes button:active:not(:disabled) { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4); }
+:root .financeiro__seletor-mes button:disabled { box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; filter: grayscale(0.6); }
+
+/* ---------- Abas / seleção segmentada: a ativa vira vidro tingido ---------- */
+:root .aba--ativa {
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255, 255, 255, 0.16), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-marca-forte) 24%, transparent), var(--cor-marca-fraca));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px color-mix(in srgb, var(--cor-marca-forte) 30%, transparent);
+}
+:root .aba {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+:root .aba:hover:not(.aba--ativa) { background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); box-shadow: inset 0 1px 0 var(--lg-borda); }
+
+/* Abas da Central de Pendências: o mesmo vidro das abas dos módulos (Despesas, Patrimônio). Só pintura: o sublinhado, o padding e a altura de 44px da Central ficam como estão. */
+:root .pc-aba {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-radius: 8px 8px 0 0;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+:root .pc-aba:hover:not([aria-selected='true']) { background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); box-shadow: inset 0 1px 0 var(--lg-borda); }
+:root .config-aba { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.005)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); transition: background-color 160ms ease, box-shadow 160ms ease; }
+:root .config-aba:hover:not([aria-selected='true']) { background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)); }
+:root :is(.pc-aba, .config-abas .config-aba)[aria-selected='true'] {
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255, 255, 255, 0.16), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-marca-forte) 24%, transparent), var(--cor-marca-fraca));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px color-mix(in srgb, var(--cor-marca-forte) 30%, transparent);
+}
+
+/* Filtros segmentados da Central ("Módulo", "Situação", "Natureza"): o segmento marcado mantém o preenchimento sólido (contraste do texto escuro); só ganha a hairline de vidro. */
+:root .pc-seg button:not([aria-pressed='true']) { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); transition: background-color 160ms ease, box-shadow 160ms ease; }
+:root .pc-seg button[aria-pressed='true'] { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.2); transition: box-shadow 160ms ease; }
+
+
+/* ---------- CTA do cabeçalho ("+ Adicionar documentos"): mesmo vidro do primário; mantém o deslocamento de hover original ---------- */
+:root .app-header__cta { border-radius: var(--lg-raio); }
+
+/* ---------- Botões em forma de texto/sublinhado (links de ação, chips de filtro, itens selecionáveis): vidro leve e permanente.
+   Só pintura (gradiente + hairline interna + halo de 3px que não ocupa espaço): nenhum padding/borda/posição muda. ---------- */
+:root :is(.botao-link, .home3__amb, .home3-dec__acao, .home3-dec__link, .selecao-direta, .fluxo-chip, .performance__cl, .performance__x, .performance__limpar,
+  .performance__crit, .performance__lk, .performance__lk-inline, .performance button, .desp-inst__item, .pill, .catleg__item, .ajuda-conceitos__botao, .faixa-pendencias__precisa) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 3px rgba(255, 255, 255, 0.018);
+  border-radius: 3px; /* pequeno: vários desses botões têm sublinhado (border-bottom) */
+  transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+:root :is(.botao-link, .home3__amb, .home3-dec__acao, .home3-dec__link, .selecao-direta, .fluxo-chip, .performance__cl, .performance__x, .performance__limpar,
+  .performance__crit, .performance__lk, .performance__lk-inline, .performance button, .desp-inst__item, .pill, .catleg__item, .ajuda-conceitos__botao, .faixa-pendencias__precisa):hover:not(:disabled) {
+  background-image: radial-gradient(120% 140% at 50% -40%, rgba(255, 255, 255, 0.2), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.04), 0 2px 6px -2px var(--lg-profundidade);
+}
+:root :is(.selecao-direta, .fluxo-chip, .desp-inst__item, .catleg__item)[aria-pressed='true'], :root .performance__cl--on {
+  background-image: radial-gradient(120% 140% at 50% -40%, rgba(255, 255, 255, 0.16), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--cor-marca-forte) 22%, transparent), color-mix(in srgb, var(--cor-marca) 8%, transparent));
+}
+
+
+/* ---------- Chips de filtro removíveis (pílula tingida): vidro com a cor principal, borda e forma originais ---------- */
+:root .chip {
+  background:
+    radial-gradient(120% 120% at 50% -30%, rgba(255, 255, 255, 0.2), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-marca-forte) 24%, transparent), var(--cor-marca-fraca));
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  backdrop-filter: blur(6px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 1px 2px var(--lg-profundidade);
+  transition: box-shadow 160ms ease, filter 160ms ease;
+}
+:root .chip:hover { filter: brightness(1.12); }
+
+/* ---------- Avisos imersivos: botões grandes, verde preenchido e contorno verde com o ponto vermelho na seta. Sem desfoque. ---------- */
+:root .imersivo-botao { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: clamp(44px, 5.8vh, 53px); padding: 0.52rem 0.8rem; border-radius: 12px; font: 600 clamp(1rem, 1.85vh, 1.12rem)/1.2 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; transition: box-shadow 160ms ease, border-color 160ms ease, filter 160ms ease; }
+:root .imersivo-botao__seta { position: relative; flex: none; display: inline-flex; width: 18px; height: 18px; }
+:root .imersivo-botao__seta svg { width: 100%; height: 100%; }
+:root .imersivo-botao--primario {
+  color: #03150d; border: 1px solid #86efbd;
+  background: radial-gradient(120% 100% at 50% -30%, rgba(255, 255, 255, 0.5), transparent 58%), linear-gradient(180deg, #5fe9a9 0%, #1fc47f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 60, 38, 0.42), 0 0 22px -6px rgba(74, 212, 150, 0.75), 0 12px 26px -14px rgba(31, 196, 127, 0.9);
+}
+:root .imersivo-botao--contorno {
+  color: var(--cor-texto); border: 1px solid rgba(74, 212, 150, 0.78);
+  background: radial-gradient(120% 100% at 50% -30%, rgba(255, 255, 255, 0.1), transparent 56%), radial-gradient(40% 90% at 100% 100%, rgba(255, 93, 98, 0.14), transparent 70%), linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.008)), rgba(8, 15, 15, 0.72);
+  box-shadow: inset 0 1px 0 rgba(190, 255, 220, 0.14), 6px 6px 18px -12px rgba(255, 93, 98, 0.75);
+}
+:root .imersivo-botao--contorno .imersivo-botao__seta::after { content: ''; position: absolute; right: -3px; top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: #ff5d62; box-shadow: 0 0 8px 2px rgba(255, 93, 98, 0.8); }
+:root .imersivo-botao--primario:hover { filter: brightness(1.07); }
+:root .imersivo-botao--contorno:hover { border-color: #86efbd; box-shadow: inset 0 1px 0 rgba(190, 255, 220, 0.24), 0 0 0 1px rgba(74, 212, 150, 0.22), 6px 6px 18px -12px rgba(255, 93, 98, 0.75); }
+:root .imersivo-botao:active { filter: brightness(0.94); }
+:root .imersivo-botao:focus-visible { outline: 2px solid #86efbd; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { :root .imersivo-botao { transition: none; } }
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.botao-primario, .app-header__cta), :root .botao-secundario, :root .botao-link, :root .aba,
+  :root .financeiro__seletor-mes button, :root .chip, :root .performance button, :root .selecao-direta, :root .desp-inst__item, :root .home3-dec__acao, :root .home3-dec__link,
+  :root .app-content .botao-primario, :root .app-content .botao-secundario { transition: none; }
+}
+
+/* Sem suporte a backdrop-filter: mantém o vidro por camadas, com fundo um pouco mais opaco para não perder contraste. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root .botao-secundario, :root .app-content .botao-secundario { background-color: var(--cor-superficie-elevada); }
+}

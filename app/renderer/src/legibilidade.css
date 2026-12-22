@@ -1,0 +1,77 @@
+/* Revisão de legibilidade (04/12): ajustes de estrutura para acomodar a tipografia maior. Só apresentação; menu lateral, fundo de ripas,
+   logo e cabeçalho não são tocados. Seletores com .app-content__corpo para vencerem as folhas de cada tela sem depender da ordem. */
+
+/* ---- datas, anos, valores e percentuais nunca se partem ---- */
+.app-content__corpo :is(.movimentacoes__linha-valor, .patrimonio__linha-valor, .donut__pct, .fin-barras__valor, .pat-kpi__linha b, .gf__num) { white-space: nowrap; }
+.app-content__corpo table :is(th, td) { overflow-wrap: normal; word-break: normal; }
+.app-content__corpo table th { line-height: 1.35; }
+
+/* ---- rótulos em caixa alta: menos espaçamento entre letras para ler em tamanho maior ---- */
+.app-content__corpo :is(.pc-chip, .pc-filtros__r, .pat-kpi__rot, .seletor-mes__rotulo, .tabela-faturas thead th) { letter-spacing: 0.04em; }
+
+/* ---- barras de recorte: fundo opaco (a textura do fundo não passa por trás dos controles) ---- */
+.app-content__corpo :is(.desp-recorte--barra, .pat-recorte--barra) { background: #0d1410 !important; }
+
+/* ---- Movimentações: descrição | valor alinhado | ações ---- */
+.app-content__corpo li.movimentacoes__linha:has(> .movimentacoes__linha-valor) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9.5rem, auto) minmax(0, 27rem); column-gap: 1.1rem; row-gap: 0.4rem; align-items: center; padding-block: 0.8rem; }
+.app-content__corpo li.movimentacoes__linha > :not(.movimentacoes__linha-principal, .movimentacoes__linha-valor, .movimentacoes__linha-acoes) { grid-column: 1 / -1; }
+.app-content__corpo li.movimentacoes__linha .movimentacoes__linha-principal { min-width: 0; gap: 0.2rem; }
+.app-content__corpo li.movimentacoes__linha .movimentacoes__linha-nome { white-space: normal; overflow-wrap: break-word; line-height: 1.35; }
+.app-content__corpo li.movimentacoes__linha .movimentacoes__linha-meta { line-height: 1.5; }
+.app-content__corpo li.movimentacoes__linha .movimentacoes__linha-valor { text-align: right; justify-self: end; }
+.app-content__corpo li.movimentacoes__linha .movimentacoes__linha-acoes { min-width: 0; justify-content: flex-end; flex-wrap: wrap; white-space: normal; row-gap: 0.35rem; }
+.app-content__corpo li.movimentacoes__linha .movimentacoes__linha-acoes .classificacao-acoes { justify-content: flex-end; }
+/* editor aberto: ocupa a largura inteira, logo abaixo da descrição a que pertence */
+.app-content__corpo li.movimentacoes__linha .movimentacoes__linha-acoes:has(select, input) { grid-column: 1 / -1; justify-content: flex-start; }
+@media (max-width: 1200px) {
+  .app-content__corpo li.movimentacoes__linha:has(> .movimentacoes__linha-valor) { grid-template-columns: minmax(0, 1fr) auto; }
+  .app-content__corpo li.movimentacoes__linha .movimentacoes__linha-acoes { grid-column: 1 / -1; justify-content: flex-start; }
+  .app-content__corpo li.movimentacoes__linha .movimentacoes__linha-acoes .classificacao-acoes { justify-content: flex-start; }
+}
+
+/* ---- Carteira: carteira atual e "definir" na mesma linha; o formulário abre embaixo ---- */
+.app-content__corpo .declaracao-ativo { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; }
+.app-content__corpo .declaracao-ativo__form { flex-basis: 100%; }
+
+/* ---- Proventos e resultado: indicadores sem rótulos espremidos ---- */
+.app-content__corpo .proventos-resultado .resultado-realizado__resumo { grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+.app-content__corpo .proventos-resultado .resultado-realizado__resumo-rotulo { letter-spacing: 0.01em; line-height: 1.35; }
+.app-content__corpo .proventos-resultado .resultado-realizado__resumo .distribuicao-categorias li { padding-block: 0.2rem; }
+.app-content__corpo .proventos-resultado .resultado-realizado__resumo .distribuicao-categorias__cabecalho { flex-direction: column; align-items: flex-start; gap: 0; }
+
+/* ---- Fluxo de Renda: notas "fora da curva" usam a largura toda, na altura do próprio texto ---- */
+.app-content__corpo .fluxo-fora { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 14px; }
+.app-content__corpo .fluxo-fora > * { flex: 1 1 100%; }
+.app-content__corpo .fluxo-fora > .fluxo-nota { flex: 1 1 20rem; line-height: 1.55; }
+@container fluxo-renda (min-width: 1500px) { .app-content__corpo .fluxo-fora { display: block; } }
+
+/* ---- Pendências: consultas em colunas que comportam o nome em uma linha ---- */
+.app-content__corpo ul.pc-status { grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); }
+
+/* ---- ultrawide: Documentos, Pendências e Configurações aproveitam a largura; linhas de texto continuam curtas ---- */
+@media (min-width: 1900px) {
+  .app-content__corpo:is([data-tela='adicionar-documentos'], [data-tela='configuracoes']) .app-content__coluna { max-width: 1640px; }
+  .app-content__corpo[data-tela='pendencias'] .app-content__coluna { max-width: 1760px; }
+  .app-content__corpo[data-tela='pendencias'] .pc { max-width: 1760px; }
+  .app-content .docs .documentos-organizados__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+  .app-content__corpo .configuracoes :is(p, .home__nota) { max-width: 78ch; }
+}
+
+/* ---- cabeçalho preservado: os botões do cabeçalho mantêm o tamanho aprovado ---- */
+.app-header .app-header__acoes > :is(.botao-secundario, .botao-primario):not(.botao-privacidade) { font-size: 0.94rem; }
+
+/* ---- Proventos "Por ativo": linhas fixas acompanham a fonte maior ---- */
+.app-content__corpo .proventos-resultado .pr-secundario [data-testid="meus-proventos-ativos-lista"] { --pr-linha: 4rem; }
+
+/* ---- abas de Configurações e Documentos: a situação quebra em duas linhas em vez de cortar ---- */
+.app-content__corpo .config-aba__situacao { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+
+/* ---- rótulos longos que precisam de duas linhas quebram de forma equilibrada ---- */
+.app-content__corpo :is(.distribuicao-categorias__cabecalho > span:first-child, .resultado-realizado__resumo-rotulo, .movimentacoes__linha-nome, h2, h3) { text-wrap: balance; }
+
+/* ---- valores monetários nunca se separam do "R$" ---- */
+.app-content__corpo :is(.valor-inteiro, .tnd__l b, .fluxo-sub b, .tabela-editorial td:not([colspan]), [data-testid='rendimentos-ano-tipos'] td:last-child) { white-space: nowrap; }
+
+/* ---- Proventos "Por ativo": o nome do ativo aparece inteiro; a linha cresce com ele ---- */
+.app-content__corpo .proventos-resultado .pr-secundario [data-testid='meus-proventos-ativos-lista'] > li { height: auto; min-height: var(--pr-linha); padding-block: 0.4rem; }
+.app-content__corpo .proventos-resultado .pr-secundario [data-testid='meus-proventos-ativos-lista'] :is(.patrimonio__linha-nome, .patrimonio__linha-meta) { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }

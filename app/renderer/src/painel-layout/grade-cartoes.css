@@ -1,0 +1,146 @@
+.app-content__coluna:has(.grade-cartoes) {
+  max-width: none;
+  min-width: 0;
+}
+
+.grade-cartoes {
+  display: grid;
+  grid-auto-rows: 4px;
+  column-gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+.grade-cartoes[data-faixa='fluxo'] {
+  grid-auto-rows: auto;
+  row-gap: 14px;
+}
+
+.grade-cartoes__item {
+  min-width: 0;
+  align-self: start;
+}
+
+.grade-cartoes__conteudo {
+  display: flow-root;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.grade-cartoes .bc {
+  grid-column: auto;
+  grid-row: auto;
+  min-height: 0;
+}
+
+.grade-cartoes__item[hidden],
+.grade-cartoes__item:has(> .grade-cartoes__conteudo:empty) {
+  display: none;
+}
+
+.grade-cartoes__cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+}
+
+.grade-cartoes__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgb(244 205 104 / 24%);
+  border-radius: 12px;
+  background: var(--cor-superficie, #14221e);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 30%);
+}
+
+.grade-cartoes__barra > div:first-child {
+  flex: 1 1 280px;
+  display: grid;
+  gap: 3px;
+}
+
+.grade-cartoes__barra > div:first-child span {
+  color: var(--cor-texto-suave, #bac9c3);
+}
+
+.grade-cartoes[data-editando='true'] .grade-cartoes__item {
+  position: relative;
+  outline: 1px dashed rgb(244 205 104 / 45%);
+  outline-offset: -1px;
+  border-radius: 12px;
+}
+
+.grade-cartoes__conteudo[inert] { opacity: .82; }
+.grade-cartoes__item[data-destino='true'] .grade-cartoes__conteudo { opacity: .24; }
+
+.grade-cartoes[data-editando='true'] .grade-cartoes__item[data-destino='true'] {
+  outline: 2px solid var(--cor-marca-forte, #4ad496);
+  box-shadow: 0 0 18px rgb(244 205 104 / 18%);
+}
+
+.grade-cartoes__controles, .grade-cartoes__largura {
+  position: absolute;
+  z-index: 2;
+}
+
+.grade-cartoes__controles {
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.grade-cartoes__alternativas { display: inline-flex; gap: 4px; }
+.grade-cartoes__item:not(:hover):not(:focus-within) .grade-cartoes__alternativas { opacity: 0; }
+
+.grade-cartoes__controles button, .grade-cartoes__largura {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid rgb(244 205 104 / 38%);
+  border-radius: 7px;
+  color: #f4cd68;
+  background: #16241f;
+}
+
+.grade-cartoes__controles button:disabled { opacity: .45; }
+.grade-cartoes__controles button:focus-visible, .grade-cartoes__largura:focus-visible {
+  outline: 2px solid var(--cor-marca-forte, #4ad496);
+  outline-offset: 2px;
+}
+
+.grade-cartoes__alca { cursor: grab; touch-action: none; }
+.grade-cartoes__alca[data-arrastando='true'] { cursor: grabbing; }
+.grade-cartoes__largura { top: 50%; right: 5px; cursor: ew-resize; touch-action: none; }
+
+.grade-cartoes__fantasma {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgb(244 205 104 / 58%);
+  color: var(--cor-texto-principal);
+  background: #14251e;
+  box-shadow: 0 8px 28px #0009;
+  pointer-events: none;
+}
+
+.grade-cartoes__fantasma span { color: #9bccb6; }
+.grade-cartoes__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.grade-cartoes .fin-mes__delta,
+.grade-cartoes .resumo-anual-tabela :is([data-rotulo='Patrimônio no encerramento'], [data-rotulo='Crescimento (R$)']):not([colspan]) {
+  white-space: nowrap;
+}

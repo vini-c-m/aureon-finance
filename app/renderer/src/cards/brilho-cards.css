@@ -1,0 +1,56 @@
+/* Brilho dos cards. Só apresentação, escopado em html[data-brilho-cards] (o motor liga/desliga o atributo)
+   sem o motor nada aqui vale e os cards ficam exatamente como antes. Em repouso (sem ponteiro por perto) a aparência é IDÊNTICA à anterior:
+   as camadas só ficam visíveis com --bc-hot / --bc-near / --bc-wa > 0.
+   - ::before = spotlight (atrás do conteúdo e do fundo do card, sobre o fundo de ripas);
+   - ::after  = borda luminosa de 1px (anel mascarado) que segue o cursor + onda do clique; pointer-events: none (nunca captura evento).
+   Nenhum card ganha transform, isolation, overflow ou z-index: tooltips e elementos que ultrapassam a borda continuam livres. */
+:where(html[data-brilho-cards]) :is(.card, .modulo, .home3__bl, .estado-vazio, .ocr-linha, .documento-organizado-card) { position: relative; }
+
+:root[data-brilho-cards] :is(.card, .modulo, .home3__bl, .estado-vazio, .ocr-linha, .documento-organizado-card)::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    var(--bc-spot-size, 300px) circle at var(--bc-x, -999px) var(--bc-y, -999px),
+    rgba(var(--bc-glow-rgb, 0, 153, 102), calc(var(--bc-spot-alpha, 0.07) * var(--bc-hot, 0))) 0%,
+    rgba(var(--bc-glow-rgb, 0, 153, 102), calc(var(--bc-spot-alpha, 0.07) * var(--bc-hot, 0) * 0.84)) 30%,
+    rgba(var(--bc-glow-rgb, 0, 153, 102), calc(var(--bc-spot-alpha, 0.07) * var(--bc-hot, 0) * 0.32)) 60%,
+    rgba(var(--bc-glow-rgb, 0, 153, 102), 0) 100%
+  );
+}
+
+:root[data-brilho-cards] :is(.card, .modulo, .home3__bl, .estado-vazio, .ocr-linha, .documento-organizado-card)::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  box-sizing: border-box;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      var(--bc-border-size, 225px) circle at var(--bc-x, -999px) var(--bc-y, -999px),
+      rgba(var(--bc-glow-rgb, 0, 153, 102), calc(var(--bc-glow-alpha, 0.85) * var(--bc-near, 0))) 0%,
+      rgba(var(--bc-glow-rgb, 0, 153, 102), calc(var(--bc-glow-alpha, 0.85) * var(--bc-near, 0) * 0.84)) 30%,
+      rgba(var(--bc-glow-rgb, 0, 153, 102), calc(var(--bc-glow-alpha, 0.85) * var(--bc-near, 0) * 0.32)) 60%,
+      rgba(var(--bc-glow-rgb, 0, 153, 102), 0) 100%
+    ),
+    radial-gradient(
+      circle at var(--bc-wx, -999px) var(--bc-wy, -999px),
+      rgba(var(--bc-glow-rgb, 0, 153, 102), 0) calc(var(--bc-wr, 0px) - 110px),
+      rgba(var(--bc-glow-rgb, 0, 153, 102), calc(var(--bc-glow-alpha, 0.85) * var(--bc-wa, 0) * 0.32)) calc(var(--bc-wr, 0px) - 52px),
+      rgba(var(--bc-glow-rgb, 0, 153, 102), calc(var(--bc-glow-alpha, 0.85) * var(--bc-wa, 0) * 0.94)) calc(var(--bc-wr, 0px) - 10px),
+      rgba(var(--bc-glow-rgb, 0, 153, 102), calc(var(--bc-glow-alpha, 0.85) * var(--bc-wa, 0))) calc(var(--bc-wr, 0px) - 3px),
+      rgba(var(--bc-glow-rgb, 0, 153, 102), 0) var(--bc-wr, 0px)
+    );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Seções planas (Configurações): a identidade é só uma linha no topo — o brilho de borda fica restrito a ela. */
+:root[data-brilho-cards] .configuracoes .card::after { padding: 1px 0 0; border-radius: 0; }
+:root[data-brilho-cards] .configuracoes .card::before { border-radius: 0; }

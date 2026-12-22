@@ -1,0 +1,88 @@
+/* Aureon Insights — faixa de destaques (Dark Premium Editorial). Prefixos próprios (.ins, .ic, .al): nenhum seletor global tocado.
+   Gradiente de marca só no cartão externo da faixa (regra do Design System V3: raro e intencional); tiles elevados por dentro. */
+.ins { position: relative; border: 1px solid var(--cor-borda); border-radius: 14px; padding: 14px 16px 12px; display: grid; gap: 10px; min-width: 0;
+  background: linear-gradient(140deg, rgba(0, 153, 102, 0.13), rgba(19, 26, 22, 0.92) 46%, rgba(19, 26, 22, 0.92)); }
+.ins__cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ins__tit { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.ins__tit h3 { margin: 0; font: 400 1.1563rem/1.2 var(--fonte-serif); }
+.ins__esc { font: 0.9688rem var(--fonte-mono); color: var(--cor-texto-fraco); }
+.ins__ctl { display: flex; align-items: center; gap: 6px; }
+.ins__ctl button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--cor-borda); background: rgba(8, 14, 11, 0.6); color: var(--cor-texto); cursor: pointer; display: grid; place-items: center; font-size: 0.9688rem; padding: 0; }
+.ins__ctl button:hover { border-color: var(--cor-marca-forte); color: var(--cor-marca-forte); }
+.ins__cont { font: 0.9688rem var(--fonte-mono); color: var(--cor-texto-fraco); min-width: 2.6rem; text-align: center; }
+.ins__rodape { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.9688rem; color: var(--cor-texto-fraco); line-height: 1.45; }
+.ins__aviso { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9688rem; color: var(--cor-atencao-texto); border: 1px solid rgba(245, 185, 66, 0.3); background: var(--cor-atencao-fundo); padding: 6px 12px; border-radius: 8px; width: fit-content; max-width: 100%; margin: 0; }
+.ins__aviso::before { content: '●'; font-size: 0.7em; }
+.ins--so-aviso { padding: 0; border: 0; background: none; }
+
+/* lista animada: janela fixa (altura estável), cartões empilhados na vertical */
+.ins-lista { position: relative; display: grid; gap: 8px; align-content: start; min-height: calc(var(--ins-k, 1) * 84px + (var(--ins-k, 1) - 1) * 8px); }
+.ins-lista__item { width: 100%; min-width: 0; }
+/* movimento reduzido: nada se move sozinho; lista estática com rolagem vertical na mesma altura */
+.ins-lista--rolavel { max-height: calc(3 * 92px + 2 * 8px); overflow-y: auto; padding-right: 4px; scroll-snap-type: y proximity; }
+.ins-lista--rolavel .ins-lista__item { scroll-snap-align: start; }
+
+/* cartão de insight (tile elevado) + spotlight que segue o cursor */
+.ic { position: relative; width: 100%; min-height: 84px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: var(--cor-superficie-elevada); border: 1px solid var(--cor-borda); border-radius: 14px; padding: 11px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'rot num' 'fr num' 'res cta'; column-gap: 18px; row-gap: 3px; align-items: center; overflow: hidden; isolation: isolate; }
+.ic::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.25s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(74, 212, 150, 0.16), transparent 60%); }
+.ic:hover::before, .ic:focus-visible::before { opacity: 1; }
+.ic:hover { border-color: rgba(74, 212, 150, 0.38); }
+.ic__rot { grid-area: rot; display: flex; align-items: center; gap: 8px; font: 500 0.9688rem var(--fonte-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--cor-texto-fraco); }
+.ic__ico { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--cor-marca-fraca); color: var(--cor-marca-forte); font-size: 0.9688rem; flex: none; letter-spacing: 0; text-transform: none; }
+.ic__num { grid-area: num; justify-self: end; text-align: right; font: 300 1.6rem/1.1 var(--fonte-serif); font-variant-numeric: lining-nums tabular-nums; color: var(--cor-texto); white-space: nowrap; }
+.ic__fr { grid-area: fr; font-size: 0.9688rem; color: var(--cor-texto-suave); line-height: 1.4; }
+.ic__res { grid-area: res; font: 0.9688rem/1.4 var(--fonte-mono); color: var(--cor-texto-fraco); }
+.ic__cta { grid-area: cta; justify-self: end; align-self: end; font-size: 0.9688rem; color: var(--cor-marca-forte); margin-top: 2px; }
+.ic--atencao { border-left: 2px solid var(--cor-atencao-texto); }
+.ic--atencao .ic__ico { background: var(--cor-atencao-fundo); color: var(--cor-atencao-texto); }
+.ic--estatico { cursor: default; }
+.ic--estatico:hover { border-color: var(--cor-borda); }
+
+/* lista que entra uma vez, escalonada (nunca em laço) */
+.al { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.al__item { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 8px 12px; border: 1px solid var(--cor-borda-sutil); border-radius: 10px; background: rgba(25, 35, 30, 0.6); font-size: 0.9688rem; color: var(--cor-texto-suave); width: 100%; text-align: left; font-family: inherit; }
+button.al__item { cursor: pointer; }
+button.al__item:hover { border-color: rgba(74, 212, 150, 0.35); }
+.al--anima .al__item { animation: ins-entra 0.45s cubic-bezier(0.33, 1, 0.68, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes ins-entra { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+/* seta neutra nos dois sentidos: gastar mais ou menos não é rotulado como bom ou ruim */
+.al__seta { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--cor-superficie); border: 1px solid var(--cor-borda); color: var(--cor-texto); font: 600 0.9688rem var(--fonte-mono); }
+.al__valor { font-variant-numeric: lining-nums tabular-nums; color: var(--cor-texto); white-space: nowrap; }
+.al small { color: var(--cor-texto-fraco); }
+
+/* retorno ao ponto de origem do clique */
+.ins-voltar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.9688rem; color: var(--cor-texto-suave); padding: 7px 14px; border: 1px solid rgba(74, 212, 150, 0.3); background: var(--cor-marca-fraca); border-radius: 8px; margin-bottom: 12px; }
+.ins-voltar b { color: var(--cor-marca-forte); font-weight: 500; }
+.ins-voltar button { background: none; border: 0; padding: 0; font: inherit; color: var(--cor-marca-forte); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* alvo do clique: pulso curto que mostra onde o destaque levou */
+.insight-alvo { animation: ins-pulso 1.8s ease-out 1; border-radius: 8px; }
+@keyframes ins-pulso { 0%, 30% { box-shadow: 0 0 0 2px var(--cor-marca-forte), 0 0 0 8px rgba(74, 212, 150, 0.18); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+@media (max-width: 900px) { .ic { grid-template-columns: 1fr; grid-template-areas: 'rot' 'num' 'fr' 'res' 'cta'; } .ic__num, .ic__cta { justify-self: start; text-align: left; } }
+@media (prefers-reduced-motion: reduce) {
+  .al--anima .al__item { animation: none; }
+  .insight-alvo { animation: none; outline: 2px solid var(--cor-marca-forte); outline-offset: 3px; }
+}
+
+/* Marquee vertical (Magic UI) — Home "Em movimento" e Despesas "Destaques do mês". Mesma altura da janela de 3 cartões que substitui; as bordas
+   esmaecem (na demo vertical oficial são gradientes do fundo por cima; aqui uma máscara, porque o fundo da faixa é um gradiente). */
+.ins-marquee { height: calc(3 * 92px + 2 * 8px); padding: 0; margin: 0 -2px; padding-inline: 2px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); }
+.ins-marquee > .marquee__trilho { justify-content: flex-start; }
+.ins-marquee .ic { flex: none; }
+
+/* Ticker vertical (Hyperblur) — Patrimônio "Destaques do patrimônio": cartões sobre fundo escuro; a moldura é de cada cartão, não do letreiro */
+.ins-ticker { border-radius: 14px; background: rgba(8, 14, 11, 0.42); }
+.ins--ticker .ins__cab { flex-wrap: nowrap; }
+.ins--ticker .ins__cont { white-space: nowrap; }
+.ins--ticker .ins__rodape { align-items: baseline; }
+.ins__indisp { min-width: 0; }
+.ins__indisp > summary { cursor: pointer; width: max-content; max-width: 100%; color: var(--cor-texto-suave); border-radius: 4px; }
+.ins__indisp > summary:hover { color: var(--cor-texto); }
+.ins__indisp > summary:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 3px; }
+.ins__indisp ul { margin: 6px 0 0; padding-left: 1.1rem; display: grid; gap: 4px; }

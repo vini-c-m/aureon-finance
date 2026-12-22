@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      style-src precisa de 'unsafe-inline' porque o Vite injeta CSS via <style> inline em modo dev
+      (HMR) — sem isso o CSP bloqueia toda a folha de estilo só em `npm run dev` (build de produção
+      usa <link rel="stylesheet"> normal, já permitido por 'self', e não é afetado). script-src
+      permanece 'self' apenas, sem 'unsafe-inline'/'unsafe-eval' — a defesa contra XSS via script
+      não muda.
+    -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aureon Finance</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

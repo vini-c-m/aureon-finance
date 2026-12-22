@@ -1,0 +1,1713 @@
+/**
+ * Design System V3.1 — "Dark Premium Editorial" (
+ * decisão humana registrada em 2026-09-15: GO só para Etapa 0/tokens e Etapa 1/shell). Evolução
+ * do V2/V3 ("Dark Premium + Esmeralda"): mesma família de matiz verde-petróleo escura e o mesmo
+ * princípio de esmeralda como accent raro, agora com tipografia editorial (serifada fina para
+ * número/título de destaque + monoespaçada para dado numérico) e paleta recalibrada a partir da
+ * referência aprovada. Nomes de token mantidos em português (`--cor-*`) — só valores mudam,
+ * nenhum seletor precisou ser renomeado. Os tokens de raio e sombra (`--raio-*`, `--sombra-*`)
+ * NÃO foram tocados nesta etapa (ainda usados por telas/cards V2/V3 que não fazem parte desta
+ * rodada — ver Seção 3.4 do doc);
+ * o shell (`.app-nav`/`.app-header`) usa cantos retos e contorno em vez de sombra localmente,
+ * como referência para a propagação formal desses tokens nas etapas seguintes.
+ */
+
+/* Fontes V3.1 — arquivos locais em ./assets/fonts (sem CDN, respeita a CSP default-src 'self';
+   baixados oficialmente de fonts.google.com, subset latin + latin-ext, cobre acentuação PT-BR).
+   IBM Plex Sans e Newsreader são fontes variáveis (eixo wght) — uma única regra por subset cobre
+   todos os pesos usados; IBM Plex Mono é estática, por isso duas regras (400/500) por subset. */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.ocr-revisao {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  width: 100%;
+}
+
+.ocr-revisao progress { width: 100%; }
+.ocr-revisao__resumo { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+.ocr-revisao__alerta { padding: 0.75rem; border-left: 4px solid #b7791f; background: #fffaf0; color: #744210; }
+.ocr-revisao__linhas { display: grid; gap: 0.85rem; }
+.ocr-linha { display: grid; gap: 0.65rem; padding: 0.9rem; border: 1px solid var(--cor-borda); border-radius: 0.75rem; background: var(--cor-superficie); }
+.ocr-linha--b { border-color: #d69e2e; }
+.ocr-linha--c { border-color: #c53030; }
+
+.ocr-linha__cabecalho { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+.ocr-badge { min-width: 1.8rem; padding: 0.15rem 0.45rem; border-radius: 999px; text-align: center; font-weight: 800; }
+.ocr-badge--a { background: #c6f6d5; color: #22543d; }
+.ocr-badge--b { background: #fefcbf; color: #744210; }
+.ocr-badge--c { background: #fed7d7; color: #742a2a; }
+
+.ocr-linha__recorte { display: block; max-width: 100%; min-height: 2.5rem; border: 1px solid var(--cor-borda); background: #fff; object-fit: contain; }
+.ocr-linha__recorte--oculto { margin: 0; padding: 0.6rem; font-size: 1rem; background: transparent; color: var(--cor-texto); border-style: dashed; }
+.ocr-linha__valor-oculto { display: grid; gap: 0.25rem; font-size: 1rem; }
+.ocr-linha__campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.6rem; align-items: start; }
+.ocr-linha__campos:not(.rev-san-campos) .ocr-linha__descricao { grid-column: 1 / -1; }
+.ocr-linha__erro-campo { color: #9b2c2c; font-size: 1rem; line-height: 1.3; }
+.ocr-linha__campos input[aria-invalid='true'] { border-color: #c53030; background: #fff5f5; }
+.ocr-campo--alterado input, .ocr-campo--alterado select { border-color: #2b6cb0; background: #ebf8ff; }
+.ocr-linha__dica, .ocr-linha__origem { margin: 0; font-size: 1.0625rem; line-height: 1.4; color: var(--cor-texto-suave, #4a5568); }
+.ocr-linha__campos label { display: grid; gap: 0.25rem; font-size: 1rem; }
+.ocr-linha__campos input, .ocr-linha__campos select { min-width: 0; padding: 0.5rem; border: 1px solid var(--cor-borda); border-radius: 0.4rem; }
+.ocr-linha__motivo, .ocr-linha__erro { margin: 0; color: #9b2c2c; }
+/* Tipo e Cartão têm a largura do próprio texto ("Crédito/pagamento", "final 0000 (ordem de leitura)" eram cortados em colunas fixas); sem espaço, a linha quebra. */
+.rev-san-campos { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.rev-san-campos > * { flex: 1 0 8rem; min-width: 0; }
+.rev-san-campos > :first-child { flex: 0 0 6rem; } /* data curta (dia/mês) */
+.rev-san-campos > .ocr-linha__descricao { flex: 100 1 14rem; }
+.rev-san-campos > label:has(select) { flex: 0 0 auto; max-width: 100%; }
+.rev-san-leituras { margin: 0; padding-left: 1.1rem; font-size: 1rem; }
+.rev-san-conferencia { width: 100%; border-collapse: collapse; font-size: 1.0625rem; }
+.rev-san-conferencia caption { text-align: left; font-weight: 700; padding-bottom: 0.35rem; }
+.rev-san-conferencia th, .rev-san-conferencia td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--cor-borda); text-align: right; }
+.rev-san-conferencia th:first-child, .rev-san-conferencia td:first-child { text-align: left; }
+.rev-san-lote { display: grid; gap: 0.5rem; padding: 0.75rem; border: 1px dashed var(--cor-borda); border-radius: 0.5rem; }
+.rev-san-conferidas > summary { cursor: pointer; font-weight: 700; margin: 0.5rem 0; }
+.ocr-linha__acoes { display: flex; justify-content: flex-end; gap: 0.6rem; }
+
+@media (max-width: 900px) {
+  .ocr-linha__campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ocr-linha__descricao { grid-column: 1 / -1; }
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-mono-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-mono-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/newsreader-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/newsreader-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  /* Monoespaçada para dado numérico (valor, código de ativo, data curta) e serifada fina para
+     número/título de destaque editorial (hero, título de página) — Design System V3.1. */
+  --fonte-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', monospace;
+  --fonte-serif: 'Newsreader', Georgia, serif;
+
+  /* Base — paleta V3.1 adaptada tecnicamente do OKLCH da referência aprovada para o sistema
+     hex/rgba já existente; mesma família
+     de matiz verde-petróleo escura do V2/V3, não uma paleta nova */
+  --cor-fundo: #080e0b;
+  --cor-superficie: #131a16;
+  --cor-superficie-elevada: #19231e;
+  --cor-borda: #212825;
+  --cor-borda-sutil: #1c2420;
+
+  /* Texto */
+  --cor-texto-principal: #F2E9DC;
+  --cor-texto-corpo: #E5D9C8;
+  --cor-texto-secundario: #CBBEAB;
+  --cor-texto-auxiliar: #B5A794;
+  --cor-texto: var(--cor-texto-principal);
+  --cor-texto-suave: var(--cor-texto-secundario);
+  --cor-texto-fraco: var(--cor-texto-auxiliar);
+
+  /* Neutros já usados em traços, iluminação e elementos gráficos. */
+  --cor-neutro-grafico-principal: #eaf0ed;
+  --cor-neutro-grafico-secundario: #aebab3;
+  --cor-neutro-grafico-auxiliar: #93a099;
+
+  /* Marca (esmeralda) — reservado para seleção/ação/foco, nunca decoração genérica */
+  --cor-marca: #009966;
+  --cor-marca-forte: #4ad496;
+  --cor-marca-fraca: rgba(0, 153, 102, 0.14);
+  /* Texto sobre superfície esmeralda sólida (botão primário, chip de marca) — mais sofisticado que branco puro sobre verde vivo. */
+  --cor-sobre-marca: #06100b;
+
+  /* Estados de dado financeiro — verde de "positivo" é distinto do esmeralda de marca */
+  --cor-entrada: #6adfa1;
+  --cor-saida: #eaf0ed;
+  --cor-positivo: #6adfa1;
+  --cor-positivo-fraco: rgba(106, 223, 161, 0.14);
+  --cor-negativo: #f87171;
+  --cor-negativo-fraco: rgba(248, 113, 113, 0.14);
+  --cor-info: #60a5fa;
+  --cor-info-fraco: rgba(96, 165, 250, 0.14);
+
+  --cor-atencao-fundo: rgba(245, 185, 66, 0.14);
+  --cor-atencao-texto: #f5b942;
+  --cor-erro-fundo: rgba(248, 113, 113, 0.14);
+  --cor-erro-texto: #fca5a5;
+  --cor-ok-fundo: rgba(74, 222, 128, 0.12);
+  --cor-ok-texto: #4ade80;
+
+  /* Paleta neutra de composição para gráficos (classes/categorias) — nunca semântica de +/- */
+  --cor-grafico-1: #10b981;
+  --cor-grafico-2: #34d399;
+  --cor-grafico-3: #5eead4;
+  --cor-grafico-4: #a7f3d0;
+  --cor-grafico-5: #6ee7b7;
+  --cor-grafico-6: #2dd4bf;
+  --cor-grafico-7: #99f6e4;
+  --cor-grafico-8: #3fa789;
+
+  /* "Sem classe/evidência identificada" (Design System V3)
+     — categoria semântica própria, nunca a rampa de --cor-grafico-* (que é só composição neutra
+     entre classes CONHECIDAS) nem um tom de atenção/erro (ausência de evidência não é um problema,
+     é informação — UNKNOWN IS INFORMATION). Promovido de token local da Home para cá porque é um
+     conceito de domínio (mesmo usado por `CLASSE_NAO_IDENTIFICADA` em Patrimonio.tsx), não um
+     detalhe de uma tela só. */
+  --cor-nao-identificado: #7c86f0;
+  --cor-nao-identificado-fraco: rgba(124, 134, 240, 0.14);
+
+  --sombra-card: 0 4px 16px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sombra-elevada: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --raio: 12px;
+  --raio-pequeno: 8px;
+  /* Radius de superfícies "premium" (hero, cards analíticos densos) — Design System V3. */
+  --raio-grande: 20px;
+
+  --espaco-xs: 0.35rem;
+  --espaco-sm: 0.6rem;
+  --espaco-md: 1rem;
+  --espaco-lg: 1.5rem;
+  --espaco-xl: 2.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto-corpo);
+}
+
+/* ---------- Scrollbar (Chromium/Electron) — discreta, nunca chamativa ---------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cor-borda);
+  border-radius: 999px;
+  border: 2px solid var(--cor-fundo);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-neutro-grafico-auxiliar);
+}
+
+h2 {
+  font-weight: 600;
+  color: var(--cor-texto);
+  font-size: 1.0938rem;
+  margin: 0 0 0.5rem;
+}
+
+/* Títulos e cabeçalhos de tabela sem cor específica. */
+:where(h3, h4, h5, h6, th) { color: var(--cor-texto-principal); }
+
+/* h1 é só o título de página no cabeçalho do shell (App.tsx) — nenhuma tela usa <h1> além
+   dele — por isso pode adotar a tipografia editorial V3.1 (serifada fina) sem tocar telas. */
+h1 {
+  font-family: var(--fonte-serif);
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+  color: var(--cor-texto);
+  margin: 0;
+}
+
+@keyframes aureonRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: radial-gradient(1100px 420px at 18% -12%, var(--cor-marca-fraca), transparent 68%), var(--cor-fundo);
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Navegação principal: Dock vertical — trilho, marca e tema em navegacao/dock-aureon.css. */
+
+/* Logo oficial: o arquivo já traz a moldura arredondada e o brilho; sem transformação nem fundo próprio. */
+.app-nav__logo {
+  display: block;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  user-select: none;
+}
+
+.app-title {
+  font-family: var(--fonte-serif);
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  color: var(--cor-texto);
+  white-space: nowrap;
+}
+
+.app-title__acento {
+  color: var(--cor-marca-forte);
+}
+
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  flex: none;
+  padding: 1.25rem 2rem 0.9rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cor-fundo) 96%, transparent), color-mix(in srgb, var(--cor-fundo) 82%, transparent));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cor-borda-sutil);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.app-header__cta {
+  flex: none;
+  font-family: inherit;
+  font-size: 0.899rem;
+  font-weight: 500;
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  color: var(--cor-sobre-marca);
+  background: linear-gradient(145deg, var(--cor-marca-forte), var(--cor-marca));
+  box-shadow: 0 6px 18px var(--cor-marca-fraca);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.app-header__cta:hover {
+  box-shadow: 0 8px 24px var(--cor-marca-fraca);
+  transform: translateY(-1px);
+}
+
+.app-header__cta:focus-visible {
+  outline: 2px solid var(--cor-marca);
+  outline-offset: 2px;
+}
+
+.app-content__corpo {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 1.75rem 2rem;
+  animation: aureonRise 320ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* ---------- Botões ---------- */
+
+.botao-primario,
+.botao-secundario,
+.botao-link {
+  font-family: inherit;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.botao-primario {
+  background: var(--cor-marca);
+  color: var(--cor-sobre-marca);
+  border: none;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  transition: background-color 0.12s ease;
+}
+
+.botao-primario:hover {
+  background: var(--cor-marca-forte);
+}
+
+.botao-primario:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.botao-secundario {
+  background: var(--cor-superficie-elevada);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  padding: 0.45rem 0.85rem;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.botao-secundario:hover {
+  border-color: var(--cor-marca);
+  color: var(--cor-marca-forte);
+}
+
+.botao-link {
+  background: none;
+  border: none;
+  color: var(--cor-texto-suave);
+  padding: 0.3rem 0;
+  text-decoration: underline;
+}
+
+.botao-privacidade {
+  font-size: 1rem;
+  padding: 0.4rem 0.7rem;
+}
+
+.botao-privacidade[aria-pressed='true'] {
+  border-color: var(--cor-marca);
+  color: var(--cor-marca-forte);
+}
+
+.botao-primario:focus-visible,
+.botao-secundario:focus-visible,
+.botao-link:focus-visible,
+.aba:focus-visible{
+  outline: 2px solid var(--cor-marca);
+  outline-offset: 2px;
+}
+
+/* ---------- Estados vazios / alertas ---------- */
+
+.estado-vazio {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: var(--cor-superficie);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.estado-vazio--ok {
+  border-style: solid;
+  border-color: var(--cor-ok-texto);
+  background: var(--cor-ok-fundo);
+}
+
+.estado-vazio__titulo {
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+
+.estado-vazio__texto {
+  color: var(--cor-texto-suave);
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.alerta {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-radius: var(--raio);
+  border: none;
+  font-size: 1.0938rem;
+  font-family: inherit;
+  margin: 0 0 1.25rem;
+}
+
+.alerta--ok {
+  background: var(--cor-ok-fundo);
+  color: var(--cor-ok-texto);
+}
+
+.alerta--erro {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+}
+
+/* ---------- Cards genéricos ---------- */
+
+.card {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-card);
+  padding: 1rem 1.1rem;
+}
+
+.card__numero {
+  font-size: 1.9rem;
+  font-weight: 700;
+  /* Correção Dashboard V2 — "não usar verde para tudo": número neutro por padrão (texto
+     primário), nunca esmeralda decorativo. Só `.card__numero--entrada` (dado positivo real) e
+     `.card__numero--compacto` (valores monetários longos) mudam isso. */
+  color: var(--cor-texto);
+}
+
+.card__numero--compacto {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+/* ---------- Home ---------- */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.home__manchete {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.home__nota {
+  color: var(--cor-texto-corpo);
+  font-size: 1.0625rem;
+  margin: 0 0 0.75rem;
+}
+
+.distribuicao-categorias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.distribuicao-categorias__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.0625rem;
+  margin-bottom: 0.3rem;
+}
+
+.distribuicao-categorias__cabecalho span:last-child {
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Home — Dashboard V2 (Executive Overview) ---------- */
+
+/* V3.1: o título de página já vive no header do shell (`<h1>`, App.tsx) — este
+   rótulo passou de manchete concorrente a eyebrow discreto, para nunca competir
+   com o número do hero ("um
+   único elemento por tela deve carregar o maior número"). Texto preservado. */
+
+/* "Ver patrimônio →" no rodapé do card (V3.1, fidelidade ao HTML de referência), não mais no
+   cabeçalho — precisa do próprio respiro em vez do gap apertado de 0.2rem do card. */
+
+/* Rótulo de período do gráfico de evolução (ex.: "últimos 3 meses") — mono discreto, mesmo papel
+   do "últimos 6 meses" do HTML de referência; nunca um link, só contexto. */
+
+/* ---------- Home — V3 (aprovada; e
+   ) ----------
+   Tudo abaixo é escopado só a `.home` (o container raiz de Home.tsx) e a seletores
+   descendentes `.home .card`/`.home .alerta` — nunca altera as regras globais
+   `.card`/`.botao-*`/`.alerta`, para não propagar o redesign para outras telas
+   (Despesas/Patrimônio/Pendências/Documentos/Configurações) antes da propagação
+   formal (Seção "Ordem de
+   propagação"). Escala pensada para 1920×1080 — cada bloco tem mais conteúdo
+   analítico real, não só fonte maior. Tokens verdadeiramente reutilizáveis
+   (cor de "sem classe identificada", raio grande) já foram promovidos para
+   `:root` acima — só o que é genuinamente específico da Home continua aqui. */
+
+.home {
+  gap: 1.75rem;
+}
+
+/* Cards dentro da Home ficam maiores/mais respiráveis que o padrão global — só aqui.
+   V3.1: cantos predominantemente retos e contorno no lugar de sombra (linguagem do
+   HTML de referência aprovado) — só
+   escopado a `.home`, os tokens globais `--raio`/`--sombra-card` continuam intactos
+   para as telas ainda não migradas. */
+.home .card {
+  padding: 1.5rem 1.6rem;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.home .card__numero {
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+  font-size: 2.05rem;
+}
+.home .card__numero--compacto {
+  font-size: 1.5rem;
+}
+
+.home .estado-vazio {
+  border-radius: 3px;
+}
+
+/* Linha principal (V3.1): hero + coluna lateral de
+   status lado a lado, mesma geometria de duas colunas 1fr do HTML de referência — nunca mais uma
+   grade de 5-6 KPIs equivalentes competindo entre si. Quando não há hero (só Despesas), a coluna
+   lateral sozinha ocupa a linha. */
+
+/* Cartão de status (Pendências/Tudo certo/A classificar) — substitui a antiga faixa fina +
+   grade de KPIs por blocos maiores e intencionais, do tamanho da coluna lateral. */
+
+/* "A classificar" preenche o resto da coluna lateral (nunca do mesmo tamanho fixo que o card de
+   Pendências, que é sempre compacto) — bloco maior e intencional, não mais um KPI entre outros. */
+
+/* Hero de Patrimônio identificado — o elemento de maior protagonismo da página. */
+
+/* Entradas/Saídas dentro do hero (V3.1) — reaproveita `.home__resumo-stats`, só com mais
+   respiro acima por já vir depois da legenda do hero, não de um número solto. */
+
+/* Resumos de Despesas/Patrimônio — mais respiro, listas com mais presença. */
+
+/* Mini-grade Entradas/Saídas dentro do Resumo de Despesas (V3.1) — mesma gramática visual do
+   hero (par de células com divisor sutil, número em mono), substitui os antigos KPIs soltos de
+   Entradas/Saídas. */
+
+/* Gráfico de evolução das saídas (V3.1) — dado real, mesma fonte/agregação de Despesas
+   (`calcularEvolucaoMensal`, `charts/tema.tsx`). */
+
+/* Composição do patrimônio (V3.1) — barra fina proporcional + lista compacta (classe, %, valor),
+   nunca mais blocos grandes competindo pelo protagonismo da Home. "Sem classe identificada"
+    usa o mesmo formato de linha que qualquer classe
+   conhecida — informação real e visível, nunca escondida, mas também nunca ampliada. */
+
+/* "Sem classe identificada" — mesma linha/formato de
+   qualquer classe conhecida (nunca escondida, nunca um card à parte), só com contraste reduzido:
+   é informação real, mas secundária e discreta, nunca a linha que mais chama atenção da lista. */
+
+/* Insights — camada de leitura própria: cada insight é um mini-cartão elevado
+   dentro do card externo (profundidade: fundo → card externo → tile do insight),
+   nunca lista de bullets nem texto solto competindo por espaço. */
+
+/* ---------- Adicionar documentos — V3 ---------- */
+
+.adicionar-documentos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 760px;
+}
+
+.adicionar-documentos .card {
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+}
+
+.adicionar-documentos__orientacao {
+  color: var(--cor-texto-suave);
+  margin: 0;
+}
+
+.adicionar-documentos__dropzone {
+  padding: 2.75rem 1.5rem;
+  border: 2px dashed var(--cor-borda);
+  border-radius: var(--raio-grande);
+  text-align: center;
+  background: var(--cor-superficie);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.adicionar-documentos__dropzone[data-arrastando='true'] {
+  border-color: var(--cor-marca);
+  background: var(--cor-marca-fraca);
+}
+
+.adicionar-documentos__dropzone-titulo {
+  font-weight: 700;
+  font-size: 1.1563rem;
+  margin: 0 0 0.2rem;
+}
+
+.adicionar-documentos__dropzone-subtitulo {
+  color: var(--cor-texto-suave);
+  margin: 0 0 1.1rem;
+  font-size: 1.0625rem;
+}
+
+.adicionar-documentos__fila {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.adicionar-documentos__fila li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  background: var(--cor-superficie);
+}
+
+.documento-item__topo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.documento-item__icone {
+  display: inline-flex;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+}
+.documento-item__icone svg {
+  width: 13px;
+  height: 13px;
+}
+.documento-item__icone--processando {
+  background: var(--cor-superficie-elevada);
+  color: var(--cor-texto-suave);
+}
+.documento-item__icone--aguardando {
+  background: var(--cor-superficie-elevada);
+  color: var(--cor-texto-suave);
+}
+.documento-item__icone--ok {
+  background: var(--cor-ok-fundo);
+  color: var(--cor-ok-texto);
+}
+.documento-item__icone--erro {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+}
+.documento-estado__spinner {
+  animation: aureon-girar 0.9s linear infinite;
+}
+@keyframes aureon-girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.documento-nome {
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.documento-estado {
+  font-size: 1.0625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.documento-estado--processando {
+  color: var(--cor-texto-suave);
+}
+
+.documento-estado--aguardando {
+  color: var(--cor-texto-suave);
+}
+
+.documento-estado--ok {
+  color: var(--cor-texto);
+}
+
+.documento-estado--erro {
+  color: var(--cor-erro-texto);
+}
+
+.documento-estado__titulo {
+  font-weight: 600;
+}
+
+.documento-estado__nota {
+  color: var(--cor-texto-suave);
+  font-size: 1.0625rem;
+}
+
+.documento-capacidades {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 1.0625rem;
+}
+
+.adicionar-documentos__resumo {
+  font-weight: 600;
+  margin: 0;
+}
+
+.documento-estado__acoes {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.documentos-organizados {
+  margin-top: 0.5rem;
+}
+
+.documentos-organizados__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+.documentos-organizados__cabecalho h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+.documentos-organizados__icone-titulo {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  color: var(--cor-marca-forte);
+}
+.documentos-organizados__icone-titulo svg {
+  width: 100%;
+  height: 100%;
+}
+.documentos-organizados__contagem {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  background: var(--cor-superficie-elevada);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+.documentos-organizados__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.documentos-organizados__lista--rolavel {
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+}
+.documentos-organizados__ver-todos {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+}
+
+.documento-organizado-card {
+  background: var(--cor-superficie-elevada);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-card);
+  padding: 0.75rem 0.9rem;
+}
+
+.documento-organizado-card__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.documento-organizado-card__nome {
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.documento-organizado-card__meta {
+  color: var(--cor-texto-suave);
+  font-size: 1rem;
+  margin-top: 0.2rem;
+}
+
+.documento-organizado-card__contagens {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 1rem;
+  color: var(--cor-texto-suave);
+  margin-top: 0.35rem;
+}
+
+/* ---------- Movimentações ---------- */
+
+.movimentacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Utilitário genérico (nome sem prefixo de tela de propósito) — reaproveitado por qualquer
+   texto que precise sinalizar "ainda sem finalidade/atenção", hoje só em Despesas. */
+.texto-atencao {
+  color: var(--cor-atencao-texto);
+}
+
+.movimentacoes__abas {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--cor-borda);
+  padding-bottom: 0.6rem;
+}
+
+.aba {
+  font-family: inherit;
+  font-size: 1.0625rem;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  color: var(--cor-texto-suave);
+}
+
+.aba:hover {
+  background: var(--cor-fundo);
+}
+
+.aba--ativa {
+  background: var(--cor-marca-fraca);
+  color: var(--cor-marca-forte);
+  font-weight: 600;
+}
+
+.movimentacoes__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.movimentacoes__filtros-meio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.movimentacoes__filtros select,
+.movimentacoes__busca {
+  font-family: inherit;
+  font-size: 1.0625rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-superficie-elevada);
+  color: var(--cor-texto);
+}
+
+.movimentacoes__busca::placeholder {
+  color: var(--cor-texto-fraco);
+}
+
+.movimentacoes__busca {
+  flex: 1;
+  min-width: 200px;
+}
+
+.valor--entrada {
+  color: var(--cor-entrada);
+}
+
+.valor--saida {
+  color: var(--cor-texto);
+}
+
+/* Exploração compacta de Movimentações (V3 — mesmo padrão de Patrimônio.tsx): linhas de uma
+   linha em vez de cards grandes, nunca dezenas em sequência por padrão. Ver Seção "Despesas —
+   V3" mais abaixo para o restante do dashboard. */
+.movimentacoes__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+}
+.movimentacoes__lista--rolavel {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+}
+.movimentacoes__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0.15rem;
+  border-bottom: 1px solid var(--cor-borda-sutil);
+}
+.movimentacoes__linha:last-child {
+  border-bottom: none;
+}
+.movimentacoes__linha-principal {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.movimentacoes__linha-nome {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.movimentacoes__linha-meta {
+  font-size: 1rem;
+  color: var(--cor-texto-suave);
+  overflow-wrap: break-word; /* quebra em vez de cortar: a data e a instituição continuam completas */
+}
+.movimentacoes__linha-valor {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+  flex: none;
+}
+.movimentacoes__linha-acoes {
+  flex: none;
+}
+.movimentacoes__ver-todas {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+}
+
+/* ---------- Classificação (editor compartilhado) ---------- */
+
+.classificacao-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.9688rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.badge--automatico {
+  background: var(--cor-marca-fraca);
+  color: var(--cor-marca-forte);
+}
+
+.classificacao-lote {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--cor-marca-fraca);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.classificacao-form {
+  margin-top: 0.6rem;
+  padding: 0.85rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.classificacao-form__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.classificacao-form__campo label {
+  font-size: 1rem;
+  color: var(--cor-texto-suave);
+}
+
+.classificacao-form__campo select,
+.classificacao-form__campo input {
+  font-family: inherit;
+  font-size: 1.0625rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: var(--cor-superficie-elevada);
+  color: var(--cor-texto);
+  color-scheme: dark;
+}
+
+.classificacao-form__acoes {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.classificacao-form__erro {
+  color: var(--cor-erro-texto);
+  font-size: 1.0625rem;
+}
+
+.classificacao-patrimonial-sucesso {
+  color: var(--cor-marca-forte);
+  font-size: 1rem;
+}
+
+.classificacao-historico {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 1rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Pendências — V3 ----------
+   Deliberadamente SEM hero/KPI/dashboard — Pendências é exceção real, não uma tela
+   analítica. Só ganha a tipografia/espaçamento/superfície premium já estabelecidos. */
+
+.pendencias {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.pendencias .card {
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+}
+
+.pendencias__vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 3rem 1.5rem;
+}
+
+.pendencias__grupo h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Patrimônio ---------- */
+
+.patrimonio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.patrimonio__secao-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- Patrimônio — V3 (recomposição pós NO-GO) ----------
+   Escopado a `.patrimonio`/`.patrimonio__*` — não altera `.card`/`.aba`/`.distribuicao-
+   categorias` globais nem nenhuma outra tela. Arquitetura em 4 camadas: HERO (Patrimônio
+   identificado + métricas + seletor local) → ANÁLISE PRINCIPAL (Composição + Distribuição
+   lado a lado, compactas) → ANÁLISE SECUNDÁRIA (Maiores posições + Proventos lado a lado)
+   → INSIGHTS → EXPLORAÇÃO (Posições/Receitas em linhas compactas, com busca e expansão,
+   nunca dezenas de cards grandes em sequência). Meta: as 3 primeiras camadas cabem em
+   ~1-2 viewports de 1920×1080; scroll adicional só ao explorar todas as posições. */
+
+.patrimonio .card {
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+}
+.patrimonio .card h2 {
+  font-size: 1.1563rem;
+  margin: 0 0 0.9rem;
+}
+
+.patrimonio__nota-compacta {
+  color: var(--cor-texto-corpo);
+  font-size: 1.0625rem;
+  margin: 0.6rem 0 0;
+}
+
+/* ===== HERO — Patrimônio identificado + métricas + seletor local ===== */
+
+/* Seletor local de titular — vive DENTRO do hero, nunca como controle global de página. */
+
+.patrimonio__abas {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.patrimonio__abas .aba {
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-size: 1.0625rem;
+}
+.patrimonio__abas .aba--ativa {
+  background: var(--cor-marca);
+  color: var(--cor-sobre-marca);
+}
+
+/* ===== ANÁLISE PRINCIPAL — Composição + Distribuição lado a lado ===== */
+
+/* ===== ANÁLISE SECUNDÁRIA — Maiores posições + Proventos lado a lado ===== */
+
+/* ===== EXPLORAÇÃO — Posições em linhas compactas, nunca cards gigantes ===== */
+
+.patrimonio__busca {
+  width: 100%;
+  background: var(--cor-superficie-elevada);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  font-size: 1.0625rem;
+  margin-bottom: 0.6rem;
+}
+.patrimonio__busca::placeholder {
+  color: var(--cor-texto-fraco);
+}
+
+.patrimonio__lista-compacta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.patrimonio__lista-compacta--rolavel {
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+}
+
+.patrimonio__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0.15rem;
+  border-bottom: 1px solid var(--cor-borda-sutil);
+}
+.patrimonio__linha:last-child {
+  border-bottom: none;
+}
+
+.patrimonio__linha-principal {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.patrimonio__linha-nome {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.patrimonio__linha-meta {
+  font-size: 0.9688rem;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.patrimonio__linha-valor {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+  flex: none;
+}
+.patrimonio__linha-acoes {
+  flex: none;
+}
+
+.patrimonio__ver-todas {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 1rem;
+}
+
+/* Insights — mesmo padrão de tile elevado da Home (Seção 10 do Design System), sem o
+   número em destaque: os insights de Patrimônio já chegam como frase pronta
+   (`insight.texto`), não como campo numérico estruturado — nunca reprocessado aqui. */
+
+/* ---------- Despesas (Movimentações) — V3 ----------
+   Escopado a `.movimentacoes`/`.movimentacoes__*` — não altera `.card`/`.aba`/`.distribuicao-
+   categorias` globais nem nenhuma outra tela. Arquitetura "dashboard primeiro, exploração
+   depois": VISÃO EXECUTIVA (KPIs) → ANÁLISE PRINCIPAL (evolução + outras movimentações lado a
+   lado) → Despesas por categoria (donut) → INSIGHTS → EXPLORAÇÃO (abas/filtros/lista compacta,
+   nunca dezenas de cards em sequência). */
+
+.movimentacoes .card {
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+}
+.movimentacoes .card h2 {
+  font-size: 1.1563rem;
+  margin: 0 0 0.5rem;
+}
+.movimentacoes__nota-compacta {
+  color: var(--cor-texto-corpo);
+  font-size: 1.0625rem;
+  margin: 0 0 0.9rem;
+}
+
+/* ===== VISÃO EXECUTIVA — KPIs ===== */
+
+/* ===== ANÁLISE PRINCIPAL — evolução + outras movimentações lado a lado ===== */
+
+.movimentacoes__lista-outras {
+  margin-top: 0.4rem;
+}
+
+/* ===== Despesas por categoria — donut + legenda clicável ===== */
+
+/* ===== Insights — mesmo padrão de tile elevado de Home/Patrimônio ===== */
+
+/* ---------- Configurações — V3 ----------
+   Sem CSS próprio antes desta rodada (dependia só de `.card`/`.botao-*`). Tela de
+   configuração simples, deliberadamente sem dashboard/hero — só a superfície/tipografia
+   premium já padronizada. */
+
+.configuracoes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 560px;
+}
+
+.configuracoes .card {
+  padding: 1.4rem 1.5rem;
+  border-radius: 16px;
+}
+
+.configuracoes__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.configuracoes__nota {
+  color: var(--cor-texto-suave);
+  font-size: 1.0625rem;
+  margin: 0 0 1.1rem;
+  line-height: 1.5;
+}
+
+.configuracoes__lista {
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.configuracoes__item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--cor-superficie-elevada);
+  border: 1px solid var(--cor-borda-sutil);
+}
+
+.configuracoes__item-nome {
+  flex: 1;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.configuracoes__item input[type='text'] {
+  flex: 1;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.configuracoes__adicionar {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.configuracoes__adicionar input[type='text'] {
+  flex: 1;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  background: var(--cor-superficie-elevada);
+  color: var(--cor-texto);
+}
+.configuracoes__adicionar input[type='text']::placeholder {
+  color: var(--cor-texto-fraco);
+}
+
+/* ============ Financeiro (Fase 2 — seletor mensal + Financeiro mensal) ============ */
+
+.financeiro {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.financeiro__seletor-mes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.financeiro__seletor-mes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie-elevada);
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+.financeiro__seletor-mes button:hover:not(:disabled) {
+  border-color: var(--cor-marca-forte);
+  color: var(--cor-marca-forte);
+}
+.financeiro__seletor-mes button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.financeiro__seletor-mes button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.financeiro__mes-atual {
+  font-size: 1.1563rem;
+  font-weight: 600;
+  min-width: 11rem;
+  text-align: center;
+}
+
+.financeiro__ver-movimentacoes {
+  align-self: flex-start;
+}
+
+/* Chips de filtro ativo — utilitário genérico, hoje só usado pelo chip
+   de mês em Despesas (Fase 2), reaproveitável por qualquer filtro removível futuro. */
+.chips-ativos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--cor-marca-forte);
+  background: var(--cor-marca-fraca);
+  color: var(--cor-marca-forte);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip--removivel span {
+  opacity: 0.75;
+}
+
+/* ===== RESUMO DA CARTEIRA (Fase 5) — gate de dupla contagem Ativos↔BTG↔XP: nunca um total
+   consolidado, sempre uma fonte por vez ===== */
+
+.resumo-carteira__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.resumo-carteira__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.resumo-carteira__fonte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.resumo-carteira__fonte-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.resumo-carteira__fonte-cabecalho h3 {
+  margin: 0;
+  font-size: 1.0938rem;
+}
+.resumo-carteira__composicao,
+.resumo-carteira__ativos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.resumo-carteira__composicao li,
+.resumo-carteira__ativos li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+}
+.resumo-carteira__composicao-nome {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.resumo-carteira__composicao-pct {
+  color: var(--cor-texto-suave);
+  flex: none;
+}
+.resumo-carteira__composicao-valor {
+  flex: none;
+  font-weight: 600;
+}
+
+/* ===== RESULTADO REALIZADO — ganho/perda de operações já
+   fechadas, nunca rentabilidade percentual; sinal já resolvido pelo backend, aqui só cor. ===== */
+.resultado-realizado__nota-conceito {
+  margin-top: 0.15rem;
+  margin-bottom: 0.6rem;
+}
+.resultado-realizado__resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin: 0.75rem 0 1rem;
+}
+.resultado-realizado__resumo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.resultado-realizado__resumo-item--destaque {
+  grid-column: span 1;
+}
+.resultado-realizado__resumo-rotulo {
+  color: var(--cor-texto-suave);
+  font-size: 1.0625rem;
+}
+.resultado-realizado__valor--ganho {
+  color: var(--cor-positivo);
+}
+.resultado-realizado__valor--prejuizo {
+  color: var(--cor-negativo);
+}
+.resultado-realizado__valor--neutro {
+  color: var(--cor-texto);
+}
+.resultado-realizado__distribuicao {
+  margin-bottom: 1rem;
+}
+.resultado-realizado__linha {
+  flex-wrap: wrap;
+}
+.resultado-realizado__percentual {
+  color: var(--cor-texto-suave);
+  font-weight: 400;
+  font-size: 1rem;
+}
+.resultado-realizado__expandir {
+  flex: none;
+  font-size: 1rem;
+}
+.resultado-realizado__detalhe {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.6rem;
+  font-size: 1rem;
+  color: var(--cor-texto-suave);
+  margin: 0.4rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--cor-borda-sutil);
+}
+.resultado-realizado__detalhe dt {
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+.resultado-realizado__detalhe dd {
+  margin: 0;
+}
+
+/* Meus Proventos — avisos não destrutivos e seletor de período. */
+.meus-proventos__aviso {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda, currentColor);
+  border-left-width: 4px;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+.meus-proventos__seletor {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.meus-proventos__ativo-selecionado {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda, currentColor);
+  border-radius: 6px;
+}
+
+/* Compra para terceiros no editor de classificação */
+.classificacao-terceiros { margin: 0.75rem 0; padding: 0.75rem 1rem; border: 1px solid var(--borda, rgba(255,255,255,0.18)); border-radius: 8px; display: grid; gap: 0.5rem; }
+.classificacao-terceiros legend { padding: 0 0.4rem; }
+.classificacao-terceiros input[type="text"] { max-width: 24rem; }
+.classificacao-terceiros__alcance { display: grid; gap: 0.4rem; }
+.classificacao-terceiros__alcance label { display: flex; align-items: center; gap: 0.5rem; }
+.badge--terceiros { background: rgba(120, 180, 255, 0.16); color: inherit; }
+.home3__revisar-depois { margin: 0.25rem 0 0.75rem; opacity: 0.9; }
+
+.app-header__pendencias { display: inline-flex; align-items: center; gap: 0.5rem; }
+.app-header__pendencias[aria-current="page"] { border-color: var(--cor-marca); color: var(--cor-marca-forte); }
+.app-header__pendencias .app-nav__selo { margin-left: 0; }
+.pend--embutida { margin: 0 0 1rem; }
+/* Em janelas estreitas o controle de pendências vira ícone + selo (o nome acessível continua no aria-label): o cabeçalho nunca ganha rolagem horizontal. */
+@media (max-width: 1100px) { .app-header__pendencias-rotulo { display: none; } }
+/* Gestão de categorias: a lista com nomes longos nunca alarga a janela. */
+[data-testid="categorias-gestao"] select, [data-testid="categorias-gestao"] input[type="text"] { max-width: 100%; min-width: 0; box-sizing: border-box; }
+[data-testid="categorias-gestao"] select { width: 100%; }
+[data-testid="categorias-gestao"] label { display: block; max-width: 100%; }
+
+/* Abas do grupo (Despesas: Movimentações | Entradas e saídas; Patrimônio: Patrimônio | Rentabilidade). */
+.app-abas { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; padding: 0.9rem var(--gutter) 0; }
+.app-abas .aba[aria-selected="true"] { color: var(--cor-marca-forte); border-color: var(--cor-marca); }
+
+/* Configurações em quatro grupos com título. */
+.config-grupo { display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px; }
+.config-grupo__titulo { margin: 0; font-size: 1.25rem; color: var(--cor-texto); padding-bottom: 8px; border-bottom: 1px solid var(--cor-borda-sutil); }
+
+/* Explicação curta "?" (movimentação × despesa × investimento). */
+.ajuda-conceitos { margin: 0 0 12px; font-size: 1.0625rem; color: var(--cor-texto-suave); background: var(--cor-superficie); border: 1px solid var(--cor-borda-sutil); border-radius: 10px; padding: 8px 12px; }
+.ajuda-conceitos > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.ajuda-conceitos__icone { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--cor-borda); font-size: 0.875rem; color: var(--cor-texto); }
+.ajuda-conceitos__lista { margin: 10px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+.ajuda-conceitos__lista dt { font-weight: 600; color: var(--cor-texto); }
+.ajuda-conceitos__lista dd { margin: 0; }
+
+/* "Por que está a classificar?" — explicação fechada por padrão, em linha inteira abaixo da movimentação (só o que o DTO já diz). */
+.movimentacoes__porque { flex-basis: 100%; margin: -0.35rem 0 0.1rem; font-size: 1rem; color: var(--cor-texto-suave); }
+.movimentacoes__porque > summary { cursor: pointer; width: fit-content; color: var(--cor-texto-suave); text-decoration: underline dotted; text-underline-offset: 3px; min-height: 24px; }
+.movimentacoes__porque > summary:hover, .movimentacoes__porque > summary:focus-visible { color: var(--cor-texto); }
+.movimentacoes__porque[open] { padding: 0.5rem 0.75rem 0.6rem; border-left: 2px solid var(--cor-borda); background: rgba(25, 35, 30, 0.45); border-radius: 0 8px 8px 0; }
+.movimentacoes__porque p { margin: 0.4rem 0 0; }
+.movimentacoes__porque ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+.movimentacoes__porque-rotulo { font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cor-texto-fraco); }
+.movimentacoes__porque-acao { color: var(--cor-texto); }

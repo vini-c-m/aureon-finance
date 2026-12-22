@@ -1,0 +1,143 @@
+/* Refinamento 1.0: shell + consistência transversal. Carregado POR ÚLTIMO.
+   Só apresentação: nenhuma regra financeira, nenhum texto de domínio muda aqui.
+
+   Regra do shell
+   - Cabeçalho: altura fixa (--cabecalho-h); título à esquerda, ações globais à direita (privacidade + CTA contextual).
+     Presença/ausência do CTA nunca muda a altura. Título e conteúdo compartilham o mesmo gutter à esquerda; o cabeçalho
+     reserva a largura da barra de rolagem à direita para alinhar com a borda direita do conteúdo.
+   - Conteúdo: coluna única de largura máxima --coluna-max (a mesma da Home V3-C.2), alinhada à esquerda.
+     Restrições de leitura (formulários, parágrafos) pertencem ao CONTEÚDO interno, nunca ao shell.
+   - Gutter: 2rem até 1360px de janela; 2.5rem acima; 1.25rem em janelas estreitas. */
+
+:root {
+  --gutter: 2rem;
+  --coluna-max: 1180px;
+  --cabecalho-h: 68px;
+  --barra-rolagem: 10px;
+  /* hierarquia tipográfica: 1 = título da tela · 2 = grande contexto/módulo · 3 = subseção operacional */
+  --t1-tam: clamp(1.5rem, calc(1.25rem + 0.52vw), 1.75rem);
+  --t2-tam: 1.3rem;
+  --t3-tam: 0.95rem;
+}
+@media (min-width: 1361px) { :root { --gutter: 2.5rem; } }
+@media (max-width: 980px) { :root { --gutter: 1.25rem; } }
+
+/* ---------- Cabeçalho ---------- */
+.app-header {
+  box-sizing: border-box;
+  height: var(--cabecalho-h);
+  padding: 0 calc(var(--gutter) + var(--barra-rolagem)) 0 var(--gutter);
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda-sutil);
+  gap: clamp(0.5rem, 1.2vw, 1.5rem);
+}
+.app-header h1 {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--t1-tam);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-header__acoes { display: flex; align-items: center; gap: clamp(0.5rem, 0.7vw, 0.875rem); flex: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-header__titulo-texto { animation: aureon-titulo-assentar 800ms ease-out both; }
+}
+
+@keyframes aureon-titulo-assentar {
+  from { letter-spacing: 0.18em; opacity: 0.6; }
+  to { letter-spacing: inherit; opacity: 1; }
+}
+.botao-ir-para { gap: 9px; }
+.botao-ir-para kbd { font: 400 .75rem var(--fonte-mono); color: var(--cor-texto-fraco); }
+@media (max-width: 1280px) {
+  .botao-ir-para kbd { display: none; }
+  .app-header__acoes { gap: .5rem; }
+}
+@media (max-width: 980px) { .app-header { gap: .5rem; } }
+.app-header__acoes > button { box-sizing: border-box; height: 34px; padding: 0 0.95rem; display: inline-flex; align-items: center; line-height: 1; white-space: nowrap; }
+.app-header .botao-privacidade { font-size: 0.899rem; color: var(--cor-texto-suave); background: transparent; border: 1px solid var(--cor-borda); border-radius: 2px; }
+.app-header .botao-privacidade:hover { color: var(--cor-texto); border-color: var(--cor-neutro-grafico-auxiliar); }
+.app-header .botao-privacidade[aria-pressed='true'] { color: var(--cor-marca-forte); border-color: var(--cor-marca-forte); }
+
+/* ---------- Corpo / coluna ---------- */
+.app-content__corpo { padding: 1.75rem var(--gutter) 2.5rem; scrollbar-gutter: stable; }
+.app-content__coluna { width: 100%; max-width: var(--coluna-max); }
+.app-content__corpo[data-tela='performance'] > .app-content__coluna { max-width: 1760px; }
+.app-content__corpo:is([data-tela='movimentacoes'], [data-tela='patrimonio-carteira']) > .app-content__coluna { max-width: 1560px; }
+/* Home/Patrimônio podem reduzir a coluna sem empurrar a navegação para fora da janela. */
+.app-content:has(.app-content__corpo:is([data-tela='home'], [data-tela='patrimonio'])) { min-width: 0; }
+/* A restrição de 760px pertencia ao shell das telas; agora vale só para o texto/formulário interno. */
+.adicionar-documentos, .configuracoes { max-width: none; }
+.configuracoes .card > * { max-width: 760px; }
+.adicionar-documentos > :is(p, ul, ol) { max-width: 72ch; }
+
+/* ---------- Hierarquia tipográfica (telas operacionais; Home e Performance têm a própria, já aprovada) ---------- */
+.app-content__corpo:not([data-tela='home'], [data-tela='performance']) h2 {
+  font-family: var(--fonte-serif); font-weight: 400; font-size: var(--t2-tam); line-height: 1.25; letter-spacing: -0.005em; margin: 0 0 0.45rem;
+}
+.app-content__corpo:not([data-tela='home'], [data-tela='performance']) h3 {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif; font-weight: 600; font-size: var(--t3-tam); line-height: 1.35; margin: 0 0 0.35rem;
+}
+
+/* ---------- Estados vazios: título curto + explicação + (opcional) ação; sem caixa, sem ícone, sem gráfico zerado ---------- */
+.estado-vazio { text-align: left; padding: 0.7rem 0 0.7rem 1rem; border: 0; border-left: 2px solid var(--cor-neutro-grafico-auxiliar); border-radius: 0; background: transparent; max-width: 64ch; box-shadow: none; }
+.estado-vazio--ok { border-left-color: var(--cor-ok-texto); background: transparent; border-color: transparent; border-left-color: var(--cor-ok-texto); }
+.estado-vazio__titulo { margin: 0; font-size: 1.0938rem; font-weight: 600; color: var(--cor-texto); }
+.estado-vazio__texto { margin: 0.25rem 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--cor-texto-suave); }
+.estado-vazio__acao { margin: 0.7rem 0 0; }
+.estado-vazio + * { margin-top: 1.5rem; }
+
+/* ---------- Controles nativos dentro do tema ---------- */
+.app-content :is(.botao-primario, .botao-secundario):disabled,
+.app-content :is(.botao-primario, .botao-secundario)[aria-disabled='true'] {
+  background: transparent; color: var(--cor-texto-fraco); border: 1px dashed var(--cor-borda); opacity: 1; cursor: not-allowed;
+}
+.app-content :is(.botao-primario, .botao-secundario):disabled:hover { color: var(--cor-texto-fraco); border-color: var(--cor-borda); }
+
+.app-content input[type='radio'],
+.app-content input[type='checkbox'] {
+  appearance: none; -webkit-appearance: none; flex: none; box-sizing: border-box; width: 1rem; height: 1rem; min-height: 0; margin: 0 0.5rem 0 0; padding: 0;
+  background: transparent; border: 1.5px solid var(--cor-neutro-grafico-auxiliar); vertical-align: -0.15em; cursor: pointer; display: inline-grid; place-content: center;
+}
+.app-content input[type='radio'] { border-radius: 50%; }
+.app-content input[type='checkbox'] { border-radius: 2px; }
+.app-content input[type='radio']::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor-marca-forte); transform: scale(0); transition: transform 90ms ease-out; }
+.app-content input[type='checkbox']::before { content: ''; width: 0.55rem; height: 0.3rem; border-left: 2px solid var(--cor-sobre-marca); border-bottom: 2px solid var(--cor-sobre-marca); transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform 90ms ease-out; }
+.app-content input[type='radio']:checked { border-color: var(--cor-marca-forte); }
+.app-content input[type='checkbox']:checked { background: var(--cor-marca); border-color: var(--cor-marca); }
+.app-content input[type='radio']:checked::before { transform: scale(1); }
+.app-content input[type='checkbox']:checked::before { transform: translateY(-1px) rotate(-45deg) scale(1); }
+.app-content input[type='radio']:hover:not(:disabled),
+.app-content input[type='checkbox']:hover:not(:disabled) { border-color: var(--cor-marca-forte); }
+.app-content input[type='radio']:focus-visible,
+.app-content input[type='checkbox']:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+.app-content input[type='radio']:disabled,
+.app-content input[type='checkbox']:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* campo de arquivo: a largura intrínseca do Chromium não conta a margem do botão e truncava "Nenhum arquivo escolhido" */
+.app-content input[type='file'] { width: min(100%, 26rem); max-width: 100%; min-height: 0; padding: 0; border: 0; background: transparent; }
+.app-content input[type='file']:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+.app-content input[type='file']::file-selector-button:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+
+/* campos desabilitados */
+.app-content :is(input, select, textarea):disabled { opacity: 0.5; cursor: not-allowed; background: transparent; border-style: dashed; }
+
+/* ---------- Módulo = um contexto: superfície discreta, hairline, raio pequeno; mesma gramática da Home V3-C.2 ---------- */
+.app-content .modulo { background: rgba(255, 255, 255, 0.024); border: 1px solid #1b241f; border-radius: 8px; padding: 22px 28px 24px; min-width: 0; box-shadow: none; }
+.app-content .modulo__cab { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.app-content .modulo .modulo__cab h2 { margin: 0; font: 400 1.25rem/1.2 var(--fonte-serif); letter-spacing: 0; }
+.app-content .modulo__leg { font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.app-content .modulo__nota { margin: 8px 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--cor-texto-corpo); max-width: 90ch; }
+
+/* Declarar competência (Patrimônio e Documentos): selects e ação alinhados, sem encostar */
+.resumo-carteira__declarar-competencia { display: flex; flex-direction: column; gap: 0.5rem; }
+.resumo-carteira__declarar-competencia-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; }
+
+/* Aviso global: banco ocupado por outro programa (a tela abaixo pode estar desatualizada). */
+.aviso-banco-ocupado { margin: 1rem var(--gutter) 0; padding: 0.9rem 1.1rem; border: 1px solid var(--cor-atencao-texto); border-radius: 6px; background: var(--cor-atencao-fundo); display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.aviso-banco-ocupado__titulo { margin: 0; font-weight: 700; color: var(--cor-atencao-texto); }
+.aviso-banco-ocupado__texto { margin: 0; font-size: 1.0625rem; line-height: 1.45; max-width: 70ch; }
+

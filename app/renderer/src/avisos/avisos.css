@@ -1,0 +1,55 @@
+/* Avisos flutuantes e confirmação de encerramento. Mesmos tokens do Liquid Glass; sem backdrop-filter e sem animação contínua (ver CartaoAviso.tsx). */
+.avisos-vaga { position: fixed; right: 24px; bottom: 24px; width: 424px; max-width: calc(100vw - 48px); z-index: 7000; /* abaixo das gavetas (8000) e dos diálogos (9000) */ }
+.avisos-vaga:empty { display: none; }
+.aviso {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; padding: 18px 20px 16px; border-radius: 16px; border: 1px solid var(--lg-borda); color: var(--cor-texto);
+  background:
+    radial-gradient(130% 80% at 12% -20%, color-mix(in srgb, var(--cor-marca-forte) 20%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--lg-reflexo), rgba(255, 255, 255, 0.015) 45%),
+    #111a15;
+  box-shadow:
+    inset 0 1px 0 var(--lg-borda-forte), inset 0 -1px 0 rgba(0, 0, 0, 0.3), inset 0 0 22px rgba(255, 255, 255, 0.02),
+    0 22px 44px -18px rgba(0, 0, 0, 0.85), 0 4px 12px -6px rgba(0, 0, 0, 0.6);
+  animation: aviso-entra 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.aviso--saindo { animation: aviso-sai 200ms ease-in both; pointer-events: none; }
+@keyframes aviso-entra { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+@keyframes aviso-sai { to { opacity: 0; transform: translateY(8px) scale(0.98); } }
+.aviso__icone { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; }
+.aviso__icone svg { width: 22px; height: 22px; }
+.aviso__icone--ouro { color: #f1dca6; background: radial-gradient(120% 100% at 50% -10%, rgba(255, 255, 255, 0.22), transparent 60%), linear-gradient(180deg, rgba(198, 166, 90, 0.34), rgba(198, 166, 90, 0.1)); box-shadow: inset 0 0 0 1px rgba(198, 166, 90, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.aviso__icone--verde { color: var(--cor-marca-forte); background: radial-gradient(120% 100% at 50% -10%, rgba(255, 255, 255, 0.2), transparent 60%), linear-gradient(180deg, rgba(74, 212, 150, 0.28), rgba(0, 153, 102, 0.1)); box-shadow: inset 0 0 0 1px rgba(74, 212, 150, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+.aviso .aviso__titulo { margin: 1px 0 0; font: 400 1.375rem/1.25 var(--fonte-serif); color: var(--cor-texto); }
+.aviso__texto p { margin: 4px 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--cor-texto-suave); }
+.aviso__texto b { color: var(--cor-texto); font-weight: 600; }
+.aviso__acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; justify-content: flex-end; }
+.aviso__acoes > .botao-link:first-child { margin-right: auto; padding: 0.4rem 0.6rem; }
+:root .aviso__acoes :is(.botao-primario, .botao-secundario) { -webkit-backdrop-filter: none; backdrop-filter: none; white-space: nowrap; }
+.aviso__acoes button:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .aviso { animation: none; } .aviso--saindo { animation: none; opacity: 0; } }
+
+/* ---------- Lembrete de Pendências: balão ancorado ao ícone do Dock (não ocupa espaço nem move o Dock) ---------- */
+.lembrete {
+  position: fixed; z-index: 60; width: 256px; margin-top: 0; transform: translateY(-50%); padding: 11px 14px 12px; border-radius: 12px; border: 1px solid rgba(198, 166, 90, 0.5);
+  background: radial-gradient(130% 90% at 0 0, rgba(198, 166, 90, 0.16), transparent 60%), #121a15;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 30px -16px #000;
+  animation: lembrete-entra 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.lembrete::before { content: ''; position: absolute; left: -7px; top: calc(50% - 6px); width: 12px; height: 12px; transform: rotate(45deg); background: #1f211a; border-left: 1px solid rgba(198, 166, 90, 0.5); border-bottom: 1px solid rgba(198, 166, 90, 0.5); }
+.lembrete--saindo { animation: lembrete-sai 200ms ease-in both; pointer-events: none; }
+@keyframes lembrete-entra { from { opacity: 0; transform: translate(-6px, -50%); } }
+@keyframes lembrete-sai { to { opacity: 0; transform: translate(-4px, -50%); } }
+.lembrete__abrir { display: block; width: 100%; padding: 0 22px 0 0; border: 0; background: none; text-align: left; font: inherit; font-size: 0.9688rem; line-height: 1.4; color: var(--cor-texto-suave); cursor: pointer; }
+.lembrete__abrir b { display: block; color: var(--cor-texto); font-weight: 600; }
+.lembrete__abrir:hover b { color: #f1dca6; }
+.lembrete__fechar { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--cor-texto-suave); font: inherit; line-height: 1; cursor: pointer; }
+.lembrete__fechar:hover { color: var(--cor-texto); background: rgba(255, 255, 255, 0.06); }
+.lembrete button:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .lembrete { animation: none; } .lembrete--saindo { animation: none; opacity: 0; } }
+
+/* ---------- Confirmação de encerramento: a mesma superfície, modal, acima de tudo menos da faixa de título ---------- */
+.encerrar-veu { position: fixed; inset: var(--altura-barra-titulo, 36px) 0 0; z-index: 10001; display: grid; place-items: center; padding: 20px; background: rgba(3, 7, 5, 0.66); animation: encerrar-veu 200ms ease-out; }
+@keyframes encerrar-veu { from { opacity: 0; } }
+.aviso--modal { width: min(448px, 100%); }
+.aviso__andamento { grid-column: 1 / -1; margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(245, 185, 66, 0.35); border-radius: 8px; background: var(--cor-atencao-fundo); color: var(--cor-atencao-texto); font-size: 1.0625rem; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .encerrar-veu { animation: none; } }

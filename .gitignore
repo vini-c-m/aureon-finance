@@ -1,0 +1,56 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-electron/
+out/
+build/
+release/
+*.tsbuildinfo
+
+# Local databases and runtime data
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+/data/
+/userData/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.aureonpack
+*.aureon-ativacao
+*.aureonchave
+
+# Optional local configuration (never versioned)
+.aureon-local/
+
+# Real documents are never part of this repository
+documentos-reais/
+
+# Tests, coverage and scratch output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+tests/tmp/
+tests/**/*.disposable.db
+
+# Logs and caches
+*.log
+npm-debug.log*
+.cache/
+.eslintcache
+.vite/
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

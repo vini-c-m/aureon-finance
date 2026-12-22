@@ -1,0 +1,18 @@
+/* Revelação de conteúdo (FadeContent / AnimatedContent). Código original deste projeto.
+   Fases controladas por `data-fase`: oculto (invisível, fora do foco) → revelando (animação) → pronto (sem estilo residual). */
+.revelar { display: block; }
+.revelar[data-fase='oculto'] { visibility: hidden; }
+.revelar[data-fase='revelando'] { animation: revelar-fade var(--revelar-duracao, 0.5s) cubic-bezier(0.22, 1, 0.36, 1) both; }
+.revelar--focus[data-fase='revelando'] { animation-name: revelar-foco; }
+.revelar--sobe[data-fase='revelando'] { animation-name: revelar-sobe; }
+
+@keyframes revelar-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes revelar-foco { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+@keyframes revelar-sobe {
+  from { opacity: 0; transform: translateY(var(--revelar-distancia, 22px)) scale(var(--revelar-escala, 0.94)); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar[data-fase='revelando'] { animation: none; }
+}

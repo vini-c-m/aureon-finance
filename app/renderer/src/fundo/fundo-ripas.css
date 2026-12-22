@@ -1,0 +1,19 @@
+/* Fundo do aplicativo . Camada decorativa ABSOLUTA, única e persistente, montada dentro de <main class="app-content">:
+   abaixo do cabeçalho, contínua por trás do menu lateral e do conteúdo (o `left` negativo avança sobre o trilho) e ATRÁS de tudo.
+   Não entra no fluxo (nenhuma dimensão ou posição muda), não captura ponteiro e fica parada enquanto o corpo rola.
+   O contexto de empilhamento é o do .app-body (trilho + conteúdo): com z-index -1 a camada pinta acima do fundo do app e abaixo do menu e de
+   qualquer conteúdo. O <main> só ancora a camada (position), sem isolar — isolado, a camada taparia o menu. */
+.app-content:has(> .fundo-ripas) { position: relative; }
+.app-body:has(> .app-content > .fundo-ripas) { isolation: isolate; }
+.fundo-ripas {
+  position: absolute;
+  top: var(--cabecalho-h);
+  right: 0;
+  bottom: 0;
+  left: calc(-1 * var(--trilho-dock, 0px));
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22; /* valor aprovado na Home: texto suave segue >= 4,5:1 sobre o ponto mais claro (medido no E2E) */
+  contain: strict;
+}
+.fundo-ripas__canvas { display: block; width: 100%; height: 100%; }

@@ -1,0 +1,13 @@
+/* TiltCard: só geometria e o spotlight. O spotlight reproduz o do original (círculo branco 0,15 → transparente; metade da intensidade no tema escuro, que é o do Aureon). */
+.tilt-card { position: relative; display: block; outline: none; }
+.tilt-card__corpo { position: relative; transform-style: preserve-3d; transform-origin: 50% 50%; --tilt-x: 50%; --tilt-y: 50%; --tilt-luz: 0; --tilt-raio: 250px; }
+.tilt-card__luz {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--tilt-luz);
+  background: radial-gradient(circle var(--tilt-raio) at var(--tilt-x) var(--tilt-y), rgba(255, 255, 255, 0.075) 0%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card__luz { display: none; }
+}

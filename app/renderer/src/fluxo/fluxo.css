@@ -1,0 +1,22 @@
+/* Fluxo do dinheiro. Faixas e nós são SVG; sem movimento com prefers-reduced-motion. */
+.fx { position: relative; z-index: 2; display: grid; gap: 8px; }
+.fx__svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fx__faixa { stroke-opacity: 0.4; transition: stroke-opacity 0.2s, opacity 0.2s; }
+.fx__faixa--apagada { opacity: 0.12; }
+.fx__no { cursor: pointer; transition: opacity 0.2s; }
+.fx__no--apagado { opacity: 0.35; }
+.fx__no:focus-visible { outline: none; }
+.fx__no:focus-visible rect { stroke: #fff; stroke-width: 2; }
+.fx__no--sel rect { stroke: #fff; stroke-width: 1.5; }
+.fx__rotulo { font: 0.875rem var(--fonte-sans, system-ui, sans-serif); fill: var(--cor-texto-suave); }
+.fx__valor { font: 600 0.875rem var(--fonte-mono); fill: var(--cor-texto); }
+.fx__detalhe { border: 1px solid var(--cor-borda); border-radius: 8px; padding: 10px 12px; background: var(--cor-superficie-elevada); display: grid; gap: 4px; }
+.fx__detalhe h4 { margin: 0; font: 400 1.0938rem var(--fonte-serif); }
+.fx__detalhe p { margin: 0; }
+.fx__fora { margin: 0; font-size: 0.875rem; color: var(--cor-texto-fraco); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fx__chip { border: 1px solid var(--cor-borda); border-radius: 4px; padding: 1px 8px; font: 0.875rem var(--fonte-mono); color: var(--cor-texto-suave); background: var(--cor-superficie-elevada); }
+.fx__tabela summary { cursor: pointer; font-size: 0.875rem; color: var(--cor-texto-fraco); }
+.fx__tabela table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin-top: 6px; }
+.fx__tabela th, .fx__tabela td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--cor-borda-sutil); color: var(--cor-texto-suave); }
+.fx__tabela .n { text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .fx__faixa, .fx__no { transition: none; } }

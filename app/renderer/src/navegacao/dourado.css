@@ -1,0 +1,50 @@
+/* Acabamento dourado neon dos cards do menu (EXPERIMENTAL, aguarda aprovação visual). Só pintura: nada de medidas, movimento ou estrutura.
+   Para reverter: apague o import em DockNavegacao.tsx. O item ativo continua VERDE; nele o dourado fica só nos cantos. Sem animação própria. */
+
+.app-nav { --ouro-neon: #f4cd68; }
+
+/* Cantos acesos: um fio de 1px que nasce no alto à esquerda e reaparece embaixo à direita. */
+.app-nav .dock-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.25px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--ouro-neon) 0%, color-mix(in srgb, var(--ouro-neon) 28%, transparent) 24%, transparent 42%, transparent 62%, color-mix(in srgb, var(--ouro-neon) 70%, transparent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Cards em repouso: borda dourada tênue, luz no topo e um halo curto. */
+.app-nav .dock-item:not(.dock-item--ativo) .dock-face {
+  color: color-mix(in srgb, var(--cor-neutro-grafico-principal) 76%, var(--ouro-neon));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ouro-neon) 20%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ouro-neon) 34%, transparent),
+    0 0 12px -4px color-mix(in srgb, var(--ouro-neon) 42%, transparent),
+    0 5px 12px -6px rgba(0, 0, 0, 0.85);
+}
+.app-nav .dock-item:not(.dock-item--ativo):is(:hover, :focus-visible) .dock-face {
+  color: color-mix(in srgb, #fff 70%, var(--ouro-neon));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ouro-neon) 44%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ouro-neon) 55%, transparent),
+    0 0 16px -3px color-mix(in srgb, var(--ouro-neon) 62%, transparent),
+    0 6px 14px -6px rgba(0, 0, 0, 0.85);
+}
+
+/* Realce nos símbolos. */
+.app-nav .dock-face svg { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--ouro-neon) 55%, transparent)); }
+
+/* Ativo: o verde domina (fundo, contorno, ícone, barra e brilho); o dourado só complementa. */
+.app-nav .dock-item--ativo .dock-face::after { opacity: 0.6; }
+.app-nav .dock-item--ativo .dock-face {
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--cor-marca-forte) 66%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 16px -3px color-mix(in srgb, var(--cor-marca-forte) 62%, transparent),
+    0 4px 12px -5px rgba(0, 0, 0, 0.8);
+}
+.app-nav .dock-item--ativo .dock-face svg { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--cor-marca-forte) 60%, transparent)); }

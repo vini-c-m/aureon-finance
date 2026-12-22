@@ -1,0 +1,39 @@
+/* Rodada visual 2 — Home, Pendências, topo de Patrimônio (+ ajustes locais em Despesas/Configurações).
+   Só apresentação. Carregado depois de consolidacao.css. */
+
+/* ---------- Home: patrimônio protagonista; atenção ao lado; fluxo e análise em segundo plano ---------- */
+
+.home .home__fluxo-editorial :is(span, small) { font-size: 1rem; }
+
+.home .home__primeiro-uso { margin-top: 0.5rem; max-width: 60ch; font-size: 1.0625rem; }
+
+/* ---------- Pendências: cada decisão como unidade editorial (problema → evidência | decisão) ---------- */
+.pendencias { display: flex; flex-direction: column; gap: 0; }
+
+.pendencias li.pendencias__grupo { padding: 1.25rem 0; border-top: 1px solid var(--cor-borda); }
+.pendencias li.pendencias__grupo > h2 { font-family: var(--fonte-serif); font-weight: 400; font-size: 1.25rem; margin: 0; }
+.pendencias li.pendencias__grupo:has(> fieldset) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 1fr); gap: 0 3rem; align-items: start; }
+.pendencias li.pendencias__grupo:has(> fieldset) > * { grid-column: 1; }
+.pendencias li.pendencias__grupo:has(> fieldset) > fieldset { grid-column: 2; grid-row: 1 / span 12; border: 0; border-left: 2px solid var(--cor-marca); padding: 0 0 0 1.25rem; margin: 0; }
+.pendencias li.pendencias__grupo:has(> fieldset) > fieldset + fieldset { grid-row: auto; margin-top: 1rem; border-left-color: var(--cor-borda); }
+.pendencias fieldset legend { padding: 0; margin-bottom: 0.6rem; font-family: var(--fonte-serif); font-size: 1.1563rem; font-weight: 400; }
+.pendencias fieldset label { display: block; padding: 0.3rem 0; font-size: 1.0625rem; line-height: 1.45; }
+.pendencias fieldset p { font-size: 1.0625rem; color: var(--cor-texto-suave); line-height: 1.55; margin: 0.5rem 0; }
+.pendencias fieldset .botao-primario { margin-top: 0.5rem; }
+
+.pendencias .alerta { border-radius: 0; background: transparent; border: 0; border-left: 2px solid var(--cor-negativo); padding: 0.4rem 0 0.4rem 0.9rem; font-size: 1.0625rem; margin: 0.6rem 0; }
+
+/* ---------- Patrimônio: valor primeiro, avisos curtos, método sob demanda ---------- */
+
+/* ---------- Despesas: qualidade dos dados não é um terceiro KPI financeiro ---------- */
+
+/* ---------- Configurações: formulário corrido, seções com ritmo ---------- */
+.configuracoes { gap: 0; }
+.configuracoes .card { padding: 1.5rem 0 1.25rem; }
+.configuracoes__item { grid-template-columns: 10rem 12rem minmax(10rem, 1fr) 6rem 5.5rem; }
+.configuracoes__item :is(.botao-primario, .botao-secundario) { justify-self: stretch; padding-inline: 0.5rem; text-align: center; }
+.configuracoes__adicionar input { flex: 1; max-width: 26rem; }
+
+/* Botão de privacidade fora do fluxo: não ocupa uma linha inteira acima do conteúdo */
+.patrimonio, .movimentacoes { position: relative; }
+

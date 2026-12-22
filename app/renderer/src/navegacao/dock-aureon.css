@@ -1,0 +1,153 @@
+/* Navegação principal: encaixe e tema do Aureon sobre o menu em roleta (Dock.tsx / Dock.css). Só apresentação.
+   Aqui estão: (1) o TRILHO estrutural que reserva o espaço do menu (ele nunca flutua sobre o conteúdo), (2) a marca no topo do trilho e
+   (3) os retoques de identidade (item ativo, selo dourado, rótulo, foco, movimento reduzido).
+   As cores do painel/azulejos entram pelos tokens `--dock-*` passados por DockNavegacao.tsx. */
+
+:root {
+  /* Largura do arco da roleta (ver `ARCO` em DockNavegacao.tsx). */
+  --trilho-dock: 146px;
+}
+
+.app-nav {
+  position: relative;
+  flex: none;
+  width: var(--trilho-dock);
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border-right: 0;
+  box-shadow: none;
+  /* Isolado, o menu não escapa do trilho: gavetas e modais (que vêm depois, no conteúdo) cobrem o trilho inteiro. */
+  isolation: isolate;
+}
+/* Os rótulos (à direita dos ícones) passam por cima do conteúdo só enquanto a navegação está em uso; com uma gaveta/modal aberta o trilho continua atrás do véu. */
+/* Foco só por TECLADO conta (:focus-visible): depois de um clique o foco continua no botão, mas o trilho volta à camada normal. */
+.app-nav:is(:hover, :has(:focus-visible)) { z-index: 7; }
+
+/* O trilho não tem fundo próprio: o fundo de ripas passa por trás do menu (a folha editorial pinta `.app-nav`; aqui a regra é mais específica). */
+.app-body > .app-nav { background: transparent; }
+
+/* ---------- Marca: dentro da faixa do cabeçalho, no canto esquerdo — mesma altura, mesmo fundo e mesma divisória horizontal do .app-header ---------- */
+.app-nav__marca {
+  box-sizing: border-box;
+  flex: none;
+  height: var(--cabecalho-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 6px;
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda-sutil);
+  text-align: left;
+}
+.app-nav__emblema { display: block; flex: none; width: 46px; height: 46px; perspective: 260px; }
+.app-nav__placa { display: block; position: relative; width: 100%; height: 100%; }
+.app-nav .app-nav__logo { width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-nav__placa {
+    transform-style: preserve-3d;
+    animation: aureon-emblema-giro 15s linear 550ms infinite;
+  }
+  .app-nav__placa > .app-nav__logo { backface-visibility: hidden; transform: translateZ(0.8px); }
+  .app-nav__placa::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24%;
+    background: url('../assets/aureon-logo-128.png') center / contain no-repeat;
+    backface-visibility: hidden;
+    transform: rotateY(180deg) translateZ(0.8px);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cor-marca-forte) 40%, transparent);
+  }
+}
+
+/* Os primeiros 8% de 15 s são o giro de 1,2 s. A placa fica imóvel até o ciclo seguinte. */
+@keyframes aureon-emblema-giro {
+  0% { transform: rotateY(0deg); animation-timing-function: ease-in-out; }
+  8%, 100% { transform: rotateY(360deg); }
+}
+
+.app-nav__marca-finance { display: block; color: var(--cor-marca-forte); }
+.app-nav .app-title {
+  display: block;
+  max-width: 6.2em;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  letter-spacing: 0.12em;
+  white-space: normal;
+}
+
+/* ---------- Hospedeiro do menu: a roleta se centraliza e se ajusta (escala) à altura disponível aqui ---------- */
+.app-nav__dock { position: relative; flex: 1; min-height: 0; }
+
+/* ---------- Ícones: traço do catálogo do Aureon ---------- */
+.app-nav .dock-face svg { width: 46%; height: 46%; }
+.app-nav .dock-face { color: var(--cor-texto-suave); transition: filter 0.2s ease, color 0.16s ease; }
+.app-nav .dock-item:is(:hover, :focus-visible) .dock-face { color: var(--cor-texto); }
+
+/* ---------- Item ativo: três sinais além da cor — barra indicadora, contorno e `aria-current` ---------- */
+.app-nav .dock-item--ativo .dock-face {
+  color: var(--cor-marca-forte);
+  background:
+    radial-gradient(120% 120% at 50% -20%, color-mix(in srgb, var(--cor-marca-forte) 22%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-marca) 26%, var(--cor-superficie-elevada)), color-mix(in srgb, var(--cor-marca) 10%, var(--cor-superficie)));
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--cor-marca-forte) 62%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 12px -5px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Selo de pendências: dourado, legível (texto escuro), preso ao azulejo e ampliado junto com ele ---------- */
+.app-nav .dock-badge {
+  color: #1c1503;
+  font-family: var(--fonte-mono);
+  font-weight: 600;
+  box-shadow: 0 0 0 1.5px var(--cor-fundo), 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Rótulo (tooltip à direita): tipografia do produto ---------- */
+.app-nav .dock-label {
+  font-family: inherit;
+  font-size: 0.85rem; /* >= 13,5px: mesmo piso de legibilidade do restante do produto */
+  letter-spacing: 0.01em;
+  padding: 7px 11px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--cor-borda), 0 10px 24px -10px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+}
+
+/* Depois de CLICAR, o ponteiro costuma ficar parado sobre o item: a dica cobriria o conteúdo recém-aberto. O Dock marca o item clicado com `data-recolhido`
+   e remove a marca quando o ponteiro SAI do item: ao voltar, a dica reaparece. Por teclado a dica não é recolhida. */
+.app-nav .dock-item[data-recolhido]:not(:focus-visible) .dock-label { opacity: 0; }
+
+/* ---------- Legenda permanente sob o ícone ---------- */
+.app-nav .dock-caption {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem; /* >= 13,5px: piso de legibilidade do produto */
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--cor-texto-suave);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.6); /* película clara: o texto não depende dela para contrastar */
+  pointer-events: none;
+  transition: color 0.16s ease;
+}
+.app-nav .dock-item:is(:hover, :focus-visible) .dock-caption { color: var(--cor-texto); }
+.app-nav .dock[data-compacto] .dock-caption { display: none; } /* janela muito baixa: não há espaço entre os itens para a legenda (a dica continua) */
+.app-nav .dock-item--ativo .dock-caption { color: var(--cor-marca-forte); font-weight: 600; }
+
+/* ---------- Foco visível por teclado ---------- */
+.app-nav .dock-item:focus-visible .dock-face { outline: 2px solid var(--cor-marca-forte); outline-offset: 3px; }
+
+/* ---------- Movimento reduzido: sem ampliação (o componente não amplia), sem transições ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .app-nav .dock-face, .app-nav .dock-label, .app-nav .dock-caption { transition: none; }
+}
+.app-nav .dock[data-reduced-motion] .dock-face, .app-nav .dock[data-reduced-motion] .dock-label { transition: none; }
+

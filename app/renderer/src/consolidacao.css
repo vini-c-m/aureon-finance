@@ -1,0 +1,123 @@
+/* Consolidação 1.0 — uma só linguagem editorial para todas as telas (B+/F1 + A-FINAL).
+   Só apresentação: nenhuma regra financeira, nenhum texto de domínio muda aqui. Carregado depois de editorial.css. */
+
+/* Números tabulares em Plex Sans em todo o app (mono só para o que for código; nenhuma tela usa). */
+.app-content {
+  --fonte-mono: 'IBM Plex Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Botões e controles ---------- */
+.app-content :is(.botao-primario, .botao-secundario) { border-radius: 2px; box-shadow: none; }
+.app-content .botao-secundario { background: transparent; border-color: var(--cor-borda); padding: 0.4rem 0.8rem; }
+.app-content .botao-secundario:hover { border-color: var(--cor-marca-forte); color: var(--cor-marca-forte); background: transparent; }
+.app-content .botao-primario { padding: 0.5rem 1rem; }
+.app-content .botao-privacidade { border-radius: 2px; background: transparent; font-size: 1rem; padding: 0.3rem 0.6rem; }
+.app-content :is(.botao-primario, .botao-secundario, .botao-link, .selecao-direta, .aba, button, a, summary):focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 2px; }
+
+/* Ações de linha: texto, não botões pesados repetidos a cada posição/movimentação */
+.app-content :is(.patrimonio__linha-acoes, .movimentacoes__linha-acoes) { display: flex; flex-direction: row; align-items: baseline; gap: 0 1rem; flex-wrap: nowrap; white-space: nowrap; }
+/* Em janelas estreitas (≈900 px) as ações da posição (declaração, Editar, histórico) não cabem numa linha: podem encolher e quebrar, nunca ultrapassar a coluna. */
+.app-content .patrimonio__linha-acoes { flex: 0 1 auto; min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.app-content :is(.patrimonio__linha-acoes, .movimentacoes__linha-acoes) .botao-secundario { border: 0; padding: 0.15rem 0; color: var(--cor-texto); border-bottom: 1px solid var(--cor-neutro-grafico-auxiliar); font-size: 1rem; }
+.app-content :is(.patrimonio__linha-acoes, .movimentacoes__linha-acoes) .botao-secundario:hover { border-bottom-color: var(--cor-marca-forte); }
+.app-content :is(.patrimonio__linha-acoes, .movimentacoes__linha-acoes) .botao-link { font-size: 1rem; padding: 0.15rem 0; }
+
+/* ---------- Campos de formulário ---------- */
+.app-content :is(input[type='text'], input[type='password'], input[type='search'], input[type='date'], input[type='number'], input:not([type]), select, textarea) {
+  font: inherit; font-size: 1.0625rem; color: var(--cor-texto);
+  background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: 2px;
+  padding: 0.5rem 0.65rem; min-height: 2.25rem; color-scheme: dark;
+}
+.app-content :is(input, select, textarea)::placeholder { color: var(--cor-texto-fraco); }
+.app-content :is(input, select, textarea):hover { border-color: var(--cor-neutro-grafico-auxiliar); }
+.app-content :is(input, select, textarea):focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 1px; border-color: var(--cor-marca-forte); }
+.app-content :is(input, select, textarea)[aria-invalid='true'] { border-color: var(--cor-negativo); }
+
+/* Cadastro manual de receita */
+.receita-manual__form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem 1.25rem; margin: 1rem 0 0.5rem; padding: 1.1rem 0 0; border-top: 1px solid var(--cor-borda); }
+.receita-manual__campo { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; grid-column: span 2; }
+.receita-manual__campo:nth-of-type(1) { grid-column: span 3; }
+.receita-manual__campo:nth-of-type(2) { grid-column: span 3; }
+.receita-manual__campo > span { font-size: 1rem; color: var(--cor-texto-suave); }
+.receita-manual__campo input { width: 100%; }
+.receita-manual__acoes { grid-column: 1 / -1; display: flex; gap: 0.75rem; align-items: center; }
+
+/* Configurações: lista de credenciais em colunas estáveis */
+.configuracoes { max-width: 760px; }
+.configuracoes .card { background: transparent; border: 0; border-top: 1px solid var(--cor-borda); border-radius: 0; box-shadow: none; padding: 1.25rem 0; }
+.configuracoes__titulo { font-family: var(--fonte-serif); font-weight: 400; font-size: 1.375rem; }
+
+.configuracoes__nota { color: var(--cor-texto-suave); font-size: 1.0625rem; line-height: 1.6; max-width: 70ch; }
+.configuracoes__lista { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; }
+.configuracoes__item { display: grid; grid-template-columns: 9rem 11rem minmax(8rem, 1fr) auto auto; gap: 0.75rem; align-items: center; padding: 0.7rem 0; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid var(--cor-borda-sutil); }
+.configuracoes__item-nome { font-size: 1.0625rem; font-weight: 500; white-space: normal; overflow: visible; }
+.configuracoes__item > span:nth-child(2) { font-size: 1rem; color: var(--cor-texto-suave); }
+.configuracoes__item input { width: 100%; }
+.configuracoes__item input[type='text'] { flex: none; }
+.configuracoes__adicionar { gap: 0.75rem; }
+
+/* ---------- Abas e chips: sublinhado, sem pílulas ---------- */
+.app-content :is(.movimentacoes__abas, .patrimonio__abas) { display: flex; gap: 0 1.5rem; border-bottom: 1px solid var(--cor-borda); }
+.app-content .aba { background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 0.6rem 0.1rem; color: var(--cor-texto-suave); box-shadow: none; }
+.app-content .aba:hover { color: var(--cor-texto); background: transparent; }
+.app-content .aba--ativa { color: var(--cor-texto); border-bottom-color: var(--cor-marca-forte); background: transparent; font-weight: 600; }
+.app-content .chip { border-radius: 2px; background: transparent; border: 1px solid var(--cor-borda); }
+.app-content .badge { border-radius: 2px; background: transparent; border: 1px solid var(--cor-borda); }
+
+/* ---------- Superfícies: divisória no lugar de cartão ---------- */
+:is(.pendencias, .adicionar-documentos, .configuracoes, .financeiro) :is(.card, .estado-vazio) {
+  background: transparent; border: 0; border-top: 1px solid var(--cor-borda); border-radius: 0; box-shadow: none; padding: 1.1rem 0;
+}
+
+/* ---------- Seleção direta de mês: visível como controle ---------- */
+.app-content .analise__meses .selecao-direta { border: 1px solid transparent; border-bottom: 2px solid var(--cor-borda); padding: 0.45rem 0.7rem; color: var(--cor-texto-suave); }
+.app-content .analise__meses .selecao-direta:hover { color: var(--cor-texto); border-bottom-color: var(--cor-neutro-grafico-auxiliar); }
+.app-content .analise__meses .selecao-direta[aria-pressed='true'] { color: var(--cor-texto); border-bottom-color: var(--cor-marca-forte); }
+
+/* ---------- Home ---------- */
+
+/* ---------- Tabelas editoriais ---------- */
+.tabela-editorial th, .tabela-editorial td { font-variant-numeric: tabular-nums; }
+.tabela-editorial td { font-family: inherit; }
+
+/* ---------- Documentos: lista em linhas, não cartões dentro de cartão ---------- */
+.adicionar-documentos__dropzone { border-radius: 2px; background: transparent; }
+.documentos-organizados, .adicionar-documentos__fila { background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+.documento-organizado-card, .documento-item { background: transparent; border: 0; border-radius: 0; border-bottom: 1px solid var(--cor-borda-sutil); padding: 0.8rem 0; box-shadow: none; }
+.documentos-organizados__icone-titulo, .documento-item__icone { display: none; }
+.documentos-organizados__contagem { border-radius: 2px; background: transparent; border: 1px solid var(--cor-borda); }
+
+/* ---------- Pendências: acionável e compacta ---------- */
+.pendencias fieldset { border: 0; border-top: 1px solid var(--cor-borda-sutil); padding: 0.75rem 0 0; margin: 0.5rem 0 0; min-width: 0; }
+.pendencias fieldset legend { padding: 0; font-size: 1.0625rem; font-weight: 600; color: var(--cor-texto); }
+.pendencias input[type='checkbox'] { accent-color: var(--cor-marca); width: 1rem; height: 1rem; min-height: 0; margin-right: 0.5rem; vertical-align: -0.12em; }
+.pendencias__vazio, .pendencias .estado-vazio--ok { padding: 0.6rem 0 0.6rem 1rem; border-left: 2px solid var(--cor-ok-texto); text-align: left; }
+
+/* ---------- Documentos: fila em linhas (o seletor `li` herdado também atingia a lista interna de capacidades) ---------- */
+.app-content .adicionar-documentos__fila > li { border: 0; border-bottom: 1px solid var(--cor-borda-sutil); border-radius: 0; background: transparent; padding: 0.9rem 0; }
+.app-content .adicionar-documentos__fila li li { border: 0; background: transparent; padding: 0; border-radius: 0; }
+.app-content .adicionar-documentos__fila { gap: 0; }
+.app-content .documento-capacidades { gap: 0.1rem; }
+
+/* ---------- Arquivo (manutenção em Configurações) ---------- */
+.app-content input[type='file'] { color: var(--cor-texto-suave); font-size: 1.0625rem; }
+.app-content input[type='file']::file-selector-button { font: inherit; font-size: 1.0625rem; color: var(--cor-texto); background: transparent; border: 1px solid var(--cor-borda); border-radius: 2px; padding: 0.4rem 0.8rem; margin-right: 0.75rem; cursor: pointer; }
+.app-content input[type='file']::file-selector-button:hover { border-color: var(--cor-marca-forte); color: var(--cor-marca-forte); }
+
+/* ---------- Patrimônio: topo mais compacto (textos de escopo preservados, em segundo plano) ---------- */
+
+.patrimonio__hero-stat :is(strong, b) { font-size: 1.0938rem; }
+
+/* ---------- Pendências: cabeçalho de grupo ---------- */
+.pendencias h2 { font-family: var(--fonte-serif); font-weight: 400; font-size: 1.375rem; }
+.pendencias h2 + span, .pendencias h2 small { font-size: 1rem; font-weight: 400; color: var(--cor-texto-suave); }
+
+/* ---------- Estados vazios: compactos, à esquerda, sem caixa ---------- */
+.app-content .estado-vazio { text-align: left; padding: 0.7rem 0 0.7rem 1rem; border: 0; border-left: 2px solid var(--cor-neutro-grafico-auxiliar); border-radius: 0; background: transparent; max-width: 72ch; box-shadow: none; }
+.app-content .estado-vazio--ok { border-left-color: var(--cor-ok-texto); }
+.app-content .estado-vazio__titulo { margin: 0; font-size: 1.0938rem; }
+.app-content .estado-vazio__texto { margin: 0.2rem 0 0; }
+
+/* ---------- Ícones decorativos de insight: nenhum dado, nenhuma função ---------- */
+.app-content :is(.home__insight-icone, .patrimonio__insight-icone, .movimentacoes__insight-icone, .home__insights-icone-titulo, .patrimonio__insights-icone-titulo, .movimentacoes__insights-icone-titulo, .movimentacoes__kpi-icone) { display: none; }

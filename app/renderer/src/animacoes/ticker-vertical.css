@@ -1,0 +1,207 @@
+/* Ticker Vertical — Hyperblur (MIT). CSS do original (antes num \3c style> embutido), prefixo `hb-zz5` preservado. Linhas com "Aureon:" são as adaptações:
+   cores e tamanhos do tema (o original usa cinzas fixos e 13px/9,5px/11px; aqui os tokens do Aureon e o piso de legibilidade do app ≥ 13,6px), clique
+   nas linhas, lista acessível de botões revelada pelo foco e pausa explícita. Geometria, máscara, faixa, laço e duração são os do original. */
+@keyframes hb-zz5-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.hb-zz5 {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  font-family: inherit;
+  color: var(--cor-texto, #ededed); /* Aureon */
+  outline: none;
+}
+.hb-zz5 *, .hb-zz5 *::before, .hb-zz5 *::after { box-sizing: border-box; }
+.hb-zz5:focus-visible { outline: 2px solid var(--hb-zz5-accent); outline-offset: 3px; border-radius: 10px; }
+.hb-zz5-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.hb-zz5-cols {
+  display: grid;
+  grid-template-columns: repeat(var(--hb-zz5-n, 1), minmax(0, 1fr));
+  gap: 10px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--hb-zz5-rh) * 0.95), #000 calc(100% - var(--hb-zz5-rh) * 0.95), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--hb-zz5-rh) * 0.95), #000 calc(100% - var(--hb-zz5-rh) * 0.95), transparent 100%);
+}
+.hb-zz5-col {
+  position: relative;
+  min-width: 0;
+  height: calc(var(--hb-zz5-rh) * var(--hb-zz5-rows));
+  overflow: hidden;
+  container-type: inline-size;
+}
+.hb-zz5-list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: hb-zz5-up var(--hb-zz5-dur) linear infinite;
+  animation-direction: var(--hb-zz5-dir, normal);
+}
+.hb-zz5:hover .hb-zz5-list, .hb-zz5:focus-visible .hb-zz5-list { animation-play-state: paused; }
+.hb-zz5--pausado .hb-zz5-list { animation-play-state: paused; } /* Aureon: pausa explícita */
+.hb-zz5-r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--hb-zz5-rh);
+  padding: 0 12px;
+  font-size: 0.9688rem; /* Aureon (original 13px) */
+  line-height: 1.2;
+  color: var(--cor-texto-fraco, #8f8f8f); /* Aureon */
+}
+.hb-zz5-r--abre { cursor: pointer; } /* Aureon */
+.hb-zz5-tg {
+  flex: none;
+  padding: 2px 6px;
+  font-size: 0.9688rem; /* Aureon (original 9,5px) */
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--cor-texto-fraco, #8f8f8f); /* Aureon */
+  border: 1px solid var(--cor-borda, #262626); /* Aureon */
+  border-radius: 5px;
+}
+.hb-zz5-x {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hb-zz5-m {
+  flex: none;
+  font-size: 1.0625rem; /* Aureon (original 11px): o valor é o dado principal da linha */
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-texto-suave, #6b6b6b); /* Aureon */
+}
+@container (max-width: 200px) {
+  .hb-zz5-m { display: none; }
+}
+.hb-zz5-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--hb-zz5-half);
+  height: var(--hb-zz5-rh);
+  overflow: hidden;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--hb-zz5-accent) 13%, #0f0f10);
+  pointer-events: none; /* Aureon: o clique passa para a linha de baixo (que abre o dado) */
+}
+.hb-zz5-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--hb-zz5-accent) 38%, transparent);
+  pointer-events: none;
+}
+.hb-zz5-band .hb-zz5-list { top: calc(var(--hb-zz5-half) * -1); }
+.hb-zz5-band .hb-zz5-r { color: var(--cor-texto-principal); } /* Aureon (original: font-weight 500): com o MESMO peso, a linha que atravessa a borda da faixa
+   coincide letra a letra com a de fora — em negrito, as larguras diferentes faziam as duas metades parecerem texto sobreposto */
+.hb-zz5-band .hb-zz5-tg { color: var(--hb-zz5-accent); border-color: color-mix(in srgb, var(--hb-zz5-accent) 45%, transparent); }
+.hb-zz5-band .hb-zz5-m { color: var(--cor-texto-principal); } /* Aureon (original #a1a1a1): valor legível sobre a faixa */
+/* Aureon: tom de atenção (o mesmo âmbar dos cartões) só na etiqueta */
+.hb-zz5-r--atencao .hb-zz5-tg, .hb-zz5-band .hb-zz5-r--atencao .hb-zz5-tg { color: var(--cor-atencao-texto, #f5b942); border-color: rgba(245, 185, 66, 0.45); }
+
+/* Aureon: lista acessível de botões. Escondida (como a do original) até receber foco do teclado; então aparece no lugar do letreiro, estática e rolável. */
+.hb-zz5-a { display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--hb-zz5-rh); padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--cor-texto-suave); font: inherit; font-size: 0.9688rem; text-align: left; cursor: pointer; }
+.hb-zz5-a:focus-visible { outline: 2px solid var(--hb-zz5-accent); outline-offset: -2px; background: color-mix(in srgb, var(--hb-zz5-accent) 13%, #0f0f10); color: var(--cor-texto); }
+.hb-zz5:focus-within .hb-zz5-sr, .hb-zz5--reduzido .hb-zz5-sr {
+  position: relative; width: auto; height: calc(var(--hb-zz5-rh) * var(--hb-zz5-rows)); margin: 0; overflow-y: auto; clip: auto; white-space: normal; list-style: none;
+}
+.hb-zz5:focus-within .hb-zz5-sr { position: absolute; inset: 0; z-index: 1; background: var(--cor-superficie-elevada, #19231e); border-radius: 10px; }
+.hb-zz5:focus-within .hb-zz5-cols { visibility: hidden; }
+.hb-zz5-sr .hb-zz5-x { white-space: normal; }
+
+/* Aureon (adaptação 6): texto que QUEBRA em vez de ser cortado; a altura da linha (--hb-zz5-rh) vem da medição da linha mais alta */
+.hb-zz5--quebra .hb-zz5-r { padding-top: 6px; padding-bottom: 6px; }
+.hb-zz5--quebra .hb-zz5-x { white-space: normal; overflow: visible; text-overflow: clip; }
+.hb-zz5-medida { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; pointer-events: none; }
+.hb-zz5-medida ul { margin: 0; padding: 0; list-style: none; }
+.hb-zz5-medida .hb-zz5-r { height: auto; min-height: 0; }
+
+/* Aureon (adaptação 8): cartões. A moldura é de cada item e anda com o texto; o foco do meio é luz, não uma caixa. Só transform da lista se move (como antes). */
+.hb-zz5--cartoes { --hb-zz5-vao: 10px; }
+.hb-zz5--cartoes .hb-zz5-cols {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--hb-zz5-rh) * 0.42), #000 calc(100% - var(--hb-zz5-rh) * 0.42), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--hb-zz5-rh) * 0.42), #000 calc(100% - var(--hb-zz5-rh) * 0.42), transparent 100%);
+}
+.hb-zz5--cartoes .hb-zz5-r { display: block; padding: calc(var(--hb-zz5-vao) / 2) 10px; line-height: 1.4; color: var(--cor-texto-suave); }
+.hb-zz5--cartoes .hb-zz5-medida { container-type: inline-size; }
+.hb-zz5--cartoes .hb-zz5-sr { container-type: inline-size; padding: 0; }
+.hb-zz5--cartoes .hb-zz5-col > .hb-zz5-list .hb-zz5-c { opacity: 0.5; }
+.hb-zz5-c {
+  display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 16px 18px; text-align: left; white-space: normal;
+  border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)), #101814;
+}
+.hb-zz5-c > span { display: flex; flex-direction: column; min-width: 0; }
+.hb-zz5-c > span > span { display: block; min-width: 0; overflow-wrap: anywhere; }
+.hb-zz5-c__ctx { font-size: 0.9688rem; line-height: 1.3; color: var(--cor-texto-fraco); }
+.hb-zz5-c__tit { margin-top: 5px; font-size: 0.9688rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.07em; text-transform: uppercase; color: var(--cor-texto-suave); }
+.hb-zz5-c__val { margin-top: 5px; font: 400 2.05rem/1.12 var(--fonte-serif); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.01em; color: var(--cor-texto); white-space: nowrap; }
+.hb-zz5-c__compl { flex: 1; gap: 3px; }
+.hb-zz5-c__apoio { font-size: 1.0625rem; line-height: 1.4; color: var(--cor-texto-suave); }
+.hb-zz5-c > span > .hb-zz5-c__nota { margin-top: auto; padding-top: 7px; font-size: 0.9688rem; line-height: 1.4; color: var(--cor-texto-fraco); }
+/* foco do meio: a segunda lista cobre a primeira, e cada cartão dela acende INTEIRO ao passar pelo centro. A duração é a da rolagem e a fase vem do índice do cartão
+   (TickerVertical.faseDoFoco); os percentuais dependem só de quantos cartões o laço tem: pleno a até 0,24 cartão do centro, apagado a 0,78. */
+@keyframes hb-zz5-foco-3 { 0%, 24.00% { opacity: 0; } 42.00%, 58.00% { opacity: 1; } 76.00%, 100% { opacity: 0; } }
+@keyframes hb-zz5-foco-4 { 0%, 30.50% { opacity: 0; } 44.00%, 56.00% { opacity: 1; } 69.50%, 100% { opacity: 0; } }
+@keyframes hb-zz5-foco-5 { 0%, 34.40% { opacity: 0; } 45.20%, 54.80% { opacity: 1; } 65.60%, 100% { opacity: 0; } }
+@keyframes hb-zz5-foco-6 { 0%, 37.00% { opacity: 0; } 46.00%, 54.00% { opacity: 1; } 63.00%, 100% { opacity: 0; } }
+@keyframes hb-zz5-foco-7 { 0%, 38.86% { opacity: 0; } 46.57%, 53.43% { opacity: 1; } 61.14%, 100% { opacity: 0; } }
+@keyframes hb-zz5-foco-8 { 0%, 40.25% { opacity: 0; } 47.00%, 53.00% { opacity: 1; } 59.75%, 100% { opacity: 0; } }
+@keyframes hb-zz5-foco-9 { 0%, 41.33% { opacity: 0; } 47.33%, 52.67% { opacity: 1; } 58.67%, 100% { opacity: 0; } }
+@keyframes hb-zz5-foco-10 { 0%, 42.20% { opacity: 0; } 47.60%, 52.40% { opacity: 1; } 57.80%, 100% { opacity: 0; } }
+@keyframes hb-zz5-foco-11 { 0%, 42.91% { opacity: 0; } 47.82%, 52.18% { opacity: 1; } 57.09%, 100% { opacity: 0; } }
+@keyframes hb-zz5-foco-12 { 0%, 43.50% { opacity: 0; } 48.00%, 52.00% { opacity: 1; } 56.50%, 100% { opacity: 0; } }
+.hb-zz5--cartoes .hb-zz5-band { top: 0; height: 100%; border-radius: 0; background: none; }
+.hb-zz5--cartoes .hb-zz5-band::after { content: none; }
+.hb-zz5--cartoes .hb-zz5-band .hb-zz5-list { top: 0; }
+.hb-zz5--cartoes .hb-zz5-band .hb-zz5-c { animation: var(--hb-zz5-foco) var(--hb-zz5-dur) linear infinite; animation-delay: calc(var(--hb-zz5-dur) * -1 * var(--hb-zz5-fase, 0)); }
+.hb-zz5--cartoes:hover .hb-zz5-band .hb-zz5-c, .hb-zz5--cartoes.hb-zz5--pausado .hb-zz5-band .hb-zz5-c { animation-play-state: paused; }
+.hb-zz5--cartoes .hb-zz5-band .hb-zz5-c, .hb-zz5--cartoes .hb-zz5-a:focus-visible .hb-zz5-c {
+  border-color: color-mix(in srgb, var(--hb-zz5-accent) 42%, transparent);
+  background:
+    radial-gradient(120% 90% at 12% -25%, color-mix(in srgb, var(--hb-zz5-accent) 22%, transparent), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015) 55%), #14211b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.28), 0 14px 26px -18px rgba(0, 0, 0, 0.9);
+}
+.hb-zz5--cartoes .hb-zz5-band .hb-zz5-c__tit { color: var(--hb-zz5-accent); }
+.hb-zz5--cartoes .hb-zz5-band .hb-zz5-c__val { color: var(--cor-texto-principal); }
+.hb-zz5--cartoes .hb-zz5-band .hb-zz5-c__apoio { color: var(--cor-texto); }
+.hb-zz5--cartoes .hb-zz5-band .hb-zz5-c__nota, .hb-zz5--cartoes .hb-zz5-band .hb-zz5-c__ctx { color: var(--cor-texto-suave); }
+.hb-zz5--cartoes .hb-zz5-r--atencao .hb-zz5-c__tit, .hb-zz5--cartoes .hb-zz5-band .hb-zz5-r--atencao .hb-zz5-c__tit { color: var(--cor-atencao-texto, #f5b942); }
+/* faixa larga: o principal à esquerda e os complementos à direita (cartão baixo, sem vazio) */
+@container (min-width: 700px) {
+  .hb-zz5-c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: stretch; padding: 15px 22px; }
+  .hb-zz5-c__compl { justify-content: center; padding-left: 26px; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+  .hb-zz5-c > span > .hb-zz5-c__nota { margin-top: 0; padding-top: 5px; }
+}
+/* lista acessível / estática: os mesmos cartões, sem movimento */
+.hb-zz5--cartoes .hb-zz5-a { display: block; min-height: 0; padding: calc(var(--hb-zz5-vao) / 2) 10px; border-radius: 14px; }
+.app-content .hb-zz5--cartoes .hb-zz5-a:focus-visible { background: none; outline: none; } /* vence o anel global de foco: o anel é do cartão */
+.hb-zz5--cartoes .hb-zz5-a:focus-visible .hb-zz5-c { outline: 2px solid var(--hb-zz5-accent); outline-offset: 2px; }
+/* movimento reduzido: a lista É o conteúdo (não há letreiro por baixo); com foco ela continua ocupando o seu lugar */
+.hb-zz5--cartoes.hb-zz5--reduzido:focus-within .hb-zz5-sr { position: relative; inset: auto; background: none; }
+.hb-zz5--cartoes.hb-zz5--reduzido .hb-zz5-sr { height: auto; max-height: calc(var(--hb-zz5-rh) * var(--hb-zz5-rows)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-zz5-list { animation: none; }
+}

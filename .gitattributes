@@ -1,0 +1,2 @@
+# Fixtures PDF sinteticas: bytes exatos (offsets do xref dependem do fim de linha); nunca normalizar CRLF/LF.
+tests/fixtures/**/*.pdf binary

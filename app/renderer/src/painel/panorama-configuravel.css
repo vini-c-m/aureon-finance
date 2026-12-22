@@ -1,0 +1,24 @@
+.panorama-card { display: contents; }
+.panorama-card[hidden] { display: none !important; }
+.panorama-card[hidden] * { animation-play-state: paused !important; }
+.panorama-controle { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--cor-borda-sutil); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.panorama-controle__quantidade, .panorama-controle__status { color: var(--cor-texto-fraco); font-size: 0.9688rem; }
+.panorama-controle__status { width: 100%; margin: 0; line-height: 1.5; }
+.panorama-controle__status:empty { display: none; }
+.panorama-fundo { position: fixed; inset: var(--altura-barra-titulo, 36px) 0 0; z-index: 9000; display: flex; justify-content: center; align-items: flex-start; padding: min(8vh, 70px) 16px 16px; box-sizing: border-box; background: rgba(3,8,5,.76); overscroll-behavior: contain; }
+.panorama-dialogo { box-sizing: border-box; width: min(480px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden; padding: 22px; border: 1px solid var(--cor-borda); border-radius: 8px; background: var(--cor-fundo); color: var(--cor-texto); font-family: var(--fonte-sans, 'IBM Plex Sans', sans-serif); box-shadow: 0 20px 64px rgba(0,0,0,.5); }
+.panorama-dialogo header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.panorama-dialogo form { display: flex; flex-direction: column; min-height: 0; }
+/* A rolagem encosta nas bordas do diálogo (margem negativa), sem cortar o contorno de foco dos controles. */
+.panorama-dialogo__corpo { min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -22px; padding: 0 22px 2px; }
+.panorama-dialogo h2 { margin: 0; font: 400 1.5rem/1.2 var(--fonte-serif); }
+.panorama-dialogo p { color: var(--cor-texto-suave); font-size: 0.9688rem; line-height: 1.5; }
+.panorama-dialogo fieldset { margin: 18px 0; padding: 0; border: 0; min-width: 0; }
+.panorama-dialogo legend { margin-bottom: 10px; font-size: .9rem; color: var(--cor-texto-suave); }
+.panorama-opcao { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-top: 1px solid var(--cor-borda-sutil); cursor: pointer; }
+.panorama-opcao input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--cor-marca-forte); }
+.panorama-opcao small { display: block; margin-top: 3px; color: var(--cor-texto-fraco); font-size: 0.9688rem; line-height: 1.45; }
+.panorama-dialogo footer { flex: none; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin: 0 -22px; padding: 14px 22px 0; border-top: 1px solid var(--cor-borda-sutil); }
+.panorama-dialogo :is(button,input):focus-visible, .panorama-controle button:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: 3px; }
+@media (max-height: 800px) { .panorama-fundo { padding-top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .panorama-dialogo *, .panorama-controle * { animation: none; transition: none; scroll-behavior: auto; } }

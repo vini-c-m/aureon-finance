@@ -1,0 +1,81 @@
+/* Gráficos compartilhados (Home, Financeiro, Despesas) — SVG próprio, superfícies discretas, sem sombras nem gradientes.
+   Extraído de home-v3.css sem alterar valores: a Home continua visualmente idêntica. */
+
+/* ---------- barras agrupadas Entradas × Saídas ---------- */
+.gf__ch { position: relative; }
+.gf__ch svg { display: block; }
+.gf__grade { stroke: #19211d; stroke-width: 1; }
+.gf__eixo { fill: var(--cor-texto-auxiliar); font: 0.9688rem 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.gf__eixo--on { fill: var(--cor-texto-principal); font-weight: 600; }
+.gf__estado { fill: #f5b942; font: 0.875rem 'IBM Plex Sans', system-ui, sans-serif; }
+.gf__faixa { fill: transparent; cursor: pointer; transition: fill 120ms; }
+.gf__faixa:hover { fill: rgba(255, 255, 255, 0.035); }
+.gf__faixa--sel { fill: rgba(74, 212, 150, 0.05); }
+.gf__faixa:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: -2px; }
+.gf__barra { pointer-events: none; rx: 1; }
+.gf__vazio-linha { stroke: #3a4540; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.gf__sq { display: inline-block; width: 8px; height: 8px; margin: 0 5px 0 12px; border-radius: 1px; background: currentColor; }
+.gf__sq--e { background: #4ad496; }
+.gf__sq--s { background: #cfd6d2; }
+.gf__leg { font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.gf__num { font-family: 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.gf__mut { color: var(--cor-texto-suave); }
+
+/* ---------- tooltip contextual ---------- */
+.gf-tip { position: absolute; z-index: 5; pointer-events: none; padding: 9px 12px 10px; background: #0f1612; border: 1px solid #28322c; border-radius: 4px; font-size: 0.9688rem; line-height: 1.5; white-space: nowrap; max-width: 320px; }
+.gf-tip b { display: block; font: 500 0.9688rem 'IBM Plex Sans', system-ui, sans-serif; color: var(--cor-texto-suave); }
+.gf-tip .gf__num { font: 400 1.1563rem/1.25 var(--fonte-serif); font-variant-numeric: lining-nums; margin-left: 8px; }
+.gf-tip__l { display: block; margin-top: 2px; }
+.gf-tip__l .gf__sq { margin-left: 0; }
+.gf-tip__estado { display: block; margin-top: 4px; white-space: normal; max-width: 260px; }
+
+/* ---------- donut de composição (parte → todo) com legenda interativa ---------- */
+.donut { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 22px; }
+.donut__grafico { position: relative; flex: none; inline-size: min(100%, var(--donut-tamanho)); aspect-ratio: 1; margin-inline: auto; }
+.donut__grafico svg { display: block; width: 100%; height: 100%; }
+/* Anel 3D: o canvas do R3F nasce com o tamanho padrão do HTML (300x150) até medir o contêiner; fixá-lo em 100% evita esse estado transitório (e o corte aparente no wrapper). */
+.donut__grafico canvas { display: block; width: 100% !important; height: 100% !important; }
+.donut__fatia { cursor: pointer; transition: opacity 140ms, stroke-width 140ms; }
+.donut__fatia--dim { opacity: 0.28; }
+.donut__fatia:focus-visible { outline: none; stroke: #eaf0ed; }
+.donut__centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; pointer-events: none; padding: 0 28px; }
+.donut__centro b { font: 400 1.55rem/1.1 var(--fonte-serif); font-variant-numeric: lining-nums; }
+.donut__centro b.donut__total { font-size: 1.0938rem; }
+.donut__centro .gf__rot, .donut__centro .gf__mut { font-size: 0.9688rem; max-width: 100%; line-height: 1.25; text-wrap: balance; } /* quebra em até duas linhas em vez de cortar com reticências */
+.gf__rot { font-size: 1rem; color: var(--cor-texto-suave); }
+.donut__leg { flex: 1 1 270px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; max-height: 252px; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; }
+.donut__leg li { border-bottom: 1px solid var(--cor-borda-sutil); transition: opacity 140ms; }
+.donut__leg li:last-child { border-bottom: 0; }
+.donut__li--dim { opacity: 0.45; }
+.donut__item { width: 100%; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; grid-template-areas: 'd n n' '. v p'; column-gap: 12px; row-gap: 1px; align-items: baseline; padding: 10px 4px; background: none; border: 0; border-radius: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.donut__item:hover, .donut__item--on { background: rgba(255, 255, 255, 0.035); }
+.donut__item:focus-visible { outline: 2px solid var(--cor-marca-forte); outline-offset: -2px; }
+.donut__ponto { grid-area: d; width: 8px; height: 8px; border-radius: 50%; border: 1px solid; align-self: center; }
+.donut__nome { grid-area: n; min-width: 0; font-size: 1rem; line-height: 1.3; overflow-wrap: break-word; word-break: normal; hyphens: manual; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.donut__item--on .donut__nome { font-weight: 600; }
+.donut__pct { grid-area: p; font-size: 1rem; color: var(--cor-texto-suave); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; align-self: end; margin-left: 10px; }
+.donut__val { grid-area: v; min-width: 0; font-size: 0.9688rem; color: var(--cor-texto-suave); font-variant-numeric: tabular-nums; white-space: normal; }
+.donut__valor { white-space: nowrap; }
+.donut__det { white-space: nowrap; }
+.donut__fora { display: block; font-style: normal; white-space: normal; }
+
+/* ---------- gráfico de área/linha (Recharts) ---------- */
+.serie { position: relative; width: 100%; color: var(--cor-texto-suave); }
+.serie .recharts-wrapper { max-width: 100%; }
+.serie__ponto { cursor: pointer; outline: none; transition: r 120ms ease; }
+.serie__ponto:focus-visible { stroke: var(--cor-marca-forte); stroke-width: 3; }
+.serie .recharts-tooltip-wrapper { pointer-events: none; z-index: 5; }
+.serie-tip { padding: 9px 12px 10px; background: #0f1612; border: 1px solid #28322c; border-radius: 6px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); font-size: 0.9688rem; line-height: 1.5; white-space: nowrap; color: var(--cor-texto); }
+.serie-tip b { display: block; font: 500 0.9688rem 'IBM Plex Sans', system-ui, sans-serif; color: var(--cor-texto-suave); }
+.serie-tip .gf__num { font: 400 1.1563rem/1.25 var(--fonte-serif); font-variant-numeric: lining-nums; margin-left: 6px; }
+.serie-tip__l { display: block; margin-top: 2px; }
+.serie-tip__sq { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { .serie__ponto { transition: none; } }
+@keyframes serie-entrada { from { clip-path: inset(-12px 100% -12px -12px); } to { clip-path: inset(-12px -12px -12px -12px); } }
+.serie--entrada .recharts-wrapper > svg { animation: serie-entrada 700ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .serie--entrada .recharts-wrapper > svg { animation: none; } }
+
+/* barras 3D: o canvas (pointer-events: none) fica SOBRE o SVG, que continua dono de eixos, grade, rótulos, faixas e foco; o tooltip (z 5) fica acima de tudo */
+.gf__ch--3d > svg { position: relative; z-index: 1; }
+/* O wrapper do R3F fixa pointer-events: auto no próprio estilo; as barras 3D são só visuais — todo o mouse/teclado é do SVG por baixo */
+[data-testid="barras-3d"], [data-testid="barras-3d"] * { pointer-events: none !important; }

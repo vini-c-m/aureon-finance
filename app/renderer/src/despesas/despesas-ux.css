@@ -1,0 +1,126 @@
+/* Despesas — reorganização UX (auditoria 2026-11, protótipo prototipo-despesas.html aprovado).
+   Só apresentação, com os tokens do Aureon (Dark Premium Editorial): faixa de pendências, gaveta lateral, barra de abas com o mês único,
+   pizza + fluxo lado a lado, painel de detalhe da categoria, tabela de faturas e a barra de categorias de Movimentações. */
+
+/* ---- barra de abas: "?" e mês único à direita ---- */
+.app-abas { align-items: center; }
+.app-abas__controles { margin-left: auto; display: flex; align-items: center; gap: 0.9rem; }
+.ajuda-conceitos__botao { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--cor-borda); background: transparent; color: var(--cor-texto-suave); cursor: pointer; font: inherit; font-size: 0.9688rem; display: inline-grid; place-items: center; padding: 0; }
+.ajuda-conceitos__botao:hover { color: var(--cor-marca-forte); border-color: var(--cor-marca-forte); }
+.app-abas__controles .financeiro__seletor-mes { margin: 0; }
+
+/* ---- linha de contexto + faixa de pendências (uma linha em repouso) ---- */
+.desp-contexto { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.6rem; font-size: 0.9688rem; }
+.desp-contexto:empty { display: none; }
+.desp-contexto .qualidade-mes { margin: 0; }
+.faixa-pendencias { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem; padding: 0.55rem 0.8rem; border: 1px solid var(--cor-borda); background: rgba(19, 26, 22, 0.85); border-radius: 3px; font-size: 0.9688rem; margin-bottom: 1rem; }
+.faixa-pendencias__precisa { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--cor-atencao-texto); font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; }
+.faixa-pendencias__precisa::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--cor-atencao-texto); box-shadow: 0 0 0 4px var(--cor-atencao-fundo); }
+.faixa-pendencias__calma { color: var(--cor-texto-fraco); }
+.faixa-pendencias__sep { width: 1px; align-self: stretch; background: var(--cor-borda); }
+.faixa-pendencias__rotulo { color: var(--cor-texto-fraco); font: 0.9688rem var(--fonte-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.faixa-pendencias .pill { font: inherit; font-size: 0.9688rem; color: var(--cor-texto-suave); background: transparent; border: 1px solid var(--cor-borda); border-radius: 12px; padding: 0.12rem 0.7rem; cursor: pointer; }
+.faixa-pendencias .pill b { color: var(--cor-texto); font-variant-numeric: tabular-nums; }
+.faixa-pendencias .pill:hover { border-color: var(--cor-marca-forte); color: var(--cor-texto); }
+
+/* ---- gaveta lateral ---- */
+.gaveta-fundo { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 8000; }
+.gaveta { position: fixed; top: var(--altura-barra-titulo, 36px); right: 0; bottom: 0; width: min(820px, 94vw); max-width: 100vw; z-index: 8001; background: var(--cor-superficie); border-left: 1px solid var(--cor-borda); display: flex; flex-direction: column; box-shadow: -20px 0 50px rgba(0, 0, 0, 0.45); animation: gaveta-entra 0.2s ease-out; }
+.gaveta:focus { outline: none; }
+@keyframes gaveta-entra { from { transform: translateX(28px); opacity: 0; } }
+.gaveta__cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--cor-borda); }
+.gaveta__cab h2 { margin: 0; font: 400 1.375rem var(--fonte-serif); }
+.gaveta__sub { display: block; font-size: 0.9688rem; color: var(--cor-texto-fraco); margin-top: 0.2rem; }
+.gaveta__corpo { flex: 1; overflow-y: auto; padding: 1rem 1.2rem; min-height: 0; }
+.gaveta__rod { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.8rem 1.2rem; border-top: 1px solid var(--cor-borda); font-size: 0.9688rem; }
+.gaveta__dica { color: var(--cor-texto-fraco); font-size: 0.9688rem; }
+@media (prefers-reduced-motion: reduce) { .gaveta { animation: none; } }
+
+/* ---- tabela de faturas (Documentos e gaveta) ---- */
+.tabela-rolavel { overflow-x: auto; border: 1px solid var(--cor-borda); border-radius: 3px; margin-top: 0.6rem; }
+.tabela-faturas { width: 100%; border-collapse: collapse; font-size: 1rem; min-width: 620px; }
+.tabela-faturas th, .tabela-faturas td { text-align: left; vertical-align: middle; padding: 0.65rem 0.7rem; border-bottom: 1px solid var(--cor-borda-sutil); color: var(--cor-texto-suave); }
+.tabela-faturas thead th { font: 500 0.9688rem var(--fonte-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-texto-fraco); background: var(--cor-superficie); }
+.tabela-faturas tbody th { color: var(--cor-texto); font-weight: 600; }
+.tabela-faturas tr:last-child th, .tabela-faturas tr:last-child td { border-bottom: 0; }
+.tabela-faturas__num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabela-faturas__acoes { text-align: right; }
+.tabela-faturas__acoes button { white-space: nowrap; margin: 2px 0; }
+.tabela-faturas tbody th.documento-nome { min-width: 15rem; overflow-wrap: break-word; line-height: 1.4; }
+.tabela-faturas__num { white-space: nowrap; }
+.tag-sem-mes { font: 0.9688rem var(--fonte-mono); color: var(--cor-atencao-texto); border: 1px solid rgba(245, 185, 66, 0.35); background: var(--cor-atencao-fundo); padding: 0.05rem 0.45rem; border-radius: 2px; }
+
+/* ---- Resumo do mês: pizza + fluxo lado a lado, detalhe da categoria, blocos recolhidos ---- */
+.desp-duas { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.desp-duas > :only-child { grid-column: 1 / -1; }
+@media (max-width: 1100px) { .desp-duas { grid-template-columns: 1fr; } }
+.desp-detalhe { border-top: 1px solid var(--cor-borda-sutil); margin-top: 0.8rem; padding-top: 0.7rem; display: grid; gap: 0.5rem; }
+.desp-detalhe__cab { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.desp-detalhe__lista { list-style: none; margin: 0; padding: 0; display: grid; }
+.desp-detalhe__lista li { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.3rem 0; border-bottom: 1px dashed var(--cor-borda-sutil); font-size: 0.9688rem; color: var(--cor-texto-suave); }
+.desp-detalhe__lista li span:last-child { color: var(--cor-texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.desp-detalhe__acoes { display: flex; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+.desp-detalhe__soltar { color: var(--cor-texto-fraco); }
+.fin-mes__a-classificar { justify-self: start; font-size: 0.9688rem; padding: 0; }
+details.rec { border: 1px solid var(--cor-borda); background: rgba(19, 26, 22, 0.6); border-radius: 3px; }
+details.rec > summary { cursor: pointer; padding: 0.7rem 1rem; font-size: 1.0625rem; color: var(--cor-texto); display: flex; justify-content: space-between; gap: 1rem; }
+details.rec > summary span { color: var(--cor-texto-fraco); font-size: 0.9688rem; }
+details.rec > .rec__corpo { padding: 0 0.6rem 0.8rem; display: grid; gap: 14px; }
+
+/* ---- Movimentações: barra de recorte, resumo em linha, barra de categorias. A barra rola com o conteúdo (não é sticky): fixa, ela encobria a lista. ---- */
+.desp-recorte--barra { padding: 0.6rem 0.7rem; border: 1px solid var(--cor-borda); border-radius: 3px; background: rgba(13, 20, 16, 0.97); }
+.desp-recorte__controles { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.desp-recorte__controles .movimentacoes__busca { flex: 1 1 14rem; min-width: 0; }
+/* A largura nunca vem da LISTA de opções — elas mudam com o recorte, e os campos encolhiam e mudavam de linha. A largura mínima é fixa; o campo só
+   cresce quando o texto ESCOLHIDO é maior que ela (field-sizing), para o nome selecionado nunca aparecer cortado. */
+.desp-recorte__controles select { flex: 0 0 auto; field-sizing: content; width: auto; min-width: 12rem; }
+.desp-recorte__controles select { font: inherit; font-size: 0.9688rem; color: var(--cor-texto); background: var(--cor-fundo); border: 1px solid var(--cor-borda); border-radius: 2px; padding: 0.4rem 0.5rem; max-width: 100%; }
+/* "Todas as instituições" é mais longo que 12rem. */
+.desp-recorte__controles select.desp-recorte__instituicao { min-width: 13rem; }
+/* Em telas estreitas os controles ficam numa linha só e os secundários abrem em "Mais filtros". Só o espaçamento diminui — nenhuma fonte. */
+.desp-recorte--compacta.desp-recorte--barra { padding: 0.4rem 0.6rem; gap: 4px; }
+.desp-recorte--compacta .desp-recorte__controles .movimentacoes__busca { flex-basis: 10rem; }
+.desp-recorte--compacta .desp-recorte__mais { flex: none; white-space: nowrap; }
+.app-content .desp-recorte--compacta .analise__meses .selecao-direta { padding: 0.35rem 0.6rem; }
+.desp-recorte--compacta .analise__universo { row-gap: 0.2rem; line-height: 1.4; }
+.desp-recorte--compacta .analise__universo .selecao-direta { padding-block: 0.2rem; }
+.desp-resumo-linha { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; align-items: baseline; font-size: 1rem; color: var(--cor-texto-suave); padding: 0.2rem 0.1rem; }
+.desp-resumo-linha small { color: var(--cor-texto-fraco); font-size: 0.9688rem; }
+.desp-resumo-linha__ctx { color: var(--cor-texto); font-weight: 600; }
+.desp-resumo-linha__valor { font: 400 1.375rem var(--fonte-serif); font-variant-numeric: lining-nums tabular-nums; color: var(--cor-texto); }
+.desp-resumo-linha__valor--entrada { color: var(--cor-entrada); }
+.desp-cat--barra { padding: 14px 20px; gap: 10px; }
+.catbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; gap: 2px; }
+.catbar__seg { flex-basis: 0; border: 0; padding: 0; cursor: pointer; min-width: 4px; opacity: 0.92; }
+.catbar__seg:focus-visible { outline: 2px solid var(--cor-neutro-grafico-principal); outline-offset: 1px; }
+.catbar__seg[aria-pressed='true'] { outline: 2px solid var(--cor-neutro-grafico-principal); outline-offset: 1px; opacity: 1; }
+.catbar--dim .catbar__seg:not([aria-pressed='true']) { opacity: 0.25; }
+.catleg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.catleg__item { background: none; border: 1px solid transparent; border-radius: 2px; color: var(--cor-texto-suave); font: inherit; font-size: 0.9688rem; cursor: pointer; display: inline-flex; gap: 0.4rem; align-items: center; padding: 0.15rem 0.4rem; }
+.catleg__item:hover { background: var(--cor-superficie-elevada); }
+.catleg__item[aria-pressed='true'] { border-color: rgba(74, 212, 150, 0.4); background: var(--cor-marca-fraca); color: var(--cor-texto); font-weight: 600; }
+.catleg__item i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.catleg__valor { color: var(--cor-texto); font-variant-numeric: tabular-nums; }
+.catleg__pct { font: 0.9688rem var(--fonte-mono); color: var(--cor-texto-fraco); }
+.catleg__etiqueta { color: var(--cor-texto-fraco); font-size: 0.9688rem; }
+.nota-modo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border: 1px dashed rgba(124, 134, 240, 0.4); background: var(--cor-nao-identificado-fraco); border-radius: 3px; padding: 0.6rem 0.8rem; margin: 0.4rem 0; }
+.nota-modo .home__nota { margin: 0; flex: 1 1 22rem; }
+.movimentacoes__dia { flex-basis: 100%; font: 500 0.9688rem var(--fonte-mono); letter-spacing: 0.12em; color: var(--cor-texto-fraco); padding: 0.5rem 0 0.1rem; border-bottom: 1px solid var(--cor-borda-sutil); }
+.desp-lista__cab { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; }
+.desp-recorte--barra .home__nota { font-size: 0.9688rem; margin: 0; }
+.desp-recorte--barra .analise__universo { justify-content: flex-start; margin: 0; padding: 0; border: 0; }
+.desp-cat--barra .modulo__nota { font-size: 0.9688rem; margin: 0; max-width: none; }
+.desp-cat--barra .modulo__cab h2 { font-size: 1.1563rem; }
+.desp-cat--barra .modulo__cab { margin-bottom: 0; }
+.desp-lista__cab h2 { font-size: 1.25rem; }
+
+/* ---- Resumo: KPIs na ordem do protótipo (Saídas lidera), "sem finalidade" como linha secundária ---- */
+.fin-mes__valores--ctx { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); margin-top: 8px; }
+.fin-mes__valores--ctx > .fin-mes__valor { padding-left: 28px; border-left: 1px solid var(--cor-borda-sutil); }
+.fin-mes__valores--ctx > .fin-mes__valor--saidas { order: -1; padding-left: 0; border-left: 0; }
+.fin-mes__sem-final-linha { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 10px; }
+.fin-mes__sem-final-linha .fin-mes__valor { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; padding: 0; border: 0; }
+.fin-mes__sem-final-linha .fin-mes__numero--sec { font-size: 1.1563rem; }
+.fin-mes__sem-final-linha .fin-mes__rotulo, .fin-mes__sem-final-linha .fin-mes__aux { font-size: 0.9688rem; }
+.catleg-grupo--fora { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--cor-borda-sutil, rgba(242, 233, 220, 0.2)); }
+.catleg-grupo__tit { display: block; margin-bottom: 4px; font-size: 0.9688rem; color: var(--cor-texto-fraco); }

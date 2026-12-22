@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [
+    "app/main/**/*.ts",
+    "app/preload/**/*.ts",
+    "app/application/**/*.ts",
+    "app/domain/**/*.ts",
+    "app/ingestion/**/*.ts",
+    "app/persistence/**/*.ts",
+    "app/secrets/**/*.ts",
+    "scripts/**/*.ts",
+    "tests/unit/**/*.ts",
+    "tests/integration/**/*.ts",
+    "tests/helpers/isolamento-e2e.ts",
+    "tests/helpers/perfil-legado-sintetico.ts",
+    "tests/helpers/guarda-corpus.ts",
+    "tests/helpers/bloqueio-rede.ts",
+    "tests/helpers/revisao-lote-todos.ts",
+    "tests/helpers/documentos-futuros.ts",
+    "tests/helpers/ambiente-futuro.ts",
+    "tests/helpers/regras-cartao-sinteticas.ts",
+    "tests/setup-isolamento.ts",
+    "electron.vite.config.ts",
+    "vitest.config.ts"
+  ]
+}

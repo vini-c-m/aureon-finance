@@ -1,0 +1,15 @@
+/*
+ * Em repouso (janela sem foco, oculta ou 60 s sem uso) as animações DECORATIVAS CONTÍNUAS pausam e retomam de onde estavam. A lista é explícita
+ * de propósito:
+ *  - indicadores de ATIVIDADE (spinner do estado do documento, barra de progresso indeterminada da importação) NUNCA pausam — parado, pareceriam travados;
+ *  - animações de ENTRADA (uma vez, com preenchimento `both`/`backwards`) NUNCA pausam — pausadas no meio, o conteúdo ficaria invisível ou recortado até a janela voltar.
+ * Toda animação `infinite` nova precisa ser classificada aqui ou na lista de essenciais de `repouso-css.test.ts` (o teste falha se não for).
+ */
+html[data-repouso='true'] .marquee__trilho,
+html[data-repouso='true'] .hb-zz5-list,
+html[data-repouso='true'] .hb-zz5--cartoes .hb-zz5-band .hb-zz5-c,
+html[data-repouso='true'] .rdr-fundo::after,
+html[data-repouso='true'] .app-nav__placa,
+html[data-repouso='true'] .gradient-text {
+  animation-play-state: paused !important;
+}
